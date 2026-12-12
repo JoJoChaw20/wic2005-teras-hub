@@ -13,3 +13,11 @@ Suggested ownership:
 Record decisions when made. Do not backdate ADRs. If a decision changes, update its status and create a new ADR or superseding note rather than silently rewriting history.
 
 **Evidence note:** These ADRs describe the agreed design. Items labelled "planned validation" are not claimed as completed tests. Add links to actual evidence as implementation progresses.
+
+## Design overview
+
+The one-page design diagram shows how the six decisions fit together: the change path (ADR-001, ADR-004), the network fabric (ADR-002), access rules (ADR-003), monitoring and repair (ADR-005) and security (ADR-006).
+
+![Teras Hub network design: change path, network fabric, access rules, monitoring and security](../architecture/design-review/teras-hub-topology.png)
+
+The C2 topology on its own (links 1 to 6 and their subnets) is in [ADR-002](ADR-002.md).
