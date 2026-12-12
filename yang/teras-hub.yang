@@ -1,0 +1,478 @@
+module teras-hub {
+  yang-version 1.1;
+  namespace "urn:wic2005:teras-hub";
+  prefix th;
+
+  import ietf-inet-types {
+    prefix inet;
+    reference
+      "RFC 6991: Common YANG Data Types";
+  }
+
+  organization
+    "WIC2005 mini-project group (4903, 4919, 4982, 5019)";
+  contact
+    "C1 owner: student ID ending 4982";
+  description
+    "One compact model for the Teras Hub network (ADR-001): the fabric
+     (devices, links, VTEPs), the tenants, their attachments and the shared
+     stateless access policy. intent/teras-hub.yaml is checked against it
+     before the C4 pipeline plans or applies anything. Address arithmetic
+     (overlaps, host inside subnet) is done by the semantic preflight in
+     automation/validate.py.";
+
+  revision 2026-12-10 {
+    description
+      "Initial revision, following the finalized ADR-001 and ADR-002.";
+  }
+
+  typedef group-ipv4 {
+    type inet:ipv4-address-no-zone {
+      pattern '10\.3\..*' {
+        error-message
+          "IPv4 addresses must come from the group block 10.3.0.0/16.";
+      }
+    }
+    description
+      "An IPv4 address inside 10.3.0.0/16.";
+  }
+
+  typedef group-ipv4-prefix {
+    type inet:ipv4-prefix {
+      pattern '10\.3\..*/(1[6-9]|2[0-9]|3[0-2])' {
+        error-message
+          "IPv4 prefixes must be inside 10.3.0.0/16 (length 16 to 32).";
+      }
+    }
+    description
+      "An IPv4 prefix inside 10.3.0.0/16.";
+  }
+
+  typedef group-ipv6 {
+    type inet:ipv6-address-no-zone {
+      pattern 'fd00:4903:.*' {
+        error-message
+          "IPv6 addresses must come from the group block fd00:4903::/32.";
+      }
+    }
+    description
+      "An IPv6 address inside fd00:4903::/32 (compressed form).";
+  }
+
+  typedef group-ipv6-prefix {
+    type inet:ipv6-prefix {
+      pattern 'fd00:4903:.*/(3[2-9]|[4-9][0-9]|1[01][0-9]|12[0-8])' {
+        error-message
+          "IPv6 prefixes must be inside fd00:4903::/32.";
+      }
+    }
+    description
+      "An IPv6 prefix inside fd00:4903::/32.";
+  }
+
+  typedef id {
+    type string {
+      length "1..32";
+      pattern '[a-z][a-z0-9-]*' {
+        error-message
+          "IDs start with a lowercase letter and use only a-z, 0-9 and '-'.";
+      }
+    }
+    description
+      "A stable logical ID, used by device adapters and probes.";
+  }
+
+  container network {
+    description
+      "The whole Teras Hub network. It is the single source of truth.";
+    must "tenant[id = 'startup'] and tenant[id = 'research'] and tenant[id = 'bms']" {
+      error-message
+        "The three required tenants (startup, research, bms) must all be present.";
+    }
+    must "tenant[id = 'startup']/ipv4-subnet = tenant[id = 'research']/ipv4-subnet" {
+      error-message
+        "The start-up and research group must keep their shared IPv4 subnet.";
+    }
+    must "tenant[id = 'bms']/protected = 'true'" {
+      error-message
+        "The building systems tenant (bms) must be protected.";
+    }
+    must "count(device[role = 'spine']) >= 2" {
+      error-message
+        "Two spines are needed for a redundant underlay.";
+    }
+
+    leaf owner-id-last4 {
+      type string {
+        pattern '4903' {
+          error-message
+            "The address block belongs to the lowest student ID in the group, 4903.";
+        }
+      }
+      mandatory true;
+      description
+        "Last 4 digits of the student ID that owns the address block.";
+    }
+
+    container reserved {
+      description
+        "Ranges that tenants must never use (checked by the preflight).";
+      leaf underlay {
+        type group-ipv4-prefix;
+        mandatory true;
+        description
+          "Pool for underlay links and VTEP loopbacks.";
+      }
+      leaf management {
+        type group-ipv4-prefix;
+        mandatory true;
+        description
+          "Reserved management range.";
+      }
+    }
+
+    list device {
+      key "name";
+      unique "loopback";
+      description
+        "A fabric device: an FRR spine or an OVS/FRR leaf VTEP.";
+      must "role = 'spine' or loopback" {
+        error-message
+          "Every leaf needs a VTEP loopback address.";
+      }
+      must "role = 'leaf' or count(../link[spine = current()/name]) = count(../device[role = 'leaf'])" {
+        error-message
+          "Every spine must link to every leaf (full leaf-spine mesh).";
+      }
+      must "role = 'spine' or count(../link[leaf = current()/name]) = count(../device[role = 'spine'])" {
+        error-message
+          "Every leaf must link to every spine, so it keeps a path if one uplink fails.";
+      }
+      leaf name {
+        type id;
+        description
+          "Device ID, e.g. s1 or l1.";
+      }
+      leaf role {
+        type enumeration {
+          enum spine {
+            description
+              "Routes outer (underlay) traffic between leaves.";
+          }
+          enum leaf {
+            description
+              "Attaches endpoints; is a VXLAN tunnel endpoint.";
+          }
+        }
+        mandatory true;
+        description
+          "What the device does.";
+      }
+      leaf loopback {
+        type group-ipv4;
+        description
+          "VTEP source address (/32), advertised by OSPF. Leaves only.";
+      }
+    }
+
+    list link {
+      key "id";
+      unique "spine leaf";
+      unique "subnet";
+      description
+        "An underlay point-to-point link between a spine and a leaf.";
+      leaf id {
+        type uint8 {
+          range "1..64";
+        }
+        description
+          "Link number, as on the topology drawing.";
+      }
+      leaf spine {
+        type leafref {
+          path "../../device/name";
+        }
+        must "../../device[name = current()]/role = 'spine'" {
+          error-message
+            "The spine end of a link must be a spine.";
+        }
+        mandatory true;
+        description
+          "The spine end.";
+      }
+      leaf leaf {
+        type leafref {
+          path "../../device/name";
+        }
+        must "../../device[name = current()]/role = 'leaf'" {
+          error-message
+            "The leaf end of a link must be a leaf.";
+        }
+        mandatory true;
+        description
+          "The leaf end.";
+      }
+      leaf subnet {
+        type group-ipv4-prefix {
+          pattern '.*/30' {
+            error-message
+              "Underlay links are /30 point-to-point subnets.";
+          }
+        }
+        mandatory true;
+        description
+          "The link's /30 subnet.";
+      }
+    }
+
+    list tenant {
+      key "id";
+      unique "vni";
+      unique "vlan";
+      description
+        "A tenant, carried in its own VXLAN overlay.";
+      must "protected = 'true' or "
+         + "not(../tenant[protected = 'true']/ipv4-subnet = ipv4-subnet)" {
+        error-message
+          "No tenant may use the building systems' subnet.";
+      }
+      leaf id {
+        type id;
+        description
+          "Tenant ID: startup, research or bms.";
+      }
+      leaf name {
+        type string;
+        description
+          "Who the tenant is.";
+      }
+      leaf vlan {
+        type uint16 {
+          range "2..4094";
+        }
+        mandatory true;
+        description
+          "Local access VLAN on each leaf, mapped to the tenant's VNI.";
+      }
+      leaf vni {
+        type uint32 {
+          range "1..16777215";
+        }
+        mandatory true;
+        description
+          "VXLAN Network Identifier (24 bits).";
+      }
+      leaf ipv4-subnet {
+        type group-ipv4-prefix;
+        mandatory true;
+        description
+          "The tenant's IPv4 subnet.";
+      }
+      leaf ipv6-prefix {
+        type group-ipv6-prefix;
+        mandatory true;
+        description
+          "The tenant's IPv6 prefix.";
+      }
+      leaf protected {
+        type boolean;
+        default "false";
+        description
+          "If true, no other tenant may ever reach this one.";
+      }
+    }
+
+    list attachment {
+      key "id";
+      unique "leaf port";
+      description
+        "An endpoint attached to an access port of a leaf, in one tenant.
+         Equal addresses are allowed in different tenants, never twice in
+         one tenant.";
+      must "count(../attachment[tenant = current()/tenant][ipv4 = current()/ipv4]) = 1" {
+        error-message
+          "Two endpoints in the same tenant share an IPv4 address.";
+      }
+      must "count(../attachment[tenant = current()/tenant][ipv6 = current()/ipv6]) = 1" {
+        error-message
+          "Two endpoints in the same tenant share an IPv6 address.";
+      }
+      leaf id {
+        type id;
+        description
+          "Endpoint ID, e.g. a1, b2, cctv.";
+      }
+      leaf label {
+        type string;
+        description
+          "Human name, e.g. Start-up 1.";
+      }
+      leaf tenant {
+        type leafref {
+          path "../../tenant/id";
+        }
+        mandatory true;
+        description
+          "The tenant (and so the VLAN/VNI) this port is admitted to.";
+      }
+      leaf leaf {
+        type leafref {
+          path "../../device/name";
+        }
+        must "../../device[name = current()]/role = 'leaf'" {
+          error-message
+            "Endpoints attach to a leaf, not a spine.";
+        }
+        mandatory true;
+        description
+          "The leaf the endpoint is plugged into.";
+      }
+      leaf port {
+        type string {
+          pattern 'eth([3-9]|[1-9][0-9])' {
+            error-message
+              "Access ports are eth3 and above (eth1/eth2 are the spine uplinks).";
+          }
+        }
+        mandatory true;
+        description
+          "The leaf's access port.";
+      }
+      leaf ipv4 {
+        type group-ipv4;
+        mandatory true;
+        description
+          "The endpoint's IPv4 address (inside its tenant subnet: preflight).";
+      }
+      leaf ipv6 {
+        type group-ipv6;
+        mandatory true;
+        description
+          "The endpoint's IPv6 address (inside its tenant prefix: preflight).";
+      }
+    }
+
+    container policy {
+      description
+        "The shared stateless access policy (ADR-003), one specification for
+         both backends, applied at the policy stage of one attachment.";
+      leaf stage {
+        type leafref {
+          path "../../attachment/id";
+        }
+        mandatory true;
+        description
+          "The attachment whose access stage enforces the policy (a1).";
+      }
+      leaf default-action {
+        type enumeration {
+          enum drop {
+            description
+              "Anything not allowed is dropped.";
+          }
+        }
+        mandatory true;
+        description
+          "Default-deny: the only accepted value is drop.";
+      }
+      list rule {
+        key "id";
+        ordered-by user;
+        unique "description";
+        description
+          "An allow rule. Everything else is dropped by default.";
+        must "../../attachment[id = current()/src]/tenant = ../../attachment[id = current()/dst]/tenant" {
+          error-message
+            "A policy rule cannot allow traffic between different tenants (so never into the BMS).";
+        }
+        must "src = ../stage or dst = ../stage" {
+          error-message
+            "A rule must involve the policy stage's own endpoint.";
+        }
+        must "(family = 'ipv4' and protocol != 'icmpv6') or (family = 'ipv6' and protocol != 'arp' and protocol != 'icmp')" {
+          error-message
+            "Protocol does not match the address family (arp/icmp are IPv4, icmpv6 is IPv6).";
+        }
+        leaf id {
+          type uint16 {
+            range "1..65535";
+          }
+          description
+            "Rule ID, also its priority order.";
+        }
+        leaf description {
+          type string {
+            length "1..64";
+          }
+          mandatory true;
+          description
+            "What the rule is for. Unique.";
+        }
+        leaf action {
+          type enumeration {
+            enum allow {
+              description
+                "Forward matching traffic.";
+            }
+          }
+          mandatory true;
+          description
+            "Rules only allow; the default drops the rest.";
+        }
+        leaf family {
+          type enumeration {
+            enum ipv4;
+            enum ipv6;
+          }
+          mandatory true;
+          description
+            "IP family. IPv4 and IPv6 need separate rules.";
+        }
+        leaf protocol {
+          type enumeration {
+            enum tcp;
+            enum udp;
+            enum icmp;
+            enum icmpv6;
+            enum arp;
+          }
+          mandatory true;
+          description
+            "Protocol matched.";
+        }
+        leaf src {
+          type leafref {
+            path "../../../attachment/id";
+          }
+          mandatory true;
+          description
+            "Source endpoint.";
+        }
+        leaf dst {
+          type leafref {
+            path "../../../attachment/id";
+          }
+          mandatory true;
+          description
+            "Destination endpoint.";
+        }
+        leaf src-port {
+          when "../protocol = 'tcp' or ../protocol = 'udp'";
+          type inet:port-number {
+            range "1..65535";
+          }
+          description
+            "Source port (for reply traffic).";
+        }
+        leaf dst-port {
+          when "../protocol = 'tcp' or ../protocol = 'udp'";
+          type inet:port-number {
+            range "1..65535";
+          }
+          description
+            "Destination port (the service).";
+        }
+      }
+    }
+  }
+}
