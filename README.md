@@ -19,12 +19,19 @@ The team acts as the network engineering team for Teras Hub, a co-working buildi
 
 ### Network address allocation
 
-The group uses the address block associated with the lowest student ID, **4903**:
+The group uses the address block of the member with the lowest student ID: **4903, Cheong Li Hua**.
 
 - IPv4 allocation: `10.3.0.0/16`
 - IPv6 allocation: `fd00:4903::/32`
 
-Use canonical network notation (`10.3.0.0/16`, not `10.03.0.0/16`). The team must document the detailed subnet/VLAN/VNI allocation in `docs/architecture/ADDRESSING_PLAN.md` before implementation. Avoid assigning overlapping subnets across the underlay and tenant address spaces unless the design intentionally requires tenant overlap.
+| Range | Use | VLAN / VNI |
+|---|---|---|
+| `10.3.0.0/24` | Underlay: six /30 spine–leaf links (`10.3.0.0/30` … `10.3.0.20/30`) and VTEP loopbacks `10.3.0.101`–`103/32` | — |
+| `10.3.1.0/24`, `fd00:4903:1::/64` | Start-up (A) **and** research (B), shared on purpose | A: 10 / 100 · B: 20 / 200 |
+| `10.3.2.0/24`, `fd00:4903:2::/64` | Building systems (BMS), protected | 30 / 300 |
+| `10.3.3.0/24` | Management, reserved (nothing built there; the change service runs on the host, ADR-006) | — |
+
+IPv4 and IPv6 are both in scope. The full plan and the reasons are in [ADR-002](docs/adr/ADR-002.md); the machine-checked version is `intent/teras-hub.yaml`.
 
 ## Component requirements and ownership
 
@@ -35,10 +42,12 @@ Use canonical network notation (`10.3.0.0/16`, not `10.03.0.0/16`). The team mus
 - Validate valid and invalid intent examples; show that invalid input is rejected before deployment.
 - Document schema choices and validation evidence.
 
+**Status: built and tested.** Network file `intent/teras-hub.yaml`, model `yang/teras-hub.yang`, checker `automation/validate.py`, 37 invalid examples in `intent/examples/`, results in `evidence/c1/`. Decision: [ADR-001](docs/adr/ADR-001.md).
+
 ### C2 — Underlay and tenants (Sim Jing Jia, 4919)
 
 - Build the physical/logical topology using the environment specified by the project brief (for example Mininet or containers).
-- Implement the underlay and required primary/backup paths.
+- Implement the underlay with a backup path (two spines, OSPF + ECMP).
 - Implement separate tenant overlays using VXLAN.
 - Preserve the scenario's overlapping tenant IP requirement where specified.
 - Demonstrate tenant-to-tenant isolation and restrictions between tenants and BMS.
@@ -60,6 +69,8 @@ Use canonical network notation (`10.3.0.0/16`, not `10.03.0.0/16`). The team mus
 - Reject invalid changes before they are applied.
 - Record command output, API responses and verification evidence.
 
+**Status:** stage 1 (check) is built (`automation/validate.py`); the change service (read, plan, apply, verify) is next. Decision: [ADR-004](docs/adr/ADR-004.md).
+
 ### C5 — Monitoring and automatic recovery (Chaw Yen Hua, 5019)
 
 - Collect at least two meaningful network measurements/metrics.
@@ -67,6 +78,7 @@ Use canonical network notation (`10.3.0.0/16`, not `10.03.0.0/16`). The team mus
 - Implement at least one automatic recovery/remediation action.
 - Include safeguards (for example thresholds, cooldowns, bounded retries, or recovery verification) to avoid repeated or harmful actions.
 - Demonstrate normal operation, fault detection, recovery and post-recovery verification.
+- Alert email (optional, ADR-005): _not set yet; add the address here._
 
 ### C6 — Security (Chaw Yen Hua, 5019)
 
@@ -74,6 +86,47 @@ Use canonical network notation (`10.3.0.0/16`, not `10.03.0.0/16`). The team mus
 - Implement at least one security protection in the network or automation workflow.
 - Demonstrate the protection with a positive/negative test.
 - Document residual risks and limitations.
+
+## Decision records
+
+| ADR | Decision | Owner |
+|---|---|---|
+| [ADR-001](docs/adr/ADR-001.md) | One shared, checked network description is the source of truth (C1) | Yap Zhe Cheng (4982) |
+| [ADR-002](docs/adr/ADR-002.md) | Separate private networks for each tenant, over a network with a backup path (C2) | Sim Jing Jia (4919) |
+| [ADR-003](docs/adr/ADR-003.md) | One access rule set, built two ways and measured (C3) | Cheong Li Hua (4903) |
+| [ADR-004](docs/adr/ADR-004.md) | Check, plan, apply through a service, and verify against the real devices (C4) | Yap Zhe Cheng (4982) |
+| [ADR-005](docs/adr/ADR-005.md) | Show live network health and automatically fix one approved missing rule (C5) | Chaw Yen Hua (5019) |
+| [ADR-006](docs/adr/ADR-006.md) | Keep tenants apart and protect how changes are made (C6) | Chaw Yen Hua (5019) |
+
+One-page design diagram: [`docs/architecture/design-review/teras-hub-topology.png`](docs/architecture/design-review/teras-hub-topology.png).
+
+## How to check and run
+
+### Check the network file (C1)
+
+Inside the course tools container (Docker image built from the Week 8 `yanglab` container):
+
+```bash
+pyang --strict yang/teras-hub.yang
+python3 automation/validate.py intent/teras-hub.yaml
+sh tests/run_c1_tests.sh
+```
+
+The same checks run automatically on every pull request (`.github/workflows/c1-check.yml`).
+
+### Rebuild the whole network
+
+_To be added with the C4 change service (ADR-004): one documented command that rebuilds the network from scratch._
+
+### Tool versions
+
+| Tool | Version | Used for |
+|---|---|---|
+| pyang | 2.7.1 | Checking the YANG model (C1) |
+| yanglint (libyang) | 2.1.30 in the course container; Ubuntu 24.04 package in CI | Checking the network file against the model (C1) |
+| Python | 3 (with PyYAML 6.0.2) | Checker and preflight (C1) |
+
+_Other components add their tools here (FRR, OVS, Mininet, Prometheus, Grafana, …) as they are built._
 
 ## Required project outputs — verify against the official brief
 
@@ -115,28 +168,33 @@ Use the dates in the lecturer's latest announcement/official brief; the followin
 │   ├── DEVELOPMENT_GUIDE.md
 │   ├── architecture/
 │   │   ├── ARCHITECTURE_OVERVIEW.md
-│   │   └── ADDRESSING_PLAN.md
+│   │   ├── ADDRESSING_PLAN.md
+│   │   └── design-review/      # one-page design diagram (PNG, PDF)
 │   ├── adr/
 │   │   ├── README.md
-│   │   └── ADR-001-template.md ... ADR-006-template.md
+│   │   └── ADR-001.md ... ADR-006.md
 │   └── report/
 │       └── REPORT_OUTLINE.md
-├── intent/                 # C1: intent examples and schema inputs
-├── yang/                   # C1: YANG model
+├── .github/workflows/      # C1 check on every pull request
+├── intent/                 # C1: teras-hub.yaml + examples/ (good and 37 invalid)
+├── yang/                   # C1: teras-hub.yang
 ├── topology/               # C2: topology and underlay
 ├── overlays/               # C2: VXLAN and tenant configuration
 ├── comparison/             # C3: traditional and programmable variants
-├── automation/             # C4: validate / plan / apply / verify
+├── automation/             # C4: validate.py (stage 1); change service next
 ├── monitoring/             # C5: metrics and dashboard
 ├── recovery/               # C5: remediation logic
 ├── security/               # C6: risk assessment and protection
-├── tests/                  # integration and regression tests
+├── tests/                  # run_c1_tests.sh, test_fingerprint.py; integration tests later
 └── evidence/
     ├── c1/ ... c6/
     └── curveball/
 ```
 
 ## Working agreement
+
+**Meeting times:** _to be filled in by the team._
+**How disagreements are settled:** _to be filled in by the team._
 
 1. Each member owns their assigned component but must coordinate interfaces with the other owners.
 2. Agree on shared topology, VLAN/VNI/subnet identifiers, API contract and file formats before implementation.
@@ -153,4 +211,6 @@ Complete this declaration honestly in the final README/report according to the l
 
 ## Status
 
-This repository currently provides the project structure and planning templates. Replace placeholders with the team's actual design, implementation, test evidence and final decisions.
+- Design: ADR-001 to ADR-006 agreed and recorded in `docs/adr/`.
+- C1 (intent with a schema): built and tested; evidence in `evidence/c1/`.
+- C2–C6: being built according to their ADRs.
