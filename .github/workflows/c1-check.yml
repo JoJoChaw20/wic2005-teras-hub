@@ -1,0 +1,32 @@
+# C1 check (ADR-001): every pull request and every push to main must pass the intent checks.
+# Make it blocking in GitHub: Settings -> Branches -> branch protection for main ->
+# "Require status checks to pass before merging" -> select "c1-check".
+name: c1-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  c1-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned tools (pyang, PyYAML, yanglint)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libyang2-tools || sudo apt-get install -y libyang-tools
+          sudo pip install --break-system-packages --ignore-installed pyang==2.7.1 PyYAML==6.0.2
+          yanglint --version
+          pyang --version
+
+      - name: Step 1 - pyang checks the YANG model
+        run: pyang --strict yang/teras-hub.yang
+
+      - name: Step 2 and 3 - yanglint + preflight on the real intent
+        run: python3 automation/validate.py intent/teras-hub.yaml
+
+      - name: All C1 tests (37 bad examples, good example, fingerprint)
+        run: sh tests/run_c1_tests.sh
