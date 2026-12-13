@@ -6,7 +6,7 @@
 
 The team acts as the network engineering team for Teras Hub, a co-working building in Cyberjaya. The network must support separate tenants (a software start-up and a university research group) that may use overlapping IP addresses, alongside building-management systems (BMS) such as CCTV, door access and sensors. Tenant traffic must remain isolated, and tenants must not gain unauthorised access to BMS resources.
 
-**Important:** Treat the lecturer's official mini-project brief as the source of truth. This repository is a planning scaffold; update it if the brief or lecturer feedback specifies different details.
+**Important:** Treat the lecturer's official mini-project brief as the source of truth. Update the project design and implementation if the brief or lecturer feedback specifies different details.
 
 ## Group details
 
@@ -214,5 +214,8 @@ Complete this declaration honestly in the final README/report according to the l
 ## Status
 
 - Design: ADR-001 to ADR-006 agreed and recorded in `docs/adr/`.
-- C1 (intent with a schema): built and tested; evidence in `evidence/c1/`.
-- C2–C6: being built according to their ADRs.
+- C1 intent validation is built and tested.
+- C2 topology and tenant isolation, C3 experiments, and the C4 change service remain to be built.
+- C5 monitoring and hardened simulated recovery are built and merged into `main`. Live automatic recovery remains disabled.
+- C6's host-only validation service is built and merged into `main`. Live tenant isolation and network-changing operations remain pending.
+- End-to-end integration is pending. See the [project plan](docs/PROJECT_PLAN.md) for owners, evidence and outstanding work.
