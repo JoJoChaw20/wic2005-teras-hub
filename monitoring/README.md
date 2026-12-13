@@ -72,7 +72,7 @@ After C2 confirms the topology, configure the live probes.
 3. Copy [prometheus/prometheus.yml](prometheus/prometheus.yml) and replace `exporter:9108` with the confirmed scrape addresses. Set `C5_PROMETHEUS_CONFIG` to the absolute path to that copy and run `docker compose -f monitoring/docker-compose.yml up -d prometheus grafana`. Coordinate any scrape access with C2 so tenant isolation is preserved.
 4. Verify that the live series come from the intended namespaces. Capture genuine normal and fault observations under [evidence/c5](../evidence/c5/README.md), recording the probe source, destination, measurement window and fault conditions.
 
-When C4 is ready, the exporter and dashboard can continue to operate independently. For a later recovery phase, agree on C4's supported read, check, plan, apply and verify contract so recovery can corroborate probe failures against live policy state and use C4 for approved changes.
+The exporter and dashboard operate independently of C4. The [recovery implementation](../recovery/README.md) covers the simulator. Live recovery depends on the C4 read, check, plan, apply and verify contract so probe failures can be checked against live policy state before approved changes.
 
 ## Tests
 
@@ -99,4 +99,4 @@ The tests use ICMP command fixtures, Prometheus metric exposition and disposable
 
 ## Limitations
 
-ICMP is an end-to-end reachability signal. Filtering or rate limiting can look like loss and a working alternate route can hide an individual interface failure. TCP confirms a handshake only. Overlapping tenants require separate probe vantage points. The non-root exporter needs permission to send ICMP echo requests in its deployed namespace. Resolver process startup and cleanup can add operating-system overhead to the TCP deadline. The ADR-005 alert/webhook and recovery workflow are pending.
+ICMP is an end-to-end reachability signal. Filtering or rate limiting can look like loss and a working alternate route can hide an individual interface failure. TCP confirms a handshake only. Overlapping tenants require separate probe vantage points. The non-root exporter needs permission to send ICMP echo requests in its deployed namespace. Resolver process startup and cleanup can add operating-system overhead to the TCP deadline. Grafana alert delivery and live recovery integration remain pending.

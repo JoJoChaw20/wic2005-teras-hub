@@ -6,14 +6,18 @@ This document is the team's shared checklist. The official WIC2005 mini-project 
 
 ## C1–C6 completion tracker
 
-| Component | Owner | Implementation complete | Tests/evidence complete | Integrated |
-|---|---|---:|---:|---:|
-| C1 — Intent and schema | Yap Zhe Cheng (4982) | [ ] | [ ] | [ ] |
-| C2 — Underlay and tenants | Sim Jing Jia (4919) | [ ] | [ ] | [ ] |
-| C3 — One function, two ways | Cheong Li Hua (4903) | [ ] | [ ] | [ ] |
-| C4 — Safe change pipeline | Yap Zhe Cheng (4982) | [ ] | [ ] | [ ] |
-| C5 — Monitoring and recovery | Chaw Yen Hua (5019) | [ ] | [ ] | [ ] |
-| C6 — Security | Chaw Yen Hua (5019) | [ ] | [ ] | [ ] |
+| Component | Owner | Implementation status | Current evidence or repository location | Outstanding work |
+|---|---|---|---|---|
+| C1 — Intent and schema | Yap Zhe Cheng (4982) | Built and tested | [Intent](../intent/teras-hub.yaml), [YANG schema](../yang/teras-hub.yang), [validator](../automation/validate.py) and [validation evidence](../evidence/c1/README.md) | Verify that rejected changes leave devices unchanged once the C4 service is available. |
+| C2 — Underlay and tenants | Sim Jing Jia (4919) | Not yet built | [Topology](../topology/README.md) and [overlay](../overlays/README.md) scaffolds | Build the topology, routing and tenant overlays. Verify failover, tenant isolation and building-management system (BMS) restrictions. |
+| C3 — One function, two ways | Cheong Li Hua (4903) | Not yet built | [Traditional](../comparison/traditional/README.md) and [programmable](../comparison/programmable/README.md) scaffolds | Implement both approaches, run comparable fault tests and collect measurements. |
+| C4 — Safe change pipeline | Yap Zhe Cheng (4982) | Controlled change service not yet built. The existing check stage uses C1. | [Pipeline plan](../automation/README.md) and [C1 validator](../automation/validate.py) | Implement live readback, plan, apply and verify. Demonstrate drift detection, idempotency and safe failure handling. |
+| C5 — Monitoring and recovery | Chaw Yen Hua (5019) | Phase 1 monitoring complete. Phase 2 simulated recovery implemented and hardened. Merged into `main` through [PR #5](https://github.com/JoJoChaw20/wic2005-teras-hub/pull/5). | [Monitoring](../monitoring/README.md), [recovery](../recovery/README.md) and [test and demonstration evidence](../evidence/c5/README.md) | Verify the C2 probe path and the C4 change contract. Live automatic recovery remains disabled. |
+| C6 — Security | Chaw Yen Hua (5019) | Validation-only management service built and locally tested. Committed on `feature/c6-management` and merged into `main` through [PR #6](https://github.com/JoJoChaw20/wic2005-teras-hub/pull/6). | [Management service](../security/README.md) and [local test evidence](../evidence/c6/README.md) | Deploy and test the documented SSH tunnel, verify C2 tenant isolation and BMS protection, and integrate with C4 when network-changing operations are available. |
+
+- **C5 recovery scope.** The simulator can restore only IPv4 forward rule 10. Reply rule 11 must already be present and correct.
+- **C6 service scope.** The host-loopback-only service uses bearer-token authentication, device and operation allowlists, C1 intent validation, and audit logging with secret redaction. SSH tunnel deployment is pending, and C4 network-changing operations are unavailable.
+- **Overall integration.** End-to-end project integration is pending. Merge status reflects remote `main` at `efd070c`, checked on 14 December 2026.
 
 ## Group deliverables checklist
 

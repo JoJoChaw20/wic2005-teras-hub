@@ -2,9 +2,11 @@
 
 Keep actual outputs with the command, platform and test conditions. Use generated dummy tokens and exclude headers, credentials and environment dumps.
 
+The implemented service validates intent through C1 after authenticating the request on host loopback. C4 network-changing operations are unavailable.
+
 - **Local and mocked coverage.** Capture `python -B -m unittest discover -s security/tests -v`. The suite checks authentication, IPv4 and IPv6 loopback binding, allowlists, malformed and out-of-scope requests, invalid paths, redaction, audit failure and the absent C4 adapter.
 - **Real C1 validation.** Repeat the suite with PyYAML and `yanglint` installed. The HTTP integration test checks baseline acceptance and invalid intent rejection through the unchanged C1 validator. Record the separate C1 schema, intent, fixture and fingerprint results.
-- **Process and listener checks.** Capture startup and shutdown, redacted audit events and response codes. Listener tests on loopback are local evidence. Record SSH forwarding only after actually testing it on the approved host.
+- **Local HTTP demonstration.** Capture startup and shutdown, redacted audit events and response codes. Loopback listener and HTTP results provide local evidence. The documented SSH forward still needs deployment and testing on the approved host.
 - **Live C2 and C4 evidence.** Pending. Collect IPv4 and IPv6 request results from both tenant networks, representative BMS restrictions and allowed flows, a verified management forwarding path, and authoritative C4 plan and apply results after integration.
 
 ## Local verification results
