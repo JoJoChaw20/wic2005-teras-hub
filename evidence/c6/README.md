@@ -1,2 +1,18 @@
 # C6 Evidence
-Store genuine test outputs, screenshots, logs and measurements for this area. Include a short note explaining each item and how it was produced.
+
+Keep actual outputs with the command, platform and test conditions. Use generated dummy tokens and exclude headers, credentials and environment dumps.
+
+- **Local and mocked coverage.** Capture `python -B -m unittest discover -s security/tests -v`. The suite checks authentication, IPv4 and IPv6 loopback binding, allowlists, malformed and out-of-scope requests, invalid paths, redaction, audit failure and the absent C4 adapter.
+- **Real C1 validation.** Repeat the suite with PyYAML and `yanglint` installed. The HTTP integration test checks baseline acceptance and invalid intent rejection through the unchanged C1 validator. Record the separate C1 schema, intent, fixture and fingerprint results.
+- **Process and listener checks.** Capture startup and shutdown, redacted audit events and response codes. Listener tests on loopback are local evidence. Record SSH forwarding only after actually testing it on the approved host.
+- **Live C2 and C4 evidence.** Pending. Collect IPv4 and IPv6 request results from both tenant networks, representative BMS restrictions and allowed flows, a verified management forwarding path, and authoritative C4 plan and apply results after integration.
+
+## Local verification results
+
+| Check | Environment and observed result |
+| --- | --- |
+| `python -B -m unittest discover -s security/tests -q` | Linux Python 3.12, PyYAML 6.0.2 and yanglint 3.12.2 in an isolated Docker container with networking disabled and the checkout mounted read-only. **22 passed**, including real C1 validation, symlink escape refusal and both loopback families. |
+| Same C6 test command | Windows Python 3.13. **20 passed, 2 skipped**. The native environment lacked yanglint and permission to create test symlinks. Both cases ran on Linux. |
+| `pyang --strict yang/teras-hub.yang` and `python3 automation/validate.py intent/teras-hub.yaml` | Linux verification container. The schema and canonical intent passed. |
+| Existing `tests/run_c1_tests.sh` | Linux verification container. **1 valid fixture accepted, 37 invalid fixtures rejected, and all 4 fingerprint checks passed.** The Windows checkout used CRLF, so the original script was read with normalized line endings in memory and passed to `sh -c` with `tests/run_c1_tests.sh` as its script name. The checkout was untouched. |
+| `python -B -m security --bind ADDRESS --port 0 --audit-log PATH` | Separate Linux CLI runs on `127.0.0.1` and `::1`, using generated dummy tokens. Each returned **401** for missing and wrong credentials, **200** for the baseline, **422** for the invalid fixture, and **501** for apply. SIGTERM stopped each process and recorded shutdown. The dummy token was absent from responses, process output and audit records. |
