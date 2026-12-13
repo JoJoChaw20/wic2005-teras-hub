@@ -87,6 +87,8 @@ IPv4 and IPv6 are both in scope. The full plan and the reasons are in [ADR-002](
 - Demonstrate the protection with a positive/negative test.
 - Document residual risks and limitations.
 
+Run and test the validation-only C6 management service using the [C6 instructions](security/README.md).
+
 ## Decision records
 
 | ADR | Decision | Owner |
