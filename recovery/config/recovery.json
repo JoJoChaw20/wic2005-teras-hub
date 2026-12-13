@@ -1,0 +1,9 @@
+{
+  "failed_checks": 3,
+  "check_interval": 2,
+  "cooldown": 60,
+  "max_attempts": 2,
+  "attempt_window": 600,
+  "max_sample_age": 15,
+  "operation_timeout": 20
+}
