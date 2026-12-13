@@ -1,0 +1,12 @@
+# Standalone Docker demo. These probes never use the C2 topology.
+environment: simulated
+source: demo-exporter
+interval_seconds: 5
+stale_after_seconds: 30
+timeout_seconds: 1
+ping_count: 3
+targets:
+  - name: demo-a2
+    tenant: simulated-startup
+    address: demo-target
+    tcp_port: 8080

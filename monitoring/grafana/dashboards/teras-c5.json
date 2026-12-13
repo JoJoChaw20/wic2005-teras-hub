@@ -1,0 +1,345 @@
+{
+  "uid": "teras-c5-monitoring",
+  "title": "Teras Hub C5 Monitoring",
+  "schemaVersion": 41,
+  "editable": false,
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "refresh": "5s",
+  "tags": [
+    "teras-hub",
+    "c5"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "ICMP round-trip time",
+      "type": "timeseries",
+      "description": "Mean round-trip time across replies in each ICMP batch. Failed or unavailable batches leave a gap.",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "custom": {
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "teras_probe_rtt_milliseconds",
+          "legendFormat": "{{environment}} / {{source}} / {{tenant}} / {{target}} ({{address}})",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "ICMP packet loss",
+      "type": "timeseries",
+      "description": "Fraction of requests without replies in one complete ICMP batch. The demo sends three requests at one-second spacing. Live batch size comes from the exporter's ping_count.",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "custom": {
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "teras_probe_packet_loss_ratio",
+          "legendFormat": "{{environment}} / {{source}} / {{tenant}} / {{target}} ({{address}})",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Link availability",
+      "type": "state-timeline",
+      "description": "ICMP reachability from the named probe source. Unknown includes probe errors and stale measurements.",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Down",
+                  "color": "red",
+                  "index": 1
+                },
+                "1": {
+                  "text": "Up",
+                  "color": "green",
+                  "index": 2
+                },
+                "-1": {
+                  "text": "Unknown",
+                  "color": "gray",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "custom": {
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "teras_probe_link_up",
+          "legendFormat": "{{environment}} / {{source}} / {{tenant}} / {{target}} ({{address}})",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "TCP service availability",
+      "type": "state-timeline",
+      "description": "TCP connection result from the named probe source to the target port.",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Down",
+                  "color": "red",
+                  "index": 1
+                },
+                "1": {
+                  "text": "Up",
+                  "color": "green",
+                  "index": 2
+                },
+                "-1": {
+                  "text": "Unknown",
+                  "color": "gray",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "custom": {
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "teras_probe_tcp_up",
+          "legendFormat": "{{environment}} / {{source}} / {{tenant}} / {{target}} ({{address}}):{{port}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Probe data freshness",
+      "type": "state-timeline",
+      "description": "ICMP and TCP age independently. A fresh probe may still report Unknown if it encountered an error.",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Fresh",
+                  "color": "green",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Stale",
+                  "color": "orange",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "custom": {
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "teras_probe_result_stale",
+          "legendFormat": "{{environment}} / {{source}} / {{tenant}} / {{target}} ({{address}}) / {{probe}}",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Prometheus scrape status",
+      "type": "state-timeline",
+      "description": "Scrape status is independent of whether the network target is reachable.",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Down",
+                  "color": "red",
+                  "index": 1
+                },
+                "1": {
+                  "text": "Up",
+                  "color": "green",
+                  "index": 2
+                },
+                "-1": {
+                  "text": "Unknown",
+                  "color": "gray",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "custom": {
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "up{job=\"teras-monitoring\"}",
+          "legendFormat": "{{instance}}",
+          "range": true
+        }
+      ]
+    }
+  ]
+}
