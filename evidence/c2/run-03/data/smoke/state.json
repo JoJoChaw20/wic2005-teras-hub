@@ -1,0 +1,1389 @@
+{
+  "s1": {
+    "namespace": "net:[4026532713]",
+    "addresses": [
+      {
+        "ifindex": 1,
+        "ifname": "lo",
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 65536,
+        "qdisc": "noqueue",
+        "operstate": "UNKNOWN",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "loopback",
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00",
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "127.0.0.1",
+            "prefixlen": 8,
+            "scope": "host",
+            "label": "lo",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "::1",
+            "prefixlen": 128,
+            "scope": "host",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 2,
+        "link_index": 2,
+        "ifname": "eth1",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "f6:74:60:dc:c1:4c",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 0,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.2",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth1",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::f474:60ff:fedc:c14c",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 3,
+        "link_index": 2,
+        "ifname": "eth2",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "ee:ec:a9:28:b5:86",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 1,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.10",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth2",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::ecec:a9ff:fe28:b586",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 4,
+        "link_index": 2,
+        "ifname": "eth3",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "42:5c:9d:ca:f5:d6",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 2,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.18",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth3",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::405c:9dff:feca:f5d6",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      }
+    ],
+    "links": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 minmtu 0 maxmtu 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 \n2: eth1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether f6:74:60:dc:c1:4c brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n3: eth2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether ee:ec:a9:28:b5:86 brd ff:ff:ff:ff:ff:ff link-netnsid 1 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n4: eth3@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether 42:5c:9d:ca:f5:d6 brd ff:ff:ff:ff:ff:ff link-netnsid 2 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n",
+    "nexthops": [
+      {
+        "id": 3,
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 4,
+        "dev": "eth3",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 12,
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 14,
+        "dev": "eth3",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 20,
+        "gateway": "10.3.0.9",
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 23,
+        "gateway": "10.3.0.17",
+        "dev": "eth3",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 27,
+        "group": [
+          {
+            "id": 20
+          },
+          {
+            "id": 23
+          }
+        ],
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 29,
+        "gateway": "10.3.0.1",
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      }
+    ],
+    "routes": [
+      {
+        "dst": "10.3.0.0/30",
+        "dev": "eth1",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.2",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.4/30",
+        "nhid": 29,
+        "gateway": "10.3.0.1",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.8/30",
+        "dev": "eth2",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.10",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.12/30",
+        "nhid": 20,
+        "gateway": "10.3.0.9",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.16/30",
+        "dev": "eth3",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.18",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.20/30",
+        "nhid": 23,
+        "gateway": "10.3.0.17",
+        "dev": "eth3",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.101",
+        "nhid": 29,
+        "gateway": "10.3.0.1",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.102",
+        "nhid": 20,
+        "gateway": "10.3.0.9",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.103",
+        "nhid": 23,
+        "gateway": "10.3.0.17",
+        "dev": "eth3",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      }
+    ],
+    "ospf": "\nNeighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n10.3.0.101        1 Full/-          10.218s            2.781s 10.3.0.1        eth1:10.3.0.2                        1     0     0\n10.3.0.102        1 Full/-          15.682s            2.009s 10.3.0.9        eth2:10.3.0.10                       1     0     0\n10.3.0.103        1 Full/-          15.682s            2.246s 10.3.0.17       eth3:10.3.0.18                       1     0     0\n\n",
+    "frr": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4.4\nfrr defaults traditional\nhostname s1\nno ipv6 forwarding\nzebra nexthop-group keep 1\nhostname 807e06ce0621\ndomainname \nservice integrated-vtysh-config\n!\ninterface eth1\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\ninterface eth2\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\ninterface eth3\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\nrouter ospf\n ospf router-id 10.3.0.2\n maximum-paths 2\n passive-interface default\n network 10.3.0.0/30 area 0.0.0.0\n network 10.3.0.8/30 area 0.0.0.0\n network 10.3.0.16/30 area 0.0.0.0\nexit\n!\nend\n",
+    "ospf_routes": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO   10.3.0.0/30 [110/10] is directly connected, eth1, weight 1, 00:00:17\nO>* 10.3.0.4/30 [110/20] via 10.3.0.1, eth1, weight 1, 00:00:01\nO   10.3.0.8/30 [110/10] is directly connected, eth2, weight 1, 00:00:17\nO>* 10.3.0.12/30 [110/20] via 10.3.0.9, eth2, weight 1, 00:00:11\nO   10.3.0.16/30 [110/10] is directly connected, eth3, weight 1, 00:00:17\nO>* 10.3.0.20/30 [110/20] via 10.3.0.17, eth3, weight 1, 00:00:11\nO>* 10.3.0.101/32 [110/10] via 10.3.0.1, eth1, weight 1, 00:00:01\nO>* 10.3.0.102/32 [110/10] via 10.3.0.9, eth2, weight 1, 00:00:11\nO>* 10.3.0.103/32 [110/10] via 10.3.0.17, eth3, weight 1, 00:00:11\n",
+    "ovs": null
+  },
+  "s2": {
+    "namespace": "net:[4026532821]",
+    "addresses": [
+      {
+        "ifindex": 1,
+        "ifname": "lo",
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 65536,
+        "qdisc": "noqueue",
+        "operstate": "UNKNOWN",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "loopback",
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00",
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "127.0.0.1",
+            "prefixlen": 8,
+            "scope": "host",
+            "label": "lo",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "::1",
+            "prefixlen": 128,
+            "scope": "host",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 2,
+        "link_index": 3,
+        "ifname": "eth1",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "62:d0:fa:c1:12:95",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 0,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.6",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth1",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::60d0:faff:fec1:1295",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 3,
+        "link_index": 3,
+        "ifname": "eth2",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "e2:62:c4:26:78:2a",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 1,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.14",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth2",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::e062:c4ff:fe26:782a",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 4,
+        "link_index": 3,
+        "ifname": "eth3",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "32:7d:f8:1c:84:15",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 2,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.22",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth3",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::307d:f8ff:fe1c:8415",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      }
+    ],
+    "links": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 minmtu 0 maxmtu 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 \n2: eth1@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether 62:d0:fa:c1:12:95 brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n3: eth2@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether e2:62:c4:26:78:2a brd ff:ff:ff:ff:ff:ff link-netnsid 1 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n4: eth3@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether 32:7d:f8:1c:84:15 brd ff:ff:ff:ff:ff:ff link-netnsid 2 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n",
+    "nexthops": [
+      {
+        "id": 4,
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 5,
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 6,
+        "dev": "eth3",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 14,
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 20,
+        "gateway": "10.3.0.13",
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 23,
+        "gateway": "10.3.0.5",
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 25,
+        "gateway": "10.3.0.21",
+        "dev": "eth3",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      }
+    ],
+    "routes": [
+      {
+        "dst": "10.3.0.0/30",
+        "nhid": 23,
+        "gateway": "10.3.0.5",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.4/30",
+        "dev": "eth1",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.6",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.8/30",
+        "nhid": 20,
+        "gateway": "10.3.0.13",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.12/30",
+        "dev": "eth2",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.14",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.16/30",
+        "nhid": 25,
+        "gateway": "10.3.0.21",
+        "dev": "eth3",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.20/30",
+        "dev": "eth3",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.22",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.101",
+        "nhid": 23,
+        "gateway": "10.3.0.5",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.102",
+        "nhid": 20,
+        "gateway": "10.3.0.13",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.103",
+        "nhid": 25,
+        "gateway": "10.3.0.21",
+        "dev": "eth3",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      }
+    ],
+    "ospf": "\nNeighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n10.3.0.101        1 Full/-          15.637s            2.592s 10.3.0.5        eth1:10.3.0.6                        0     0     0\n10.3.0.102        1 Full/-          10.637s            2.821s 10.3.0.13       eth2:10.3.0.14                       0     0     0\n10.3.0.103        1 Full/-          15.637s            2.058s 10.3.0.21       eth3:10.3.0.22                       0     0     0\n\n",
+    "frr": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4.4\nfrr defaults traditional\nhostname s2\nno ipv6 forwarding\nzebra nexthop-group keep 1\nhostname 807e06ce0621\ndomainname \nservice integrated-vtysh-config\n!\ninterface eth1\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\ninterface eth2\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\ninterface eth3\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\nrouter ospf\n ospf router-id 10.3.0.6\n maximum-paths 2\n passive-interface default\n network 10.3.0.4/30 area 0.0.0.0\n network 10.3.0.12/30 area 0.0.0.0\n network 10.3.0.20/30 area 0.0.0.0\nexit\n!\nend\n",
+    "ospf_routes": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO>* 10.3.0.0/30 [110/20] via 10.3.0.5, eth1, weight 1, 00:00:11\nO   10.3.0.4/30 [110/10] is directly connected, eth1, weight 1, 00:00:17\nO>* 10.3.0.8/30 [110/20] via 10.3.0.13, eth2, weight 1, 00:00:11\nO   10.3.0.12/30 [110/10] is directly connected, eth2, weight 1, 00:00:17\nO>* 10.3.0.16/30 [110/20] via 10.3.0.21, eth3, weight 1, 00:00:06\nO   10.3.0.20/30 [110/10] is directly connected, eth3, weight 1, 00:00:17\nO>* 10.3.0.101/32 [110/10] via 10.3.0.5, eth1, weight 1, 00:00:11\nO>* 10.3.0.102/32 [110/10] via 10.3.0.13, eth2, weight 1, 00:00:11\nO>* 10.3.0.103/32 [110/10] via 10.3.0.21, eth3, weight 1, 00:00:06\n",
+    "ovs": null
+  },
+  "l1": {
+    "namespace": "net:[4026532929]",
+    "addresses": [
+      {
+        "ifindex": 1,
+        "ifname": "lo",
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 65536,
+        "qdisc": "noqueue",
+        "operstate": "UNKNOWN",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "loopback",
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00",
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "127.0.0.1",
+            "prefixlen": 8,
+            "scope": "host",
+            "label": "lo",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet",
+            "local": "10.3.0.101",
+            "prefixlen": 32,
+            "scope": "global",
+            "label": "lo",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "::1",
+            "prefixlen": 128,
+            "scope": "host",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 2,
+        "link_index": 2,
+        "ifname": "eth1",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "a6:74:40:b7:9a:73",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 0,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.1",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth1",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::a474:40ff:feb7:9a73",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 3,
+        "link_index": 2,
+        "ifname": "eth2",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "c6:ff:d1:3d:ac:5e",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 1,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.5",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth2",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::c4ff:d1ff:fe3d:ac5e",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      }
+    ],
+    "links": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 minmtu 0 maxmtu 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 \n2: eth1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether a6:74:40:b7:9a:73 brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n3: eth2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether c6:ff:d1:3d:ac:5e brd ff:ff:ff:ff:ff:ff link-netnsid 1 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n",
+    "nexthops": [
+      {
+        "id": 4,
+        "dev": "lo",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 5,
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 6,
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 14,
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 18,
+        "gateway": "10.3.0.6",
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 24,
+        "gateway": "10.3.0.2",
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 25,
+        "group": [
+          {
+            "id": 18
+          },
+          {
+            "id": 24
+          }
+        ],
+        "protocol": "zebra",
+        "flags": []
+      }
+    ],
+    "routes": [
+      {
+        "dst": "10.3.0.0/30",
+        "dev": "eth1",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.1",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.4/30",
+        "dev": "eth2",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.5",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.8/30",
+        "nhid": 24,
+        "gateway": "10.3.0.2",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.12/30",
+        "nhid": 18,
+        "gateway": "10.3.0.6",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.16/30",
+        "nhid": 24,
+        "gateway": "10.3.0.2",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.20/30",
+        "nhid": 18,
+        "gateway": "10.3.0.6",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.102",
+        "nhid": 25,
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.103",
+        "nhid": 25,
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      }
+    ],
+    "ospf": "\nNeighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n10.3.0.2          1 Full/-          10.595s            2.553s 10.3.0.2        eth1:10.3.0.1                        1     0     0\n10.3.0.6          1 Full/-          15.825s            2.175s 10.3.0.6        eth2:10.3.0.5                        0     0     0\n\n",
+    "frr": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4.4\nfrr defaults traditional\nhostname l1\nno ipv6 forwarding\nzebra nexthop-group keep 1\nhostname 807e06ce0621\ndomainname \nservice integrated-vtysh-config\n!\ninterface eth1\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\ninterface eth2\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\nrouter ospf\n ospf router-id 10.3.0.101\n maximum-paths 2\n passive-interface default\n network 10.3.0.0/30 area 0.0.0.0\n network 10.3.0.4/30 area 0.0.0.0\n network 10.3.0.101/32 area 0.0.0.0\nexit\n!\nend\n",
+    "ospf_routes": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO   10.3.0.0/30 [110/10] is directly connected, eth1, weight 1, 00:00:17\nO   10.3.0.4/30 [110/10] is directly connected, eth2, weight 1, 00:00:17\nO>* 10.3.0.8/30 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:01\nO>* 10.3.0.12/30 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:11\nO>* 10.3.0.16/30 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:01\nO>* 10.3.0.20/30 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:11\nO   10.3.0.101/32 [110/0] is directly connected, lo, weight 1, 00:00:17\nO>* 10.3.0.102/32 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:01\n  *                        via 10.3.0.6, eth2, weight 1, 00:00:01\nO>* 10.3.0.103/32 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:01\n  *                        via 10.3.0.6, eth2, weight 1, 00:00:01\n",
+    "ovs": null
+  },
+  "l2": {
+    "namespace": "net:[4026533037]",
+    "addresses": [
+      {
+        "ifindex": 1,
+        "ifname": "lo",
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 65536,
+        "qdisc": "noqueue",
+        "operstate": "UNKNOWN",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "loopback",
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00",
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "127.0.0.1",
+            "prefixlen": 8,
+            "scope": "host",
+            "label": "lo",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet",
+            "local": "10.3.0.102",
+            "prefixlen": 32,
+            "scope": "global",
+            "label": "lo",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "::1",
+            "prefixlen": 128,
+            "scope": "host",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 2,
+        "link_index": 3,
+        "ifname": "eth1",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "82:e8:26:b5:02:1b",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 0,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.9",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth1",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::80e8:26ff:feb5:21b",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 3,
+        "link_index": 3,
+        "ifname": "eth2",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "52:f4:77:0f:b9:84",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 1,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.13",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth2",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::50f4:77ff:fe0f:b984",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      }
+    ],
+    "links": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 minmtu 0 maxmtu 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 \n2: eth1@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether 82:e8:26:b5:02:1b brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n3: eth2@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether 52:f4:77:0f:b9:84 brd ff:ff:ff:ff:ff:ff link-netnsid 1 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n",
+    "nexthops": [
+      {
+        "id": 4,
+        "dev": "lo",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 5,
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 6,
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 14,
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 18,
+        "gateway": "10.3.0.14",
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 21,
+        "gateway": "10.3.0.10",
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 25,
+        "group": [
+          {
+            "id": 18
+          },
+          {
+            "id": 21
+          }
+        ],
+        "protocol": "zebra",
+        "flags": []
+      }
+    ],
+    "routes": [
+      {
+        "dst": "10.3.0.0/30",
+        "nhid": 21,
+        "gateway": "10.3.0.10",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.4/30",
+        "nhid": 18,
+        "gateway": "10.3.0.14",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.8/30",
+        "dev": "eth1",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.9",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.12/30",
+        "dev": "eth2",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.13",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.16/30",
+        "nhid": 21,
+        "gateway": "10.3.0.10",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.20/30",
+        "nhid": 18,
+        "gateway": "10.3.0.14",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.101",
+        "nhid": 25,
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.103",
+        "nhid": 25,
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      }
+    ],
+    "ospf": "\nNeighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n10.3.0.2          1 Full/-          16.255s            2.743s 10.3.0.10       eth1:10.3.0.9                        0     0     0\n10.3.0.6          1 Full/-          16.022s            2.978s 10.3.0.14       eth2:10.3.0.13                       0     0     0\n\n",
+    "frr": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4.4\nfrr defaults traditional\nhostname l2\nno ipv6 forwarding\nzebra nexthop-group keep 1\nhostname 807e06ce0621\ndomainname \nservice integrated-vtysh-config\n!\ninterface eth1\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\ninterface eth2\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\nrouter ospf\n ospf router-id 10.3.0.102\n maximum-paths 2\n passive-interface default\n network 10.3.0.8/30 area 0.0.0.0\n network 10.3.0.12/30 area 0.0.0.0\n network 10.3.0.102/32 area 0.0.0.0\nexit\n!\nend\n",
+    "ospf_routes": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO>* 10.3.0.0/30 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:11\nO>* 10.3.0.4/30 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:11\nO   10.3.0.8/30 [110/10] is directly connected, eth1, weight 1, 00:00:17\nO   10.3.0.12/30 [110/10] is directly connected, eth2, weight 1, 00:00:16\nO>* 10.3.0.16/30 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:11\nO>* 10.3.0.20/30 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:11\nO>* 10.3.0.101/32 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:01\n  *                        via 10.3.0.14, eth2, weight 1, 00:00:01\nO   10.3.0.102/32 [110/0] is directly connected, lo, weight 1, 00:00:16\nO>* 10.3.0.103/32 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:06\n  *                        via 10.3.0.14, eth2, weight 1, 00:00:06\n",
+    "ovs": null
+  },
+  "l3": {
+    "namespace": "net:[4026533145]",
+    "addresses": [
+      {
+        "ifindex": 1,
+        "ifname": "lo",
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 65536,
+        "qdisc": "noqueue",
+        "operstate": "UNKNOWN",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "loopback",
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00",
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "127.0.0.1",
+            "prefixlen": 8,
+            "scope": "host",
+            "label": "lo",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet",
+            "local": "10.3.0.103",
+            "prefixlen": 32,
+            "scope": "global",
+            "label": "lo",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "::1",
+            "prefixlen": 128,
+            "scope": "host",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 2,
+        "link_index": 4,
+        "ifname": "eth1",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "2a:79:80:35:8c:18",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 0,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.17",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth1",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::2879:80ff:fe35:8c18",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      },
+      {
+        "ifindex": 3,
+        "link_index": 4,
+        "ifname": "eth2",
+        "flags": [
+          "BROADCAST",
+          "MULTICAST",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 1500,
+        "qdisc": "noqueue",
+        "operstate": "UP",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "ether",
+        "address": "aa:e9:dc:67:60:f9",
+        "broadcast": "ff:ff:ff:ff:ff:ff",
+        "link_netnsid": 1,
+        "addr_info": [
+          {
+            "family": "inet",
+            "local": "10.3.0.21",
+            "prefixlen": 30,
+            "scope": "global",
+            "label": "eth2",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "fe80::a8e9:dcff:fe67:60f9",
+            "prefixlen": 64,
+            "scope": "link",
+            "valid_life_time": 4294967295,
+            "preferred_life_time": 4294967295
+          }
+        ]
+      }
+    ],
+    "links": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 minmtu 0 maxmtu 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 \n2: eth1@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether 2a:79:80:35:8c:18 brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n3: eth2@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\n    link/ether aa:e9:dc:67:60:f9 brd ff:ff:ff:ff:ff:ff link-netnsid 1 promiscuity 0 minmtu 68 maxmtu 65535 \n    veth addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 \n",
+    "nexthops": [
+      {
+        "id": 4,
+        "dev": "lo",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 5,
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 6,
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 14,
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 18,
+        "gateway": "10.3.0.22",
+        "dev": "eth2",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 22,
+        "gateway": "10.3.0.18",
+        "dev": "eth1",
+        "scope": "link",
+        "protocol": "zebra",
+        "flags": []
+      },
+      {
+        "id": 23,
+        "group": [
+          {
+            "id": 18
+          },
+          {
+            "id": 22
+          }
+        ],
+        "protocol": "zebra",
+        "flags": []
+      }
+    ],
+    "routes": [
+      {
+        "dst": "10.3.0.0/30",
+        "nhid": 22,
+        "gateway": "10.3.0.18",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.4/30",
+        "nhid": 18,
+        "gateway": "10.3.0.22",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.8/30",
+        "nhid": 22,
+        "gateway": "10.3.0.18",
+        "dev": "eth1",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.12/30",
+        "nhid": 18,
+        "gateway": "10.3.0.22",
+        "dev": "eth2",
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.16/30",
+        "dev": "eth1",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.17",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.20/30",
+        "dev": "eth2",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "10.3.0.21",
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.101",
+        "nhid": 23,
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      },
+      {
+        "dst": "10.3.0.102",
+        "nhid": 23,
+        "protocol": "ospf",
+        "metric": 20,
+        "flags": []
+      }
+    ],
+    "ospf": "\nNeighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n10.3.0.2          1 Full/-          16.454s            2.544s 10.3.0.18       eth1:10.3.0.17                       0     0     0\n10.3.0.6          1 Full/-          16.221s            2.779s 10.3.0.22       eth2:10.3.0.21                       0     0     0\n\n",
+    "frr": "Building configuration...\n\nCurrent configuration:\n!\nfrr version 8.4.4\nfrr defaults traditional\nhostname l3\nno ipv6 forwarding\nzebra nexthop-group keep 1\nhostname 807e06ce0621\ndomainname \nservice integrated-vtysh-config\n!\ninterface eth1\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\ninterface eth2\n ip ospf cost 10\n ip ospf dead-interval 3\n ip ospf hello-interval 1\n ip ospf network point-to-point\n no ip ospf passive\nexit\n!\nrouter ospf\n ospf router-id 10.3.0.103\n maximum-paths 2\n passive-interface default\n network 10.3.0.16/30 area 0.0.0.0\n network 10.3.0.20/30 area 0.0.0.0\n network 10.3.0.103/32 area 0.0.0.0\nexit\n!\nend\n",
+    "ospf_routes": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO>* 10.3.0.0/30 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:11\nO>* 10.3.0.4/30 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:11\nO>* 10.3.0.8/30 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:11\nO>* 10.3.0.12/30 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:11\nO   10.3.0.16/30 [110/10] is directly connected, eth1, weight 1, 00:00:16\nO   10.3.0.20/30 [110/10] is directly connected, eth2, weight 1, 00:00:16\nO>* 10.3.0.101/32 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:01\n  *                        via 10.3.0.22, eth2, weight 1, 00:00:01\nO>* 10.3.0.102/32 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:11\n  *                        via 10.3.0.22, eth2, weight 1, 00:00:11\nO   10.3.0.103/32 [110/0] is directly connected, lo, weight 1, 00:00:16\n",
+    "ovs": null
+  }
+}
