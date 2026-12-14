@@ -218,7 +218,7 @@ Use the dates in the lecturer's latest announcement/official brief; the followin
 
 **C2 — Sim Jing Jia (4919) · Level 3 (Open)**
 
-I used ChatGPT mainly to check and debug the C2 lab, especially ECMP recovery after link failures and packet capture errors. It also helped me revise the configuration and test scripts.
+I used ChatGPT mainly to check and debug the C2 lab. It helped me brainstorm ways to restore both ECMP paths after a link failure and explained why OSPF neighbours could return to the FULL state while Linux still showed only one next hop. I also used it for help editing the network configuration and fixing packet capture errors in the test scripts.
 
 I reran the live test suite on my laptop and reported a mismatch in the packet counts. The coding agent corrected the offline checker and verified my run using the unchanged captures. The [C2 evidence record](https://github.com/JoJoChaw20/wic2005-teras-hub/blob/feature/c2-topology/evidence/c2/README.md) documents the original runs and their limitations.
 
