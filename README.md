@@ -214,9 +214,13 @@ Use the dates in the lecturer's latest announcement/official brief; the followin
 7. Keep the root README and setup instructions updated whenever the run procedure changes.
 8. Everyone should review and understand the integrated system, not only their own folder.
 
-## AI-use declaration
+## AI use
 
-**C2 · Sim Jing Jia (4919), 14 December 2026.** OpenAI Codex assisted with the existing Mininet lab, FRR diagnosis and configuration, Linux next-hop checks, native VXLAN and OVS configuration helpers, test design, Python and shell code, documentation and pull request preparation. Codex ran Docker commands on the local machine, compared Zebra settings, investigated failed captures, rebuilt the image and checked the resulting logs and PCAP files. The [evidence record](evidence/c2/README.md) includes failed attempts, the passing run and its limitations. These were AI-operated tests. Independent manual reproduction and review by the member and team are still pending.
+**C2 — Sim Jing Jia (4919) · Level 3 (Open)**
+
+I used ChatGPT with Codex mainly to check and debug the C2 lab, especially ECMP recovery after link failures and packet capture errors. The coding agent also wrote and revised configuration and test scripts, ran the Docker tests, and helped prepare the documentation and pull request.
+
+I reran the live suite on my laptop and reported a packet count mismatch. The agent corrected the offline checker and verified my run using the unchanged captures. The [C2 evidence record](evidence/c2/README.md) documents the original runs and their limitations.
 
 Each member should record any additional AI assistance and the independent checks they actually completed in the final report.
 
