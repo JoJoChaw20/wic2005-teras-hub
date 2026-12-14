@@ -218,11 +218,9 @@ Use the dates in the lecturer's latest announcement/official brief; the followin
 
 **C2 — Sim Jing Jia (4919) · Level 3 (Open)**
 
-I used ChatGPT with Codex mainly to check and debug the C2 lab, especially ECMP recovery after link failures and packet capture errors. The coding agent also wrote and revised configuration and test scripts, ran the Docker tests, and helped prepare the documentation and pull request.
+I used ChatGPT mainly to check and debug the C2 lab, especially ECMP recovery after link failures and packet capture errors. It also helped me revise the configuration and test scripts.
 
-I reran the live suite on my laptop and reported a packet count mismatch. The agent corrected the offline checker and verified my run using the unchanged captures. The [C2 evidence record](evidence/c2/README.md) documents the original runs and their limitations.
-
-Each member should record any additional AI assistance and the independent checks they actually completed in the final report.
+I reran the live test suite on my laptop and reported a mismatch in the packet counts. The coding agent corrected the offline checker and verified my run using the unchanged captures. The [C2 evidence record](https://github.com/JoJoChaw20/wic2005-teras-hub/blob/feature/c2-topology/evidence/c2/README.md) documents the original runs and their limitations.
 
 ## Status
 
