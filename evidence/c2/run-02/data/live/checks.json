@@ -1,0 +1,152 @@
+[
+  {
+    "phase": "baseline",
+    "test": "a1-a2-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.1.20 (10.3.1.20) 56(84) bytes of data.\n64 bytes from 10.3.1.20: icmp_seq=1 ttl=64 time=2.78 ms\n64 bytes from 10.3.1.20: icmp_seq=2 ttl=64 time=1.82 ms\n\n--- 10.3.1.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.824/2.300/2.776/0.476 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "a1-a2-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:1::20 (fd00:4903:1::20) 56 data bytes\n64 bytes from fd00:4903:1::20: icmp_seq=1 ttl=64 time=2.62 ms\n64 bytes from fd00:4903:1::20: icmp_seq=2 ttl=64 time=1.59 ms\n\n--- fd00:4903:1::20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.593/2.107/2.622/0.514 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "b1-b2-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.1.20 (10.3.1.20) 56(84) bytes of data.\n64 bytes from 10.3.1.20: icmp_seq=1 ttl=64 time=1.86 ms\n64 bytes from 10.3.1.20: icmp_seq=2 ttl=64 time=1.38 ms\n\n--- 10.3.1.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 202ms\nrtt min/avg/max/mdev = 1.375/1.617/1.860/0.242 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "b1-b2-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:1::20 (fd00:4903:1::20) 56 data bytes\n64 bytes from fd00:4903:1::20: icmp_seq=1 ttl=64 time=1.66 ms\n64 bytes from fd00:4903:1::20: icmp_seq=2 ttl=64 time=1.25 ms\n\n--- fd00:4903:1::20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.246/1.450/1.655/0.204 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "sensor-cctv-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.2.20 (10.3.2.20) 56(84) bytes of data.\n64 bytes from 10.3.2.20: icmp_seq=1 ttl=64 time=2.38 ms\n64 bytes from 10.3.2.20: icmp_seq=2 ttl=64 time=1.29 ms\n\n--- 10.3.2.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.293/1.838/2.383/0.545 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "sensor-cctv-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:2::20 (fd00:4903:2::20) 56 data bytes\n64 bytes from fd00:4903:2::20: icmp_seq=1 ttl=64 time=1.29 ms\n64 bytes from fd00:4903:2::20: icmp_seq=2 ttl=64 time=0.836 ms\n\n--- fd00:4903:2::20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 0.836/1.060/1.285/0.224 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "sensor-door-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.2.30 (10.3.2.30) 56(84) bytes of data.\n64 bytes from 10.3.2.30: icmp_seq=1 ttl=64 time=1.79 ms\n64 bytes from 10.3.2.30: icmp_seq=2 ttl=64 time=1.96 ms\n\n--- 10.3.2.30 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 202ms\nrtt min/avg/max/mdev = 1.786/1.872/1.959/0.086 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "sensor-door-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:2::30 (fd00:4903:2::30) 56 data bytes\n64 bytes from fd00:4903:2::30: icmp_seq=1 ttl=64 time=1.62 ms\n64 bytes from fd00:4903:2::30: icmp_seq=2 ttl=64 time=1.09 ms\n\n--- fd00:4903:2::30 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.087/1.351/1.615/0.264 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "a2-a1-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.1.10 (10.3.1.10) 56(84) bytes of data.\n64 bytes from 10.3.1.10: icmp_seq=1 ttl=64 time=1.32 ms\n64 bytes from 10.3.1.10: icmp_seq=2 ttl=64 time=1.16 ms\n\n--- 10.3.1.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.159/1.241/1.324/0.082 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "a2-a1-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:1::10 (fd00:4903:1::10) 56 data bytes\n64 bytes from fd00:4903:1::10: icmp_seq=1 ttl=64 time=1.02 ms\n64 bytes from fd00:4903:1::10: icmp_seq=2 ttl=64 time=1.74 ms\n\n--- fd00:4903:1::10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.015/1.376/1.737/0.361 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "b2-b1-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.1.10 (10.3.1.10) 56(84) bytes of data.\n64 bytes from 10.3.1.10: icmp_seq=1 ttl=64 time=0.789 ms\n64 bytes from 10.3.1.10: icmp_seq=2 ttl=64 time=1.21 ms\n\n--- 10.3.1.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 0.789/0.998/1.207/0.209 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "b2-b1-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:1::10 (fd00:4903:1::10) 56 data bytes\n64 bytes from fd00:4903:1::10: icmp_seq=1 ttl=64 time=0.894 ms\n64 bytes from fd00:4903:1::10: icmp_seq=2 ttl=64 time=1.08 ms\n\n--- fd00:4903:1::10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 200ms\nrtt min/avg/max/mdev = 0.894/0.985/1.076/0.091 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "cctv-sensor-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.2.10 (10.3.2.10) 56(84) bytes of data.\n64 bytes from 10.3.2.10: icmp_seq=1 ttl=64 time=0.870 ms\n64 bytes from 10.3.2.10: icmp_seq=2 ttl=64 time=1.38 ms\n\n--- 10.3.2.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 0.870/1.124/1.379/0.254 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "cctv-sensor-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:2::10 (fd00:4903:2::10) 56 data bytes\n64 bytes from fd00:4903:2::10: icmp_seq=1 ttl=64 time=0.878 ms\n64 bytes from fd00:4903:2::10: icmp_seq=2 ttl=64 time=1.15 ms\n\n--- fd00:4903:2::10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 0.878/1.015/1.153/0.137 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "cctv-door-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.2.30 (10.3.2.30) 56(84) bytes of data.\n64 bytes from 10.3.2.30: icmp_seq=1 ttl=64 time=1.08 ms\n64 bytes from 10.3.2.30: icmp_seq=2 ttl=64 time=0.498 ms\n\n--- 10.3.2.30 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 0.498/0.786/1.075/0.288 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "cctv-door-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:2::30 (fd00:4903:2::30) 56 data bytes\n64 bytes from fd00:4903:2::30: icmp_seq=1 ttl=64 time=0.866 ms\n64 bytes from fd00:4903:2::30: icmp_seq=2 ttl=64 time=4.45 ms\n\n--- fd00:4903:2::30 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 210ms\nrtt min/avg/max/mdev = 0.866/2.660/4.454/1.794 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "door-sensor-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.2.10 (10.3.2.10) 56(84) bytes of data.\n64 bytes from 10.3.2.10: icmp_seq=1 ttl=64 time=0.738 ms\n64 bytes from 10.3.2.10: icmp_seq=2 ttl=64 time=1.08 ms\n\n--- 10.3.2.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 210ms\nrtt min/avg/max/mdev = 0.738/0.907/1.077/0.169 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "door-sensor-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:2::10 (fd00:4903:2::10) 56 data bytes\n64 bytes from fd00:4903:2::10: icmp_seq=1 ttl=64 time=0.717 ms\n64 bytes from fd00:4903:2::10: icmp_seq=2 ttl=64 time=1.77 ms\n\n--- fd00:4903:2::10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 203ms\nrtt min/avg/max/mdev = 0.717/1.242/1.768/0.525 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "door-cctv-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.2.20 (10.3.2.20) 56(84) bytes of data.\n64 bytes from 10.3.2.20: icmp_seq=1 ttl=64 time=0.254 ms\n64 bytes from 10.3.2.20: icmp_seq=2 ttl=64 time=0.489 ms\n\n--- 10.3.2.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 202ms\nrtt min/avg/max/mdev = 0.254/0.371/0.489/0.117 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "door-cctv-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:2::20 (fd00:4903:2::20) 56 data bytes\n64 bytes from fd00:4903:2::20: icmp_seq=1 ttl=64 time=0.212 ms\n64 bytes from fd00:4903:2::20: icmp_seq=2 ttl=64 time=0.349 ms\n\n--- fd00:4903:2::20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 204ms\nrtt min/avg/max/mdev = 0.212/0.280/0.349/0.068 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "vxlan-a1-a2",
+    "passed": true,
+    "detail": "PING 10.3.1.20 (10.3.1.20) 56(84) bytes of data.\n64 bytes from 10.3.1.20: icmp_seq=1 ttl=64 time=1.19 ms\n64 bytes from 10.3.1.20: icmp_seq=2 ttl=64 time=1.76 ms\n\n--- 10.3.1.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.189/1.472/1.756/0.283 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "vxlan-b1-b2",
+    "passed": true,
+    "detail": "PING 10.3.1.20 (10.3.1.20) 56(84) bytes of data.\n64 bytes from 10.3.1.20: icmp_seq=1 ttl=64 time=0.812 ms\n64 bytes from 10.3.1.20: icmp_seq=2 ttl=64 time=1.84 ms\n\n--- 10.3.1.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 202ms\nrtt min/avg/max/mdev = 0.812/1.327/1.843/0.515 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "vxlan-sensor-cctv",
+    "passed": true,
+    "detail": "PING 10.3.2.20 (10.3.2.20) 56(84) bytes of data.\n64 bytes from 10.3.2.20: icmp_seq=1 ttl=64 time=0.720 ms\n64 bytes from 10.3.2.20: icmp_seq=2 ttl=64 time=1.04 ms\n\n--- 10.3.2.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 205ms\nrtt min/avg/max/mdev = 0.720/0.881/1.042/0.161 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "mtu-1450-ipv4",
+    "passed": true,
+    "detail": "PING 10.3.1.20 (10.3.1.20) 1422(1450) bytes of data.\n1430 bytes from 10.3.1.20: icmp_seq=1 ttl=64 time=1.44 ms\n1430 bytes from 10.3.1.20: icmp_seq=2 ttl=64 time=1.73 ms\n\n--- 10.3.1.20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.436/1.584/1.733/0.148 ms\n"
+  },
+  {
+    "phase": "baseline",
+    "test": "mtu-1450-ipv6",
+    "passed": true,
+    "detail": "PING fd00:4903:1::20 (fd00:4903:1::20) 1402 data bytes\n1410 bytes from fd00:4903:1::20: icmp_seq=1 ttl=64 time=1.27 ms\n1410 bytes from fd00:4903:1::20: icmp_seq=2 ttl=64 time=1.55 ms\n\n--- fd00:4903:1::20 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 201ms\nrtt min/avg/max/mdev = 1.266/1.408/1.551/0.142 ms\n"
+  }
+]

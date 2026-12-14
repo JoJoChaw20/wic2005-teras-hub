@@ -1,0 +1,406 @@
+VALID: intent/teras-hub.yaml matches teras-hub.yang and passes the preflight
+intent fingerprint (sha256, canonical JSON): ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3
+Linux 5.15.167.4-microsoft-standard-WSL2
+zebra version 8.4.4
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+configured with:
+	'--build=x86_64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/x86_64-linux-gnu' '--libexecdir=${prefix}/lib/x86_64-linux-gnu' '--disable-maintainer-mode' '--localstatedir=/var/run/frr' '--sbindir=/usr/lib/frr' '--sysconfdir=/etc/frr' '--with-vtysh-pager=/usr/bin/pager' '--libdir=/usr/lib/x86_64-linux-gnu/frr' '--with-moduledir=/usr/lib/x86_64-linux-gnu/frr/modules' '--disable-dependency-tracking' '--enable-rpki' '--disable-scripting' '--disable-pim6d' '--with-libpam' '--enable-doc' '--enable-doc-html' '--enable-snmp' '--enable-fpm' '--disable-protobuf' '--disable-zeromq' '--enable-ospfapi' '--enable-bgp-vnc' '--enable-multipath=256' '--enable-user=frr' '--enable-group=frr' '--enable-vty-group=frrvty' '--enable-configfile-mask=0640' '--enable-logfile-mask=0640' 'build_alias=x86_64-linux-gnu' 'PYTHON=python3'
+Zebra mode keep-1
+# CONFIG_IP_ROUTE_MULTIPATH is not set
+sysctl: cannot stat /proc/sys/net/ipv4/fib_multipath_hash_policy: No such file or directory
+*** Error setting resource limits. Mininet's performance may be affected.
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4.4
+frr defaults traditional
+hostname l1
+no ipv6 forwarding
+zebra nexthop-group keep 1
+hostname 22e4ac7abd2a
+domainname 
+service integrated-vtysh-config
+!
+interface eth1
+ ip ospf cost 10
+ ip ospf dead-interval 3
+ ip ospf hello-interval 1
+ ip ospf network point-to-point
+ no ip ospf passive
+exit
+!
+interface eth2
+ ip ospf cost 10
+ ip ospf dead-interval 3
+ ip ospf hello-interval 1
+ ip ospf network point-to-point
+ no ip ospf passive
+exit
+!
+router ospf
+ ospf router-id 10.3.0.101
+ maximum-paths 2
+ passive-interface default
+ network 10.3.0.0/30 area 0.0.0.0
+ network 10.3.0.4/30 area 0.0.0.0
+ network 10.3.0.101/32 area 0.0.0.0
+exit
+!
+end
+
+{
+  "neighbors":{
+    "10.3.0.2":[
+      {
+        "priority":1,
+        "state":"Full\/-",
+        "nbrPriority":1,
+        "nbrState":"Full\/-",
+        "converged":"Full",
+        "role":"DROther",
+        "upTimeInMsec":10201,
+        "deadTimeMsecs":2998,
+        "routerDeadIntervalTimerDueMsec":2998,
+        "upTime":"10.201s",
+        "deadTime":"2.998s",
+        "address":"10.3.0.2",
+        "ifaceAddress":"10.3.0.2",
+        "ifaceName":"eth1:10.3.0.1",
+        "retransmitCounter":1,
+        "linkStateRetransmissionListCounter":1,
+        "requestCounter":0,
+        "linkStateRequestListCounter":0,
+        "dbSummaryCounter":0,
+        "databaseSummaryListCounter":0
+      }
+    ],
+    "10.3.0.6":[
+      {
+        "priority":1,
+        "state":"Full\/-",
+        "nbrPriority":1,
+        "nbrState":"Full\/-",
+        "converged":"Full",
+        "role":"DROther",
+        "upTimeInMsec":15428,
+        "deadTimeMsecs":2570,
+        "routerDeadIntervalTimerDueMsec":2570,
+        "upTime":"15.428s",
+        "deadTime":"2.570s",
+        "address":"10.3.0.6",
+        "ifaceAddress":"10.3.0.6",
+        "ifaceName":"eth2:10.3.0.5",
+        "retransmitCounter":0,
+        "linkStateRetransmissionListCounter":0,
+        "requestCounter":0,
+        "linkStateRequestListCounter":0,
+        "dbSummaryCounter":0,
+        "databaseSummaryListCounter":0
+      }
+    ]
+  }
+}
+
+before Mon Dec 14 13:22:26 2026
+s1 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.101        1 Full/-          10.260s            2.738s 10.3.0.1        eth1:10.3.0.2                        1     0     0
+10.3.0.102        1 Full/-          15.713s            2.967s 10.3.0.9        eth2:10.3.0.10                       0     0     0
+10.3.0.103        1 Full/-          15.713s            2.199s 10.3.0.17       eth3:10.3.0.18                       1     0     0
+
+
+s2 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.101        1 Full/-          15.545s            2.681s 10.3.0.5        eth1:10.3.0.6                        0     0     0
+10.3.0.102        1 Full/-          15.544s            2.910s 10.3.0.13       eth2:10.3.0.14                       0     0     0
+10.3.0.103        1 Full/-          10.544s            2.142s 10.3.0.21       eth3:10.3.0.22                       0     0     0
+
+
+l1 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.2          1 Full/-          10.387s            2.811s 10.3.0.2        eth1:10.3.0.1                        1     0     0
+10.3.0.6          1 Full/-          15.614s            2.384s 10.3.0.6        eth2:10.3.0.5                        0     0     0
+
+
+l1 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O   10.3.0.0/30 [110/10] is directly connected, eth1, weight 1, 00:00:17
+O   10.3.0.4/30 [110/10] is directly connected, eth2, weight 1, 00:00:17
+O>* 10.3.0.8/30 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:01
+O>* 10.3.0.12/30 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:11
+O>* 10.3.0.16/30 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:01
+O>* 10.3.0.20/30 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:11
+O   10.3.0.101/32 [110/0] is directly connected, lo, weight 1, 00:00:17
+O>* 10.3.0.102/32 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:01
+  *                        via 10.3.0.6, eth2, weight 1, 00:00:01
+O>* 10.3.0.103/32 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:01
+  *                        via 10.3.0.6, eth2, weight 1, 00:00:01
+
+l1 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":5,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":14,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.6","dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":24,"gateway":"10.3.0.2","dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":25,"group":[{"id":18},{"id":24}],"protocol":"zebra","flags":[]}]
+
+l1 l2 [{'dst': '10.3.0.102', 'nhid': 25, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l1 l3 [{'dst': '10.3.0.103', 'nhid': 25, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l2 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.2          1 Full/-          16.013s            2.985s 10.3.0.10       eth1:10.3.0.9                        0     0     0
+10.3.0.6          1 Full/-          15.788s            2.210s 10.3.0.14       eth2:10.3.0.13                       0     0     0
+
+
+l2 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 10.3.0.0/30 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:11
+O>* 10.3.0.4/30 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:11
+O   10.3.0.8/30 [110/10] is directly connected, eth1, weight 1, 00:00:17
+O   10.3.0.12/30 [110/10] is directly connected, eth2, weight 1, 00:00:17
+O>* 10.3.0.16/30 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:11
+O>* 10.3.0.20/30 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:11
+O>* 10.3.0.101/32 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:01
+  *                        via 10.3.0.14, eth2, weight 1, 00:00:01
+O   10.3.0.102/32 [110/0] is directly connected, lo, weight 1, 00:00:17
+O>* 10.3.0.103/32 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:11
+  *                        via 10.3.0.14, eth2, weight 1, 00:00:11
+
+l2 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":5,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":14,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.14","dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":22,"gateway":"10.3.0.10","dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":23,"group":[{"id":18},{"id":22}],"protocol":"zebra","flags":[]}]
+
+l2 l1 [{'dst': '10.3.0.101', 'nhid': 23, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l2 l3 [{'dst': '10.3.0.103', 'nhid': 23, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l3 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.2          1 Full/-          16.166s            2.832s 10.3.0.18       eth1:10.3.0.17                       0     0     0
+10.3.0.6          1 Full/-          15.941s            2.057s 10.3.0.22       eth2:10.3.0.21                       0     0     0
+
+
+l3 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 10.3.0.0/30 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:11
+O>* 10.3.0.4/30 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:11
+O>* 10.3.0.8/30 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:11
+O>* 10.3.0.12/30 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:11
+O   10.3.0.16/30 [110/10] is directly connected, eth1, weight 1, 00:00:16
+O   10.3.0.20/30 [110/10] is directly connected, eth2, weight 1, 00:00:16
+O>* 10.3.0.101/32 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:01
+  *                        via 10.3.0.22, eth2, weight 1, 00:00:01
+O>* 10.3.0.102/32 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:06
+  *                        via 10.3.0.22, eth2, weight 1, 00:00:06
+O   10.3.0.103/32 [110/0] is directly connected, lo, weight 1, 00:00:16
+
+l3 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":5,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":14,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.22","dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":21,"gateway":"10.3.0.18","dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":25,"group":[{"id":18},{"id":21}],"protocol":"zebra","flags":[]}]
+
+l3 l1 [{'dst': '10.3.0.101', 'nhid': 25, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l3 l2 [{'dst': '10.3.0.102', 'nhid': 25, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+before PASS
+down Mon Dec 14 13:22:35 2026
+s1 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.102        1 Full/-          24.334s            2.348s 10.3.0.9        eth2:10.3.0.10                       1     0     0
+10.3.0.103        1 Full/-          24.334s            2.580s 10.3.0.17       eth3:10.3.0.18                       1     0     0
+
+
+s2 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.101        1 Full/-          24.167s            2.059s 10.3.0.5        eth1:10.3.0.6                        0     0     0
+10.3.0.102        1 Full/-          24.167s            2.291s 10.3.0.13       eth2:10.3.0.14                       0     0     0
+10.3.0.103        1 Full/-          19.167s            2.523s 10.3.0.21       eth3:10.3.0.22                       0     0     0
+
+
+l1 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.6          1 Full/-          24.222s            2.776s 10.3.0.6        eth2:10.3.0.5                        1     0     0
+
+
+l1 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O   10.3.0.4/30 [110/10] is directly connected, eth2, weight 1, 00:00:25
+O>* 10.3.0.8/30 [110/30] via 10.3.0.6, eth2, weight 1, 00:00:08
+O>* 10.3.0.12/30 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:19
+O>* 10.3.0.16/30 [110/30] via 10.3.0.6, eth2, weight 1, 00:00:08
+O>* 10.3.0.20/30 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:19
+O   10.3.0.101/32 [110/0] is directly connected, lo, weight 1, 00:00:25
+O>* 10.3.0.102/32 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:08
+O>* 10.3.0.103/32 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:08
+
+l1 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.6","dev":"eth2","scope":"link","protocol":"zebra","flags":[]}]
+
+l1 l2 [{'dst': '10.3.0.102', 'nhid': 18, 'gateway': '10.3.0.6', 'dev': 'eth2', 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l1 l3 [{'dst': '10.3.0.103', 'nhid': 18, 'gateway': '10.3.0.6', 'dev': 'eth2', 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l2 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.2          1 Full/-          24.597s            2.402s 10.3.0.10       eth1:10.3.0.9                        0     0     0
+10.3.0.6          1 Full/-          24.372s            2.627s 10.3.0.14       eth2:10.3.0.13                       0     0     0
+
+
+l2 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 10.3.0.4/30 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:19
+O   10.3.0.8/30 [110/10] is directly connected, eth1, weight 1, 00:00:25
+O   10.3.0.12/30 [110/10] is directly connected, eth2, weight 1, 00:00:25
+O>* 10.3.0.16/30 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:19
+O>* 10.3.0.20/30 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:19
+O>* 10.3.0.101/32 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:08
+O   10.3.0.102/32 [110/0] is directly connected, lo, weight 1, 00:00:25
+O>* 10.3.0.103/32 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:19
+  *                        via 10.3.0.14, eth2, weight 1, 00:00:19
+
+l2 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":5,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":14,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.14","dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":22,"gateway":"10.3.0.10","dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":23,"group":[{"id":18},{"id":22}],"protocol":"zebra","flags":[]}]
+
+l2 l1 [{'dst': '10.3.0.101', 'nhid': 18, 'gateway': '10.3.0.14', 'dev': 'eth2', 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l2 l3 [{'dst': '10.3.0.103', 'nhid': 23, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l3 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.2          1 Full/-          24.752s            2.246s 10.3.0.18       eth1:10.3.0.17                       0     0     0
+10.3.0.6          1 Full/-          24.527s            2.472s 10.3.0.22       eth2:10.3.0.21                       0     0     0
+
+
+l3 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 10.3.0.4/30 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:19
+O>* 10.3.0.8/30 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:19
+O>* 10.3.0.12/30 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:19
+O   10.3.0.16/30 [110/10] is directly connected, eth1, weight 1, 00:00:24
+O   10.3.0.20/30 [110/10] is directly connected, eth2, weight 1, 00:00:24
+O>* 10.3.0.101/32 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:08
+O>* 10.3.0.102/32 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:14
+  *                        via 10.3.0.22, eth2, weight 1, 00:00:14
+O   10.3.0.103/32 [110/0] is directly connected, lo, weight 1, 00:00:24
+
+l3 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":5,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":14,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.22","dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":21,"gateway":"10.3.0.18","dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":25,"group":[{"id":18},{"id":21}],"protocol":"zebra","flags":[]}]
+
+l3 l1 [{'dst': '10.3.0.101', 'nhid': 18, 'gateway': '10.3.0.22', 'dev': 'eth2', 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l3 l2 [{'dst': '10.3.0.102', 'nhid': 25, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+down PASS
+restored Mon Dec 14 13:22:40 2026
+s1 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.102        1 Full/-          29.036s            2.647s 10.3.0.9        eth2:10.3.0.10                       0     0     0
+10.3.0.103        1 Full/-          29.036s            2.880s 10.3.0.17       eth3:10.3.0.18                       0     0     0
+10.3.0.101        1 Full/-          3.183s             2.815s 10.3.0.1        eth1:10.3.0.2                        0     0     0
+
+
+s2 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.101        1 Full/-          28.866s            2.361s 10.3.0.5        eth1:10.3.0.6                        0     0     0
+10.3.0.102        1 Full/-          28.866s            2.592s 10.3.0.13       eth2:10.3.0.14                       0     0     0
+10.3.0.103        1 Full/-          23.866s            2.825s 10.3.0.21       eth3:10.3.0.22                       0     0     0
+
+
+l1 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.6          1 Full/-          28.921s            2.079s 10.3.0.6        eth2:10.3.0.5                        0     0     0
+10.3.0.2          1 Full/-          3.293s             2.706s 10.3.0.2        eth1:10.3.0.1                        0     0     0
+
+
+l1 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O   10.3.0.0/30 [110/10] is directly connected, eth1, weight 1, 00:00:05
+O   10.3.0.4/30 [110/10] is directly connected, eth2, weight 1, 00:00:30
+O>* 10.3.0.8/30 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:03
+O>* 10.3.0.12/30 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:24
+O>* 10.3.0.16/30 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:03
+O>* 10.3.0.20/30 [110/20] via 10.3.0.6, eth2, weight 1, 00:00:24
+O   10.3.0.101/32 [110/0] is directly connected, lo, weight 1, 00:00:30
+O>* 10.3.0.102/32 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:03
+  *                        via 10.3.0.6, eth2, weight 1, 00:00:03
+O>* 10.3.0.103/32 [110/20] via 10.3.0.2, eth1, weight 1, 00:00:03
+  *                        via 10.3.0.6, eth2, weight 1, 00:00:03
+
+l1 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":14,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.6","dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":31,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":35,"gateway":"10.3.0.2","dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":36,"group":[{"id":18},{"id":35}],"protocol":"zebra","flags":[]}]
+
+l1 l2 [{'dst': '10.3.0.102', 'nhid': 36, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l1 l3 [{'dst': '10.3.0.103', 'nhid': 36, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l2 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.2          1 Full/-          29.282s            2.717s 10.3.0.10       eth1:10.3.0.9                        0     0     0
+10.3.0.6          1 Full/-          29.057s            2.943s 10.3.0.14       eth2:10.3.0.13                       0     0     0
+
+
+l2 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 10.3.0.0/30 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:05
+O>* 10.3.0.4/30 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:24
+O   10.3.0.8/30 [110/10] is directly connected, eth1, weight 1, 00:00:30
+O   10.3.0.12/30 [110/10] is directly connected, eth2, weight 1, 00:00:30
+O>* 10.3.0.16/30 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:24
+O>* 10.3.0.20/30 [110/20] via 10.3.0.14, eth2, weight 1, 00:00:24
+O>* 10.3.0.101/32 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:03
+  *                        via 10.3.0.14, eth2, weight 1, 00:00:03
+O   10.3.0.102/32 [110/0] is directly connected, lo, weight 1, 00:00:30
+O>* 10.3.0.103/32 [110/20] via 10.3.0.10, eth1, weight 1, 00:00:24
+  *                        via 10.3.0.14, eth2, weight 1, 00:00:24
+
+l2 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":5,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":14,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.14","dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":22,"gateway":"10.3.0.10","dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":23,"group":[{"id":18},{"id":22}],"protocol":"zebra","flags":[]}]
+
+l2 l1 [{'dst': '10.3.0.101', 'nhid': 23, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l2 l3 [{'dst': '10.3.0.103', 'nhid': 23, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l3 
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.3.0.2          1 Full/-          29.421s            2.578s 10.3.0.18       eth1:10.3.0.17                       0     0     0
+10.3.0.6          1 Full/-          29.196s            2.804s 10.3.0.22       eth2:10.3.0.21                       0     0     0
+
+
+l3 Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 10.3.0.0/30 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:05
+O>* 10.3.0.4/30 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:24
+O>* 10.3.0.8/30 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:24
+O>* 10.3.0.12/30 [110/20] via 10.3.0.22, eth2, weight 1, 00:00:24
+O   10.3.0.16/30 [110/10] is directly connected, eth1, weight 1, 00:00:29
+O   10.3.0.20/30 [110/10] is directly connected, eth2, weight 1, 00:00:29
+O>* 10.3.0.101/32 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:03
+  *                        via 10.3.0.22, eth2, weight 1, 00:00:03
+O>* 10.3.0.102/32 [110/20] via 10.3.0.18, eth1, weight 1, 00:00:19
+  *                        via 10.3.0.22, eth2, weight 1, 00:00:19
+O   10.3.0.103/32 [110/0] is directly connected, lo, weight 1, 00:00:29
+
+l3 [{"id":4,"dev":"lo","scope":"link","protocol":"zebra","flags":[]},{"id":5,"dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":6,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":14,"dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":18,"gateway":"10.3.0.22","dev":"eth2","scope":"link","protocol":"zebra","flags":[]},{"id":21,"gateway":"10.3.0.18","dev":"eth1","scope":"link","protocol":"zebra","flags":[]},{"id":25,"group":[{"id":18},{"id":21}],"protocol":"zebra","flags":[]}]
+
+l3 l1 [{'dst': '10.3.0.101', 'nhid': 25, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+l3 l2 [{'dst': '10.3.0.102', 'nhid': 25, 'protocol': 'ospf', 'metric': 20, 'flags': []}]
+restored PASS
+2026/12/14 13:22:10 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+

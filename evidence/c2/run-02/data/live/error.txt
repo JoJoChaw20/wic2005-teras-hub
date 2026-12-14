@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/lab/topology/c2_lab.py", line 328, in main
+    verify(lab, args.evidence)
+  File "/lab/topology/verify.py", line 309, in verify
+    traffic()
+  File "/lab/topology/verify.py", line 268, in traffic
+    vxlan_capture(lab, directory, hosts, check, failed_spine)
+  File "/lab/topology/verify.py", line 171, in vxlan_capture
+    with capture(lab, lab.plan["spines"], directory / "vxlan", "any", "udp dst port 4789") as paths:
+  File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/lab/topology/verify.py", line 77, in capture
+    raise RuntimeError(f"{node}: unreliable capture {result}")
+RuntimeError: s2: unreliable capture {'exit': 0, 'stats': '84 packets captured\n472 packets received by filter\n388 packets dropped by kernel\n'}

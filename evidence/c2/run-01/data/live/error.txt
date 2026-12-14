@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/lab/topology/c2_lab.py", line 328, in main
+    verify(lab, args.evidence)
+  File "/lab/topology/verify.py", line 308, in verify
+    traffic()
+  File "/lab/topology/verify.py", line 267, in traffic
+    vxlan_capture(lab, directory, hosts, check, failed_spine)
+  File "/lab/topology/verify.py", line 198, in vxlan_capture
+    check(
+  File "/lab/topology/verify.py", line 255, in check
+    raise AssertionError(f"{phase}/{name}: {detail}")
+AssertionError: baseline/outer-ip-1500: See vxlan/mtu.json for tcpdump output filtered to outer IP length 1500

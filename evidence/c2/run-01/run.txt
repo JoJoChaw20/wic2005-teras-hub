@@ -1,0 +1,151 @@
+Mon Dec 14 13:26:21 UTC 2026
+Linux 5.15.167.4-microsoft-standard-WSL2
+ethtool	1:6.7-1build1
+frr	8.4.4-1.1ubuntu6.8
+iproute2	6.1.0-1ubuntu6.4
+libyang-tools	
+libyang2-tools	2.1.30-2.1ubuntu0.1
+mininet	2.3.0-1.1
+openvswitch-switch	3.3.9-0ubuntu0.24.04.1
+python3-scapy	2.5.0+dfsg-2ubuntu1
+tcpdump	4.99.4-3ubuntu4.24.04.1
+# CONFIG_IP_ROUTE_MULTIPATH is not set
+MODEL: check topology, rendered configuration, route parsing and expected failures.
+test_access_is_untagged (test_c2_model.C2PlanTest.test_access_is_untagged) ... ok
+test_addresses (test_c2_model.C2PlanTest.test_addresses) ... ok
+test_counts (test_c2_model.C2PlanTest.test_counts) ... ok
+test_fault_expectations (test_c2_model.C2PlanTest.test_fault_expectations) ... ok
+test_missing_link (test_c2_model.C2PlanTest.test_missing_link) ... ok
+test_nexthop_groups (test_c2_model.C2PlanTest.test_nexthop_groups) ... ok
+test_ospf (test_c2_model.C2PlanTest.test_ospf) ... ok
+test_tunnel_pairs (test_c2_model.C2PlanTest.test_tunnel_pairs) ... ok
+test_unsupported_tenant_layout (test_c2_model.C2PlanTest.test_unsupported_tenant_layout) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.324s
+
+OK
+SMOKE: all six directions, distinct namespaces, FULL peers, two equal-cost paths and spine ICMP.
+VALID: /lab/intent/teras-hub.yaml matches teras-hub.yang and passes the preflight
+intent fingerprint (sha256, canonical JSON): ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3
+*** Error setting resource limits. Mininet's performance may be affected.
+SMOKE: unique namespaces, FULL peers, two OSPF paths per remote VTEP, six successful directions and observed spine ICMP.
+l1 -> l2
+PING 10.3.0.102 (10.3.0.102) 56(84) bytes of data.
+64 bytes from 10.3.0.102: icmp_seq=1 ttl=63 time=0.241 ms
+64 bytes from 10.3.0.102: icmp_seq=2 ttl=63 time=0.126 ms
+
+--- 10.3.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 210ms
+rtt min/avg/max/mdev = 0.126/0.183/0.241/0.057 ms
+l1 -> l3
+PING 10.3.0.103 (10.3.0.103) 56(84) bytes of data.
+64 bytes from 10.3.0.103: icmp_seq=1 ttl=63 time=0.293 ms
+64 bytes from 10.3.0.103: icmp_seq=2 ttl=63 time=0.141 ms
+
+--- 10.3.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 203ms
+rtt min/avg/max/mdev = 0.141/0.217/0.293/0.076 ms
+l2 -> l1
+PING 10.3.0.101 (10.3.0.101) 56(84) bytes of data.
+64 bytes from 10.3.0.101: icmp_seq=1 ttl=63 time=0.359 ms
+64 bytes from 10.3.0.101: icmp_seq=2 ttl=63 time=0.134 ms
+
+--- 10.3.0.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 203ms
+rtt min/avg/max/mdev = 0.134/0.246/0.359/0.112 ms
+l2 -> l3
+PING 10.3.0.103 (10.3.0.103) 56(84) bytes of data.
+64 bytes from 10.3.0.103: icmp_seq=1 ttl=63 time=0.415 ms
+64 bytes from 10.3.0.103: icmp_seq=2 ttl=63 time=0.098 ms
+
+--- 10.3.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 213ms
+rtt min/avg/max/mdev = 0.098/0.256/0.415/0.158 ms
+l3 -> l1
+PING 10.3.0.101 (10.3.0.101) 56(84) bytes of data.
+64 bytes from 10.3.0.101: icmp_seq=1 ttl=63 time=0.255 ms
+64 bytes from 10.3.0.101: icmp_seq=2 ttl=63 time=0.079 ms
+
+--- 10.3.0.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 203ms
+rtt min/avg/max/mdev = 0.079/0.167/0.255/0.088 ms
+l3 -> l2
+PING 10.3.0.102 (10.3.0.102) 56(84) bytes of data.
+64 bytes from 10.3.0.102: icmp_seq=1 ttl=63 time=0.399 ms
+64 bytes from 10.3.0.102: icmp_seq=2 ttl=63 time=0.110 ms
+
+--- 10.3.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 204ms
+rtt min/avg/max/mdev = 0.110/0.254/0.399/0.144 ms
+PASS smoke
+FULL LAB: repeat smoke, verify tenants and inject one outage at a time.
+VALID: /lab/intent/teras-hub.yaml matches teras-hub.yang and passes the preflight
+intent fingerprint (sha256, canonical JSON): ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3
+*** Error setting resource limits. Mininet's performance may be affected.
+SMOKE: unique namespaces, FULL peers, two OSPF paths per remote VTEP, six successful directions and observed spine ICMP.
+l1 -> l2
+PING 10.3.0.102 (10.3.0.102) 56(84) bytes of data.
+64 bytes from 10.3.0.102: icmp_seq=1 ttl=63 time=0.293 ms
+64 bytes from 10.3.0.102: icmp_seq=2 ttl=63 time=0.108 ms
+
+--- 10.3.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.108/0.200/0.293/0.092 ms
+l1 -> l3
+PING 10.3.0.103 (10.3.0.103) 56(84) bytes of data.
+64 bytes from 10.3.0.103: icmp_seq=1 ttl=63 time=0.255 ms
+64 bytes from 10.3.0.103: icmp_seq=2 ttl=63 time=0.125 ms
+
+--- 10.3.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 204ms
+rtt min/avg/max/mdev = 0.125/0.190/0.255/0.065 ms
+l2 -> l1
+PING 10.3.0.101 (10.3.0.101) 56(84) bytes of data.
+64 bytes from 10.3.0.101: icmp_seq=1 ttl=63 time=0.470 ms
+64 bytes from 10.3.0.101: icmp_seq=2 ttl=63 time=0.077 ms
+
+--- 10.3.0.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 202ms
+rtt min/avg/max/mdev = 0.077/0.273/0.470/0.196 ms
+l2 -> l3
+PING 10.3.0.103 (10.3.0.103) 56(84) bytes of data.
+64 bytes from 10.3.0.103: icmp_seq=1 ttl=63 time=0.387 ms
+64 bytes from 10.3.0.103: icmp_seq=2 ttl=63 time=0.075 ms
+
+--- 10.3.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 203ms
+rtt min/avg/max/mdev = 0.075/0.231/0.387/0.156 ms
+l3 -> l1
+PING 10.3.0.101 (10.3.0.101) 56(84) bytes of data.
+64 bytes from 10.3.0.101: icmp_seq=1 ttl=63 time=0.478 ms
+64 bytes from 10.3.0.101: icmp_seq=2 ttl=63 time=0.082 ms
+
+--- 10.3.0.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 203ms
+rtt min/avg/max/mdev = 0.082/0.280/0.478/0.198 ms
+l3 -> l2
+PING 10.3.0.102 (10.3.0.102) 56(84) bytes of data.
+64 bytes from 10.3.0.102: icmp_seq=1 ttl=63 time=0.447 ms
+64 bytes from 10.3.0.102: icmp_seq=2 ttl=63 time=0.080 ms
+
+--- 10.3.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 203ms
+rtt min/avg/max/mdev = 0.080/0.263/0.447/0.183 ms
+PASS smoke
+baseline: all same-tenant directions must answer IPv4 and IPv6 ping.
+VXLAN: all three VNIs must be present on the fabric. An offline spine must carry none. 1450-byte IPv4 and IPv6 probes must fit a 1500-byte outer IP packet.
+Traceback (most recent call last):
+  File "/lab/topology/c2_lab.py", line 350, in <module>
+    main()
+  File "/lab/topology/c2_lab.py", line 328, in main
+    verify(lab, args.evidence)
+  File "/lab/topology/verify.py", line 308, in verify
+    traffic()
+  File "/lab/topology/verify.py", line 267, in traffic
+    vxlan_capture(lab, directory, hosts, check, failed_spine)
+  File "/lab/topology/verify.py", line 198, in vxlan_capture
+    check(
+  File "/lab/topology/verify.py", line 255, in check
+    raise AssertionError(f"{phase}/{name}: {detail}")
+AssertionError: baseline/outer-ip-1500: See vxlan/mtu.json for tcpdump output filtered to outer IP length 1500

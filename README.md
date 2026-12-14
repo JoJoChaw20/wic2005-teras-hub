@@ -53,6 +53,8 @@ IPv4 and IPv6 are both in scope. The full plan and the reasons are in [ADR-002](
 - Demonstrate tenant-to-tenant isolation and restrictions between tenants and BMS.
 - Provide topology, configuration, connectivity and failure-test evidence.
 
+**C2 lab verified on Docker Desktop.** The [live results](evidence/c2/README.md) cover link 1 and each spine separately, including restoration of both equal-cost next hops. The WSL2 captures show one forwarding spine at a time. Simultaneous traffic sharing remains unverified. See [ADR-002](docs/adr/ADR-002.md) and the [C3/C4 handoff](topology/INTEGRATION.md).
+
 ### C3 — One job, two ways (Cheong Li Hua, 4903)
 
 - Select one function required by the brief (for example access control, failover or load balancing).
@@ -116,6 +118,10 @@ sh tests/run_c1_tests.sh
 
 The same checks run automatically on every pull request (`.github/workflows/c1-check.yml`).
 
+### Run the C2 development lab
+
+Follow the [Docker build and test instructions](topology/README.md). The disposable lab uses a transparent A1 policy stage for the C2 baseline. To check the recorded output without Docker, run `python tests/check_c2_evidence.py evidence/c2/run-03` from the repository root.
+
 ### Rebuild the whole network
 
 _To be added with the C4 change service (ADR-004): one documented command that rebuilds the network from scratch._
@@ -127,6 +133,7 @@ _To be added with the C4 change service (ADR-004): one documented command that r
 | pyang | 2.7.1 | Checking the YANG model (C1) |
 | yanglint (libyang) | 2.1.30 in the course container; Ubuntu 24.04 package in CI | Checking the network file against the model (C1) |
 | Python | 3 (with PyYAML 6.0.2) | Checker and preflight (C1) |
+| Mininet, FRR and OVS | 2.3.0, 8.4.4 and 3.3.9 | C2 namespaces, routing and userspace switching on the recorded Ubuntu 24.04 image |
 
 _Other components add their tools here (FRR, OVS, Mininet, Prometheus, Grafana, …) as they are built._
 
@@ -207,15 +214,19 @@ Use the dates in the lecturer's latest announcement/official brief; the followin
 7. Keep the root README and setup instructions updated whenever the run procedure changes.
 8. Everyone should review and understand the integrated system, not only their own folder.
 
-## AI-use declaration
+## AI use
 
-Complete this declaration honestly in the final README/report according to the lecturer's policy. State which AI tools were used, for what tasks (e.g. brainstorming, explanation, code assistance, editing), what the team independently checked or modified, and how correctness was tested. Do not claim AI-generated code or results were independently implemented unless the team actually reviewed, understood and verified them.
+**C2 — Sim Jing Jia (4919) · Level 3 (Open)**
+
+I used ChatGPT mainly to check and debug the C2 lab. It helped me brainstorm ways to restore both ECMP paths after a link failure and explained why OSPF neighbours could return to the FULL state while Linux still showed only one next hop. I also used it for help editing the network configuration and fixing packet capture errors in the test scripts.
+
+I reran the live test suite on my laptop and reported a mismatch in the packet counts. The coding agent corrected the offline checker and verified my run using the unchanged captures. The [C2 evidence record](https://github.com/JoJoChaw20/wic2005-teras-hub/blob/feature/c2-topology/evidence/c2/README.md) documents the original runs and their limitations.
 
 ## Status
 
 - Design: ADR-001 to ADR-006 agreed and recorded in `docs/adr/`.
 - C1 intent validation is built and tested.
-- C2 topology and tenant isolation, C3 experiments, and the C4 change service remain to be built.
+- C2 passed the standalone lab suite. C3 experiments, the C4 change service and integrated verification remain pending.
 - C5 monitoring and hardened simulated recovery are built and merged into `main`. Live automatic recovery remains disabled.
-- C6's host-only validation service is built and merged into `main`. Live tenant isolation and network-changing operations remain pending.
+- C6's host-only validation service is built and merged into `main`. Its integration with the C2 lab and network-changing operations remains pending.
 - End-to-end integration is pending. See the [project plan](docs/PROJECT_PLAN.md) for owners, evidence and outstanding work.
