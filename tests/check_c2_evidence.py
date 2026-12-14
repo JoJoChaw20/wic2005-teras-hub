@@ -24,7 +24,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def packets(path):
+def packets(path, *, allow_filter_surplus=False):
     """Check for truncated records and reconcile files with tcpdump counters."""
     data = path.read_bytes()
     endian = {b"\xd4\xc3\xb2\xa1": "<", b"\xa1\xb2\xc3\xd4": ">"}.get(data[:4])
@@ -39,11 +39,26 @@ def packets(path):
         frames.append(data[pos : pos + length])
         pos += length
     stats = read(path.with_name("capture.json"))[path.stem]
-    counts = re.findall(r"^(\d+) packets", stats["stats"], re.MULTILINE)
-    require(
-        stats["exit"] == 0 and list(map(int, counts)) == [len(frames), len(frames), 0],
-        f"Capture/filter/drop count mismatch: {path} {stats}",
+    counts = re.search(
+        r"^(\d+) packets? captured\n(\d+) packets? received by filter\n"
+        r"(\d+) packets? dropped by kernel$",
+        stats["stats"],
+        re.MULTILINE,
     )
+    require(counts, f"Missing tcpdump counters: {path}")
+    captured, filtered, dropped = map(int, counts.groups())
+    require(
+        stats["exit"] == 0 and captured == len(frames) and dropped == 0,
+        f"Unreliable capture: {path} ({len(frames)} records) {stats}",
+    )
+    # The filter can count packets still unread at SIGINT. Only a positive
+    # observation can stand on its own when some matches were not processed.
+    if filtered != captured:
+        require(
+            allow_filter_surplus and 0 < captured < filtered,
+            f"Capture/filter count mismatch: {path} {stats}",
+        )
+        print(f"WARNING {path}: {captured} saved, {filtered} counted by filter, 0 kernel drops")
     return frames
 
 
@@ -76,9 +91,10 @@ def audit_phase(root):
     totals = read(root / "vxlan" / "summary.json")
     for spine in ("s1", "s2"):
         path = root / "vxlan" / f"{spine}.pcap"
-        frames = packets(path)
+        offline = root.name == f"down-spine-{spine}"
+        frames = packets(path, allow_filter_surplus=not offline)
         require(len(frames) == sum(totals[spine].values()), f"VXLAN count mismatch: {path}")
-        if root.name == f"down-spine-{spine}":
+        if offline:
             require(not frames, f"Offline spine carried traffic: {path}")
     seen = {int(vni) for entries in totals.values() for vni, count in entries.items() if count}
     require(seen == set(TENANT.values()), f"Unexpected VNI set: {root}")
