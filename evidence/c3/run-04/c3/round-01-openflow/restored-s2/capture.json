@@ -1,0 +1,30 @@
+{
+  "a1": {
+    "exit": 0,
+    "stats": "110 packets captured\n110 packets received by filter\n0 packets dropped by kernel\n"
+  },
+  "b1": {
+    "exit": 0,
+    "stats": "56 packets captured\n56 packets received by filter\n0 packets dropped by kernel\n"
+  },
+  "sensor": {
+    "exit": 0,
+    "stats": "88 packets captured\n88 packets received by filter\n0 packets dropped by kernel\n"
+  },
+  "a2": {
+    "exit": 0,
+    "stats": "110 packets captured\n110 packets received by filter\n0 packets dropped by kernel\n"
+  },
+  "b2": {
+    "exit": 0,
+    "stats": "56 packets captured\n56 packets received by filter\n0 packets dropped by kernel\n"
+  },
+  "cctv": {
+    "exit": 0,
+    "stats": "86 packets captured\n86 packets received by filter\n0 packets dropped by kernel\n"
+  },
+  "door": {
+    "exit": 0,
+    "stats": "86 packets captured\n86 packets received by filter\n0 packets dropped by kernel\n"
+  }
+}

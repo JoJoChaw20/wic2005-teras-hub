@@ -1,0 +1,23 @@
+test_capture_retries_are_bounded (test_c3_capture.CaptureTests.test_capture_retries_are_bounded) ... ok
+test_incomplete_attempt_is_preserved_before_success (test_c3_capture.CaptureTests.test_incomplete_attempt_is_preserved_before_success) ... ok
+test_policy_failure_is_never_retried (test_c3_capture.CaptureTests.test_policy_failure_is_never_retried) ... ok
+test_incomplete_metrics_are_not_silently_treated_as_zero (test_c3_experiment.ExperimentTests.test_incomplete_metrics_are_not_silently_treated_as_zero) ... ok
+test_mac_assignment_is_order_independent_unique_and_local (test_c3_experiment.ExperimentTests.test_mac_assignment_is_order_independent_unique_and_local) ... ok
+test_ping_retains_latency_and_loss (test_c3_experiment.ExperimentTests.test_ping_retains_latency_and_loss) ... ok
+test_request_windows_and_source_ports_are_repeatable (test_c3_experiment.ExperimentTests.test_request_windows_and_source_ports_are_repeatable) ... ok
+test_slow_generator_is_rejected_and_partial_data_survives (test_c3_experiment.ExperimentTests.test_slow_generator_is_rejected_and_partial_data_survives) ... ok
+test_duplicate_ids_and_invalid_port_rejected (test_c3_policy.PolicyTests.test_duplicate_ids_and_invalid_port_rejected) ... ok
+test_existing_c5_contract_and_single_forward_entry_preserved (test_c3_policy.PolicyTests.test_existing_c5_contract_and_single_forward_entry_preserved) ... ok
+test_failed_verification_never_admits_and_reapply_never_writes (test_c3_policy.PolicyTests.test_failed_verification_never_admits_and_reapply_never_writes) ... ok
+test_logical_ids_survive_expansion (test_c3_policy.PolicyTests.test_logical_ids_survive_expansion) ... ok
+test_nd_is_targeted_and_dad_is_not_a_general_exception (test_c3_policy.PolicyTests.test_nd_is_targeted_and_dad_is_not_a_general_exception) ... ok
+test_nft_normalization_preserves_semantics_and_order (test_c3_policy.PolicyTests.test_nft_normalization_preserves_semantics_and_order) ... ok
+test_readback_command_failure_cannot_look_like_empty_diff (test_c3_policy.PolicyTests.test_readback_command_failure_cannot_look_like_empty_diff) ... ok
+test_reject_cross_tenant_and_unknown_protocol (test_c3_policy.PolicyTests.test_reject_cross_tenant_and_unknown_protocol) ... ok
+test_reply_is_bound_to_ingress_and_both_endpoints (test_c3_policy.PolicyTests.test_reply_is_bound_to_ingress_and_both_endpoints) ... ok
+test_unsupported_attachment_rejected (test_c3_policy.PolicyTests.test_unsupported_attachment_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.206s
+
+OK

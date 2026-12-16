@@ -53,7 +53,12 @@ class Lab:
         p = self.nodes[node].popen(
             list(map(str, args)), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
         )
-        out, _ = p.communicate(timeout=25)
+        try:
+            out, _ = p.communicate(timeout=25)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.communicate()
+            raise
         if check and p.returncode:
             raise RuntimeError(f"{node}: {args}: {out}")
         return out
@@ -81,12 +86,14 @@ class Lab:
     def vty(self, node, *args):
         return self.cmd(node, "vtysh", "--vty_socket", self.temp / node / "frr", *args)
 
-    def add_link(self, a, b, pa, pb):
-        self.net.addLink(self.nodes[a], self.nodes[b], intfName1=pa, intfName2=pb)
+    def add_link(self, a, b, pa, pb, up=True, endpoint_mac=None):
+        options = {"addr2": endpoint_mac} if endpoint_mac is not None else {}
+        self.net.addLink(self.nodes[a], self.nodes[b], intfName1=pa, intfName2=pb,
+                         params1={"up": up}, params2={"up": up}, **options)
         for n, p in ((a, pa), (b, pb)):
-            self.cmd(n, "ip", "link", "set", p, "up")
+            self.cmd(n, "ip", "link", "set", p, "up" if up else "down")
 
-    def start(self, overlays=True):
+    def start(self, overlays=True, policy_stage=None, endpoint_macs=None):
         from mininet.net import Mininet
         from mininet.node import Host
 
@@ -136,7 +143,9 @@ class Lab:
 
             for a in self.plan["attachments"]:
                 leaf, host, port = a["leaf"], a["id"], a["port"]
-                self.add_link(leaf, host, port, "eth0")
+                gated = policy_stage is not None and host == self.plan["stage"]
+                self.add_link(leaf, host, port, "eth0", up=not gated,
+                              endpoint_mac=(endpoint_macs or {}).get(host))
                 self.cmd(host, "ip", "link", "set", "eth0", "mtu", TENANT_MTU)
                 self.cmd(host, "ethtool", "-K", "eth0", "tx", "off")
                 self.cmd(leaf, "ip", "link", "set", port, "mtu", TENANT_MTU)
@@ -186,6 +195,10 @@ class Lab:
                 if not ofport.isdigit() or int(ofport) <= 0:
                     raise RuntimeError(f"VXLAN port not operational: {t}")
             time.sleep(2)
+            # Optional C3 admission hook. Default C2 debug behavior is unchanged.
+            # A1 is still administratively down; install/readback precede admission.
+            if policy_stage is not None:
+                policy_stage.prepare(self)
 
     def start_frr(self, n):
         d = self.temp / n / "frr"

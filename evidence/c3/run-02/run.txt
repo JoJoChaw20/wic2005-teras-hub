@@ -1,0 +1,6 @@
+CALIBRATION: both service ports, both tenants and both families
+*** Error setting resource limits. Mininet's performance may be affected.
+START openflow: gated policy installation
+openflow: connectivity/identity/MTU passed; checking raw packets
+PASS openflow: 122 packet cases, idempotency and drift rejection
+PASS C3 1 trials; evidence /evidence/data

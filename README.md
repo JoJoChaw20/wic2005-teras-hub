@@ -33,6 +33,16 @@ The group uses the address block of the member with the lowest student ID: **490
 
 IPv4 and IPv6 are both in scope. The full plan and the reasons are in [ADR-002](docs/adr/ADR-002.md); the machine-checked version is `intent/teras-hub.yaml`.
 
+## Manually test C1–C3
+
+On the prepared Windows PC, open PowerShell or VS Code's PowerShell terminal in this repository and run:
+
+```powershell
+.\scripts\open-c3.ps1
+```
+
+Follow the [C1–C3 manual testing guide](docs/architecture/C3_MANUAL_TEST.md) for intent validation, topology/routing checks, allowed/blocked traffic, nftables comparison, expected results and troubleshooting. At `mininet>`, enter **one command at a time** and wait for the prompt before entering the next; pasting multiple lines can send commands to a node's shell. The launcher uses the prepared Ubuntu VM source snapshot. Docker Desktop can stay closed.
+
 ## Component requirements and ownership
 
 ### C1 — Intent with a schema (Yap Zhe Cheng, 4982)
@@ -62,6 +72,8 @@ IPv4 and IPv6 are both in scope. The full plan and the reasons are in [ADR-002](
 - Test both implementations under comparable conditions.
 - Compare measured results such as recovery time, packet loss, latency or throughput, as relevant.
 - Explain the trade-offs and justify the recommended approach. Do not invent or estimate measurements.
+
+**C3 lab implementation and paired comparison passed.** The [C3 guide](comparison/README.md) maps the implementation to ADR-001–006 and documents the shared compiler, safe A1 admission and both adapters. [Run 04](evidence/c3/run-04/README.md) records five paired rounds on the Ubuntu VM, 2,684 independently checked packet cases and the 812-check C2 regression. Windows/WSL's kernel lacks nftables bridge support; use the prepared Ubuntu VM for both methods. C4-managed deployment and live C5 recovery remain pending.
 
 ### C4 — Safe change pipeline (Yap Zhe Cheng, 4982)
 
@@ -226,7 +238,7 @@ I reran the live test suite on my laptop and reported a mismatch in the packet c
 
 - Design: ADR-001 to ADR-006 agreed and recorded in `docs/adr/`.
 - C1 intent validation is built and tested.
-- C2 passed the standalone lab suite. C3 experiments, the C4 change service and integrated verification remain pending.
+- C2 passed the standalone lab suite. C3 passed five paired nftables/OpenFlow rounds and the C2 regression; see [results and recommendation](evidence/c3/run-04/README.md). The C4 change service and integrated verification remain pending.
 - C5 monitoring and hardened simulated recovery are built and merged into `main`. Live automatic recovery remains disabled.
 - C6's host-only validation service is built and merged into `main`. Its integration with the C2 lab and network-changing operations remains pending.
 - End-to-end integration is pending. See the [project plan](docs/PROJECT_PLAN.md) for owners, evidence and outstanding work.

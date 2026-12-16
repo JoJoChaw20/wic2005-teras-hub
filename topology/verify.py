@@ -238,7 +238,15 @@ def service_identity(lab, hosts, check):
             servers.append(
                 lab.nodes[host].popen([sys.executable, "-c", HTTP, host], stdout=subprocess.DEVNULL)
             )
-        time.sleep(0.5)
+        # Wait for each local listener before using a remote failure as network
+        # evidence. A fixed 0.5s sleep races Python startup under Docker load.
+        deadline = time.monotonic() + 10
+        for host, proc in zip(("a2", "b2"), servers):
+            while lab.cmd(host, "curl", "--noproxy", "*", "--max-time", "1", "-fsS",
+                          "http://127.0.0.1:8080/", check=False) != host:
+                if proc.poll() is not None or time.monotonic() >= deadline:
+                    raise RuntimeError(f"{host}: HTTP test fixture did not become ready")
+                time.sleep(0.1)
         for a, b in [("a1", "a2"), ("b1", "b2")]:
             for family in ("ipv4", "ipv6"):
                 addr = hosts[b][family]

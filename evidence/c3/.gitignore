@@ -1,0 +1,5 @@
+# Generated daemon state and logs stay in the complete local/VM archive.
+**/runtime/
+**/daemon-logs/
+# Phase roots contain the validated selected captures; attempts are local history.
+**/*-capture-attempts/
