@@ -1,0 +1,10 @@
+*.pcap binary
+*.json text eol=lf
+*.txt text eol=lf
+# Preserve captured console output verbatim, including its trailing spaces.
+**/run.txt whitespace=-blank-at-eol
+# Keep generated evidence collapsed in code review; raw files remain downloadable.
+**/*.json linguist-generated=true
+**/*.pcap linguist-generated=true
+**/*.txt linguist-generated=true
+**/*.csv linguist-generated=true

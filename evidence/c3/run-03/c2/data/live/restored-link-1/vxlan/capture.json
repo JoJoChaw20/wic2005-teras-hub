@@ -1,0 +1,10 @@
+{
+  "s1": {
+    "exit": 0,
+    "stats": "272 packets captured\n272 packets received by filter\n0 packets dropped by kernel\n"
+  },
+  "s2": {
+    "exit": 0,
+    "stats": "188 packets captured\n188 packets received by filter\n0 packets dropped by kernel\n"
+  }
+}

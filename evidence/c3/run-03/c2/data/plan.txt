@@ -1,0 +1,261 @@
+VALID: /lab/intent/teras-hub.yaml matches teras-hub.yang and passes the preflight
+intent fingerprint (sha256, canonical JSON): ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3
+{
+  "devices": {
+    "s1": {
+      "name": "s1",
+      "role": "spine",
+      "router_id": "10.3.0.2"
+    },
+    "s2": {
+      "name": "s2",
+      "role": "spine",
+      "router_id": "10.3.0.6"
+    },
+    "l1": {
+      "name": "l1",
+      "role": "leaf",
+      "loopback": "10.3.0.101",
+      "router_id": "10.3.0.101"
+    },
+    "l2": {
+      "name": "l2",
+      "role": "leaf",
+      "loopback": "10.3.0.102",
+      "router_id": "10.3.0.102"
+    },
+    "l3": {
+      "name": "l3",
+      "role": "leaf",
+      "loopback": "10.3.0.103",
+      "router_id": "10.3.0.103"
+    }
+  },
+  "links": [
+    {
+      "id": 1,
+      "spine": "s1",
+      "leaf": "l1",
+      "subnet": "10.3.0.0/30",
+      "leaf_port": "eth1",
+      "spine_port": "eth1",
+      "leaf_ip": "10.3.0.1/30",
+      "spine_ip": "10.3.0.2/30"
+    },
+    {
+      "id": 2,
+      "spine": "s2",
+      "leaf": "l1",
+      "subnet": "10.3.0.4/30",
+      "leaf_port": "eth2",
+      "spine_port": "eth1",
+      "leaf_ip": "10.3.0.5/30",
+      "spine_ip": "10.3.0.6/30"
+    },
+    {
+      "id": 3,
+      "spine": "s1",
+      "leaf": "l2",
+      "subnet": "10.3.0.8/30",
+      "leaf_port": "eth1",
+      "spine_port": "eth2",
+      "leaf_ip": "10.3.0.9/30",
+      "spine_ip": "10.3.0.10/30"
+    },
+    {
+      "id": 4,
+      "spine": "s2",
+      "leaf": "l2",
+      "subnet": "10.3.0.12/30",
+      "leaf_port": "eth2",
+      "spine_port": "eth2",
+      "leaf_ip": "10.3.0.13/30",
+      "spine_ip": "10.3.0.14/30"
+    },
+    {
+      "id": 5,
+      "spine": "s1",
+      "leaf": "l3",
+      "subnet": "10.3.0.16/30",
+      "leaf_port": "eth1",
+      "spine_port": "eth3",
+      "leaf_ip": "10.3.0.17/30",
+      "spine_ip": "10.3.0.18/30"
+    },
+    {
+      "id": 6,
+      "spine": "s2",
+      "leaf": "l3",
+      "subnet": "10.3.0.20/30",
+      "leaf_port": "eth2",
+      "spine_port": "eth3",
+      "leaf_ip": "10.3.0.21/30",
+      "spine_ip": "10.3.0.22/30"
+    }
+  ],
+  "attachments": [
+    {
+      "id": "a1",
+      "label": "Start-up 1",
+      "tenant": "startup",
+      "leaf": "l1",
+      "port": "eth3",
+      "ipv4": "10.3.1.10",
+      "ipv6": "fd00:4903:1::10",
+      "vlan": 10,
+      "vni": 100,
+      "ipv4_cidr": "10.3.1.10/24",
+      "ipv6_cidr": "fd00:4903:1::10/64"
+    },
+    {
+      "id": "b1",
+      "label": "Research 1",
+      "tenant": "research",
+      "leaf": "l1",
+      "port": "eth4",
+      "ipv4": "10.3.1.10",
+      "ipv6": "fd00:4903:1::10",
+      "vlan": 20,
+      "vni": 200,
+      "ipv4_cidr": "10.3.1.10/24",
+      "ipv6_cidr": "fd00:4903:1::10/64"
+    },
+    {
+      "id": "sensor",
+      "label": "Sensor",
+      "tenant": "bms",
+      "leaf": "l1",
+      "port": "eth5",
+      "ipv4": "10.3.2.10",
+      "ipv6": "fd00:4903:2::10",
+      "vlan": 30,
+      "vni": 300,
+      "ipv4_cidr": "10.3.2.10/24",
+      "ipv6_cidr": "fd00:4903:2::10/64"
+    },
+    {
+      "id": "a2",
+      "label": "Start-up 2",
+      "tenant": "startup",
+      "leaf": "l2",
+      "port": "eth3",
+      "ipv4": "10.3.1.20",
+      "ipv6": "fd00:4903:1::20",
+      "vlan": 10,
+      "vni": 100,
+      "ipv4_cidr": "10.3.1.20/24",
+      "ipv6_cidr": "fd00:4903:1::20/64"
+    },
+    {
+      "id": "b2",
+      "label": "Research 2",
+      "tenant": "research",
+      "leaf": "l2",
+      "port": "eth4",
+      "ipv4": "10.3.1.20",
+      "ipv6": "fd00:4903:1::20",
+      "vlan": 20,
+      "vni": 200,
+      "ipv4_cidr": "10.3.1.20/24",
+      "ipv6_cidr": "fd00:4903:1::20/64"
+    },
+    {
+      "id": "cctv",
+      "label": "CCTV server",
+      "tenant": "bms",
+      "leaf": "l3",
+      "port": "eth3",
+      "ipv4": "10.3.2.20",
+      "ipv6": "fd00:4903:2::20",
+      "vlan": 30,
+      "vni": 300,
+      "ipv4_cidr": "10.3.2.20/24",
+      "ipv6_cidr": "fd00:4903:2::20/64"
+    },
+    {
+      "id": "door",
+      "label": "Door access",
+      "tenant": "bms",
+      "leaf": "l3",
+      "port": "eth4",
+      "ipv4": "10.3.2.30",
+      "ipv6": "fd00:4903:2::30",
+      "vlan": 30,
+      "vni": 300,
+      "ipv4_cidr": "10.3.2.30/24",
+      "ipv6_cidr": "fd00:4903:2::30/64"
+    }
+  ],
+  "tunnels": [
+    {
+      "tenant": "startup",
+      "local": "l1",
+      "remote": "l2",
+      "local_ip": "10.3.0.101",
+      "remote_ip": "10.3.0.102",
+      "vlan": 10,
+      "vni": 100,
+      "port": "vx100"
+    },
+    {
+      "tenant": "startup",
+      "local": "l2",
+      "remote": "l1",
+      "local_ip": "10.3.0.102",
+      "remote_ip": "10.3.0.101",
+      "vlan": 10,
+      "vni": 100,
+      "port": "vx100"
+    },
+    {
+      "tenant": "research",
+      "local": "l1",
+      "remote": "l2",
+      "local_ip": "10.3.0.101",
+      "remote_ip": "10.3.0.102",
+      "vlan": 20,
+      "vni": 200,
+      "port": "vx200"
+    },
+    {
+      "tenant": "research",
+      "local": "l2",
+      "remote": "l1",
+      "local_ip": "10.3.0.102",
+      "remote_ip": "10.3.0.101",
+      "vlan": 20,
+      "vni": 200,
+      "port": "vx200"
+    },
+    {
+      "tenant": "bms",
+      "local": "l1",
+      "remote": "l3",
+      "local_ip": "10.3.0.101",
+      "remote_ip": "10.3.0.103",
+      "vlan": 30,
+      "vni": 300,
+      "port": "vx300"
+    },
+    {
+      "tenant": "bms",
+      "local": "l3",
+      "remote": "l1",
+      "local_ip": "10.3.0.103",
+      "remote_ip": "10.3.0.101",
+      "vlan": 30,
+      "vni": 300,
+      "port": "vx300"
+    }
+  ],
+  "leaves": [
+    "l1",
+    "l2",
+    "l3"
+  ],
+  "spines": [
+    "s1",
+    "s2"
+  ],
+  "stage": "a1"
+}

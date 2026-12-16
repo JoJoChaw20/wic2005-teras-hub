@@ -1,0 +1,248 @@
+test_duplicate_ids_and_invalid_port_rejected (test_c3_policy.PolicyTests.test_duplicate_ids_and_invalid_port_rejected) ... ok
+test_failed_verification_never_admits_and_reapply_never_writes (test_c3_policy.PolicyTests.test_failed_verification_never_admits_and_reapply_never_writes) ... ok
+test_logical_ids_survive_expansion (test_c3_policy.PolicyTests.test_logical_ids_survive_expansion) ... ok
+test_nd_is_targeted_and_dad_is_not_a_general_exception (test_c3_policy.PolicyTests.test_nd_is_targeted_and_dad_is_not_a_general_exception) ... ok
+test_nft_normalization_preserves_semantics_and_order (test_c3_policy.PolicyTests.test_nft_normalization_preserves_semantics_and_order) ... ok
+test_reject_cross_tenant_and_unknown_protocol (test_c3_policy.PolicyTests.test_reject_cross_tenant_and_unknown_protocol) ... ok
+test_reply_is_bound_to_ingress_and_both_endpoints (test_c3_policy.PolicyTests.test_reply_is_bound_to_ingress_and_both_endpoints) ... ok
+test_unsupported_attachment_rejected (test_c3_policy.PolicyTests.test_unsupported_attachment_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.877s
+
+OK
+ok    bad-arp-on-ipv6.yaml               Protocol does not match the address family (arp/icmp are IPv4, icmpv6 is IPv6). (Data loca
+ok    bad-bms-not-protected.yaml         The building systems tenant (bms) must be protected. (Data location "/teras-hub:network".)
+ok    bad-bms-partial-overlap.yaml       preflight: tenant bms: 10.3.1.128/25 overlaps tenant startup (10.3.1.0/24)
+ok    bad-bms-uses-tenant-subnet.yaml    No tenant may use the building systems' subnet. (Data location "/teras-hub:network/tenant[
+ok    bad-default-allow.yaml             Invalid enumeration value "allow". (Data location "/teras-hub:network/policy/default-actio
+ok    bad-duplicate-ip-in-tenant.yaml    Two endpoints in the same tenant share an IPv4 address. (Data location "/teras-hub:network
+ok    bad-duplicate-loopback.yaml        Unique data leaf(s) "loopback" not satisfied in "/teras-hub:network/device[name='l3']" and
+ok    bad-duplicate-rule-description.yaml Unique data leaf(s) "description" not satisfied in "/teras-hub:network/policy/rule[id='11'
+ok    bad-duplicate-vlan.yaml            Unique data leaf(s) "vlan" not satisfied in "/teras-hub:network/tenant[id='research']" and
+ok    bad-duplicate-vni.yaml             Unique data leaf(s) "vni" not satisfied in "/teras-hub:network/tenant[id='research']" and 
+ok    bad-endpoint-on-spine.yaml         Endpoints attach to a leaf, not a spine. (Data location "/teras-hub:network/attachment[id=
+ok    bad-endpoint-on-uplink-port.yaml   Access ports are eth3 and above (eth1/eth2 are the spine uplinks). (Data location "/teras-
+ok    bad-host-ipv6-outside-prefix.yaml  preflight: attachment a2: fd00:4903:9::20 is outside its tenant prefix fd00:4903:1::/64
+ok    bad-host-network-address.yaml      preflight: attachment door: 10.3.2.0 is the network or broadcast address of 10.3.2.0/24
+ok    bad-host-outside-subnet.yaml       preflight: attachment a2: 10.3.5.20 is outside its tenant subnet 10.3.1.0/24
+ok    bad-leaf-missing-uplink.yaml       Every spine must link to every leaf (full leaf-spine mesh). (Data location "/teras-hub:net
+ok    bad-leaf-no-loopback.yaml          Every leaf needs a VTEP loopback address. (Data location "/teras-hub:network/device[name='
+ok    bad-link-leaf-is-spine.yaml        Every leaf must link to every spine, so it keeps a path if one uplink fails. (Data locatio
+ok    bad-link-not-30.yaml               Underlay links are /30 point-to-point subnets. (Data location "/teras-hub:network/link[id=
+ok    bad-link-outside-underlay.yaml     preflight: link 6: 10.3.4.0/30 is outside the underlay pool 10.3.0.0/24
+ok    bad-loopback-inside-link.yaml      preflight: device l3: loopback 10.3.0.21 is inside link 6 (10.3.0.20/30)
+ok    bad-loopback-outside-block.yaml    IPv4 addresses must come from the group block 10.3.0.0/16. (Data location "/teras-hub:netw
+ok    bad-missing-bms-tenant.yaml        The three required tenants (startup, research, bms) must all be present. (Data location "/
+ok    bad-no-shared-subnet.yaml          The start-up and research group must keep their shared IPv4 subnet. (Data location "/teras
+ok    bad-one-spine.yaml                 Two spines are needed for a redundant underlay. (Data location "/teras-hub:network".)
+ok    bad-port-on-icmp.yaml              When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (Data location 
+ok    bad-port-taken.yaml                Unique data leaf(s) "leaf port" not satisfied in "/teras-hub:network/attachment[id='b2']" 
+ok    bad-rule-cross-tenant.yaml         A policy rule cannot allow traffic between different tenants (so never into the BMS). (Dat
+ok    bad-rule-deny.yaml                 Invalid enumeration value "deny". (Data location "/teras-hub:network/policy/rule[id='10']/
+ok    bad-rule-not-at-stage.yaml         A rule must involve the policy stage's own endpoint. (Data location "/teras-hub:network/po
+ok    bad-rule-to-bms.yaml               A policy rule cannot allow traffic between different tenants (so never into the BMS). (Dat
+ok    bad-subnet-host-bits.yaml          preflight: tenant startup: 10.3.1.5/24 has host bits set (use the network address)
+ok    bad-tenant-in-management.yaml      preflight: tenant bms: 10.3.3.0/24 overlaps the reserved range 10.3.3.0/24
+ok    bad-unknown-tenant.yaml            Invalid leafref value "guests" - no target instance "../../tenant/id" with the same value.
+ok    bad-vlan-4095.yaml                 Unsatisfied range - value "4095" is out of the allowed range. (Data location "/teras-hub:n
+ok    bad-vni-too-big.yaml               Unsatisfied range - value "16777216" is out of the allowed range. (Data location "/teras-h
+ok    bad-wrong-owner.yaml               The address block belongs to the lowest student ID in the group, 4903. (Data location "/te
+ok    good.yaml                          
+ok    fingerprint same: extra comment and blank lines
+ok    fingerprint same: every mapping's keys in reverse order
+ok    fingerprint differs: first two policy rules swapped
+ok    fingerprint differs: one endpoint address changed
+Fingerprint tests behaved as expected.
+All C1 tests behaved as expected.
+Tue Dec 15 15:30:22 UTC 2026
+Linux 6.18.58.1-microsoft-standard-WSL2
+ethtool	1:6.7-1build1
+frr	8.4.4-1.1ubuntu6.8
+iproute2	6.1.0-1ubuntu6.4
+libyang-tools	
+libyang2-tools	2.1.30-2.1ubuntu0.1
+mininet	2.3.0-1.1
+openvswitch-switch	3.3.9-0ubuntu0.24.04.1
+python3-scapy	2.5.0+dfsg-2ubuntu1
+tcpdump	4.99.4-3ubuntu4.24.04.1
+CONFIG_IP_ROUTE_MULTIPATH=y
+MODEL: check topology, rendered configuration, route parsing and expected failures.
+test_access_is_untagged (test_c2_model.C2PlanTest.test_access_is_untagged) ... ok
+test_addresses (test_c2_model.C2PlanTest.test_addresses) ... ok
+test_counts (test_c2_model.C2PlanTest.test_counts) ... ok
+test_fault_expectations (test_c2_model.C2PlanTest.test_fault_expectations) ... ok
+test_missing_link (test_c2_model.C2PlanTest.test_missing_link) ... ok
+test_nexthop_groups (test_c2_model.C2PlanTest.test_nexthop_groups) ... ok
+test_ospf (test_c2_model.C2PlanTest.test_ospf) ... ok
+test_tunnel_pairs (test_c2_model.C2PlanTest.test_tunnel_pairs) ... ok
+test_unsupported_tenant_layout (test_c2_model.C2PlanTest.test_unsupported_tenant_layout) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.775s
+
+OK
+SMOKE: all six directions, distinct namespaces, FULL peers, two equal-cost paths and spine ICMP.
+VALID: /lab/intent/teras-hub.yaml matches teras-hub.yang and passes the preflight
+intent fingerprint (sha256, canonical JSON): ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3
+*** Error setting resource limits. Mininet's performance may be affected.
+SMOKE: unique namespaces, FULL peers, two OSPF paths per remote VTEP, six successful directions and observed spine ICMP.
+l1 -> l2
+PING 10.3.0.102 (10.3.0.102) 56(84) bytes of data.
+64 bytes from 10.3.0.102: icmp_seq=1 ttl=63 time=5.35 ms
+64 bytes from 10.3.0.102: icmp_seq=2 ttl=63 time=0.264 ms
+
+--- 10.3.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 210ms
+rtt min/avg/max/mdev = 0.264/2.807/5.350/2.543 ms
+l1 -> l3
+PING 10.3.0.103 (10.3.0.103) 56(84) bytes of data.
+64 bytes from 10.3.0.103: icmp_seq=1 ttl=63 time=20.4 ms
+64 bytes from 10.3.0.103: icmp_seq=2 ttl=63 time=0.087 ms
+
+--- 10.3.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.087/10.220/20.354/10.133 ms
+l2 -> l1
+PING 10.3.0.101 (10.3.0.101) 56(84) bytes of data.
+64 bytes from 10.3.0.101: icmp_seq=1 ttl=63 time=11.5 ms
+64 bytes from 10.3.0.101: icmp_seq=2 ttl=63 time=0.139 ms
+
+--- 10.3.0.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 202ms
+rtt min/avg/max/mdev = 0.139/5.802/11.466/5.663 ms
+l2 -> l3
+PING 10.3.0.103 (10.3.0.103) 56(84) bytes of data.
+64 bytes from 10.3.0.103: icmp_seq=1 ttl=63 time=5.20 ms
+64 bytes from 10.3.0.103: icmp_seq=2 ttl=63 time=0.136 ms
+
+--- 10.3.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.136/2.669/5.203/2.533 ms
+l3 -> l1
+PING 10.3.0.101 (10.3.0.101) 56(84) bytes of data.
+64 bytes from 10.3.0.101: icmp_seq=1 ttl=63 time=18.6 ms
+64 bytes from 10.3.0.101: icmp_seq=2 ttl=63 time=0.101 ms
+
+--- 10.3.0.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.101/9.360/18.619/9.259 ms
+l3 -> l2
+PING 10.3.0.102 (10.3.0.102) 56(84) bytes of data.
+64 bytes from 10.3.0.102: icmp_seq=1 ttl=63 time=2.31 ms
+64 bytes from 10.3.0.102: icmp_seq=2 ttl=63 time=0.158 ms
+
+--- 10.3.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.158/1.235/2.312/1.077 ms
+PASS smoke
+FULL LAB: repeat smoke, verify tenants and inject one outage at a time.
+VALID: /lab/intent/teras-hub.yaml matches teras-hub.yang and passes the preflight
+intent fingerprint (sha256, canonical JSON): ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3
+*** Error setting resource limits. Mininet's performance may be affected.
+SMOKE: unique namespaces, FULL peers, two OSPF paths per remote VTEP, six successful directions and observed spine ICMP.
+l1 -> l2
+PING 10.3.0.102 (10.3.0.102) 56(84) bytes of data.
+64 bytes from 10.3.0.102: icmp_seq=1 ttl=63 time=0.272 ms
+64 bytes from 10.3.0.102: icmp_seq=2 ttl=63 time=0.108 ms
+
+--- 10.3.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.108/0.190/0.272/0.082 ms
+l1 -> l3
+PING 10.3.0.103 (10.3.0.103) 56(84) bytes of data.
+64 bytes from 10.3.0.103: icmp_seq=1 ttl=63 time=3.25 ms
+64 bytes from 10.3.0.103: icmp_seq=2 ttl=63 time=0.127 ms
+
+--- 10.3.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.127/1.690/3.253/1.563 ms
+l2 -> l1
+PING 10.3.0.101 (10.3.0.101) 56(84) bytes of data.
+64 bytes from 10.3.0.101: icmp_seq=1 ttl=63 time=1.41 ms
+64 bytes from 10.3.0.101: icmp_seq=2 ttl=63 time=0.103 ms
+
+--- 10.3.0.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.103/0.756/1.409/0.653 ms
+l2 -> l3
+PING 10.3.0.103 (10.3.0.103) 56(84) bytes of data.
+64 bytes from 10.3.0.103: icmp_seq=1 ttl=63 time=2.18 ms
+64 bytes from 10.3.0.103: icmp_seq=2 ttl=63 time=0.119 ms
+
+--- 10.3.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.119/1.147/2.176/1.028 ms
+l3 -> l1
+PING 10.3.0.101 (10.3.0.101) 56(84) bytes of data.
+64 bytes from 10.3.0.101: icmp_seq=1 ttl=63 time=1.57 ms
+64 bytes from 10.3.0.101: icmp_seq=2 ttl=63 time=0.173 ms
+
+--- 10.3.0.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.173/0.872/1.572/0.699 ms
+l3 -> l2
+PING 10.3.0.102 (10.3.0.102) 56(84) bytes of data.
+64 bytes from 10.3.0.102: icmp_seq=1 ttl=63 time=36.5 ms
+64 bytes from 10.3.0.102: icmp_seq=2 ttl=63 time=0.131 ms
+
+--- 10.3.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 201ms
+rtt min/avg/max/mdev = 0.131/18.295/36.460/18.164 ms
+PASS smoke
+baseline: all same-tenant directions must answer IPv4 and IPv6 ping.
+VXLAN: all three VNIs must be present on the fabric. An offline spine must carry none. 1450-byte IPv4 and IPv6 probes must fit a 1500-byte outer IP packet.
+HTTP: on the same IPv4 and IPv6 addresses, A1 must receive a2 and B1 must receive b2.
+ISOLATION: each marker must leave its sender. Same-tenant receivers must see it and other tenants including BMS must see zero.
+PASS baseline (115 cumulative checks)
+down-link-1: only surviving shortest paths, correct FULL peers and working traffic within 60s.
+PASS failover-link-1 observed after 0.525s, failed probes: 0
+down-link-1: all same-tenant directions must answer IPv4 and IPv6 ping.
+VXLAN: all three VNIs must be present on the fabric. An offline spine must carry none. 1450-byte IPv4 and IPv6 probes must fit a 1500-byte outer IP packet.
+HTTP: on the same IPv4 and IPv6 addresses, A1 must receive a2 and B1 must receive b2.
+ISOLATION: each marker must leave its sender. Same-tenant receivers must see it and other tenants including BMS must see zero.
+PASS down-link-1 (231 cumulative checks)
+restored-link-1: restore all FULL peers and both equal-cost paths on all routes within 60s.
+PASS restore-link-1 observed after 1.252s, failed probes: 0
+restored-link-1: all same-tenant directions must answer IPv4 and IPv6 ping.
+VXLAN: all three VNIs must be present on the fabric. An offline spine must carry none. 1450-byte IPv4 and IPv6 probes must fit a 1500-byte outer IP packet.
+HTTP: on the same IPv4 and IPv6 addresses, A1 must receive a2 and B1 must receive b2.
+ISOLATION: each marker must leave its sender. Same-tenant receivers must see it and other tenants including BMS must see zero.
+PASS restored-link-1 (347 cumulative checks)
+down-spine-s1: only surviving shortest paths, correct FULL peers and working traffic within 60s.
+PASS failover-spine-s1 observed after 0.326s, failed probes: 0
+down-spine-s1: all same-tenant directions must answer IPv4 and IPv6 ping.
+VXLAN: all three VNIs must be present on the fabric. An offline spine must carry none. 1450-byte IPv4 and IPv6 probes must fit a 1500-byte outer IP packet.
+HTTP: on the same IPv4 and IPv6 addresses, A1 must receive a2 and B1 must receive b2.
+ISOLATION: each marker must leave its sender. Same-tenant receivers must see it and other tenants including BMS must see zero.
+PASS down-spine-s1 (463 cumulative checks)
+restored-spine-s1: restore all FULL peers and both equal-cost paths on all routes within 60s.
+PASS restore-spine-s1 observed after 9.466s, failed probes: 0
+restored-spine-s1: all same-tenant directions must answer IPv4 and IPv6 ping.
+VXLAN: all three VNIs must be present on the fabric. An offline spine must carry none. 1450-byte IPv4 and IPv6 probes must fit a 1500-byte outer IP packet.
+HTTP: on the same IPv4 and IPv6 addresses, A1 must receive a2 and B1 must receive b2.
+ISOLATION: each marker must leave its sender. Same-tenant receivers must see it and other tenants including BMS must see zero.
+PASS restored-spine-s1 (579 cumulative checks)
+down-spine-s2: only surviving shortest paths, correct FULL peers and working traffic within 60s.
+PASS failover-spine-s2 observed after 0.368s, failed probes: 0
+down-spine-s2: all same-tenant directions must answer IPv4 and IPv6 ping.
+VXLAN: all three VNIs must be present on the fabric. An offline spine must carry none. 1450-byte IPv4 and IPv6 probes must fit a 1500-byte outer IP packet.
+HTTP: on the same IPv4 and IPv6 addresses, A1 must receive a2 and B1 must receive b2.
+ISOLATION: each marker must leave its sender. Same-tenant receivers must see it and other tenants including BMS must see zero.
+PASS down-spine-s2 (695 cumulative checks)
+restored-spine-s2: restore all FULL peers and both equal-cost paths on all routes within 60s.
+PASS restore-spine-s2 observed after 12.516s, failed probes: 0
+restored-spine-s2: all same-tenant directions must answer IPv4 and IPv6 ping.
+VXLAN: all three VNIs must be present on the fabric. An offline spine must carry none. 1450-byte IPv4 and IPv6 probes must fit a 1500-byte outer IP packet.
+HTTP: on the same IPv4 and IPv6 addresses, A1 must receive a2 and B1 must receive b2.
+ISOLATION: each marker must leave its sender. Same-tenant receivers must see it and other tenants including BMS must see zero.
+PASS restored-spine-s2 (811 cumulative checks)
+PASS 812 live checks; see /evidence/data/c2/live
+Tue Dec 15 15:34:39 UTC 2026
+CALIBRATION: both service ports, both tenants and both families
+*** Error setting resource limits. Mininet's performance may be affected.
+START openflow: gated policy installation
+openflow: connectivity/identity/MTU passed; checking raw packets
+PASS openflow: 120 packet cases, idempotency and drift rejection
+PASS C3 1 trials; evidence /evidence/data/c3
+PASS C3 1 trials, 840 independently checked packet cases

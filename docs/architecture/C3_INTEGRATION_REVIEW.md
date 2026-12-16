@@ -1,0 +1,45 @@
+# C3 review against ADR-003 and the implemented network
+
+**Validation update:** [run 04](../../evidence/c3/run-04/README.md) completes isolated C3 validation on Ubuntu: both backends, five alternating paired rounds, 2,684 independently checked packet cases, and 812 C2 regression checks passed. OpenFlow remains the integration baseline after measured comparison. The kernel blockers and pending nftables statements below describe the earlier review state; they are superseded by run 04. C4/C5/C6 managed deployment remains pending team integration work.
+
+Reviewed 16 December 2026 for Cheong Li Hua (23004903). `git fetch origin` confirmed remote `main` is still `80a09e9`; the C3 branch has that commit as its base. The review preserves all six existing ADR documents and the shared intent/YANG files.
+
+Sources: [ADR-003 at the reviewed commit](https://github.com/JoJoChaw20/wic2005-teras-hub/blob/80a09e9/docs/adr/ADR-003.md), [C2 integration handoff](../../topology/INTEGRATION.md), [implemented lab](../../topology/c2_lab.py), [address plan](ADDRESSING_PLAN.md), [C1 intent](../../intent/teras-hub.yaml), [C5 policy contract](../../recovery/models.py), and [C6 service](../../security/README.md). This review examines the actual implementation and its evidence, rather than treating an ADR plan as proof of integration.
+
+## Findings and disposition
+
+| Requirement | Finding | Disposition |
+|---|---|---|
+| Same A1/L1 location | C2 provides `eth3 -> br-policy -> policy-out == fabric-in -> br-tenant`, with VLAN 10 on `fabric-in`. | Both adapters use exactly these two policy-stage ports. No new fabric node, route, VLAN, VNI or tenant gateway is introduced. |
+| One policy, both families | C1 already defines IDs 10/11, 20/21, ARP, ICMP and ND rules. | `comparison/policy.py` compiles the same validated snapshot for both methods. Replies bind ingress, both endpoints, source MAC and source port; they remain stateless. |
+| Default deny before admission | C2's debug bridge is transparent. Installing C3 after ordinary startup would leave an unrestricted interval. | The optional startup hook keeps A1 down until installation/readback. C2 debug mode retains its previous behavior. |
+| Keep OSPF and VXLAN ownership | C2 owns fabric routing, native tunnels and separation. | C3 changes only the policy stage. C2's full suite and C3's filtered outage suite are regression gates. C3 never implements route repair. |
+| Reproducible host/traffic controls | Fresh labs originally used random endpoint MACs and ephemeral HTTP source ports. | C3 experiments now assign fixed locally administered endpoint MACs at link creation and use fixed measurement source ports. Calibration and both variants receive the same controls. This does not add MAC authentication to C1/C6 or change the default C2 lab. |
+| Identical warm-up and duration | Warm-up was implicit and timed HTTP requests had no defined spacing/window. | Explicit warm-up count, request interval and window; actual starts/lateness are recorded. An overrun fails comparability and preserves partial samples. |
+| Separate activation from steady results | The original install timer included policy-stage construction, and request timing included command launch overhead. | Separate compile, stage setup, render, install/readback, overall preparation and admission-to-service timing. Record both wall time and curl `time_total`; ping RTT/loss remain separate. Admission includes neighbour readiness/DAD, not just switch rule commit. |
+| Show latency/loss and spread | Raw ping output existed but was omitted from the summary. | Structured RTT/loss and per-trial summary columns added. Min/median/max across trials are reported, with raw requests retained. No performance winner is selected automatically. |
+| Five alternating paired rounds | The runner supports this; saved earlier evidence covers OpenFlow diagnostics only. | Default remains five paired rounds with alternating first backend. A single-backend archive is rejected as a full comparison. |
+| nftables Linux bridge | Its adapter exists, but the current WSL2 kernel disables `CONFIG_NF_TABLES_BRIDGE`. | Live nftables equivalence and paired measurements remain blocked. No netdev/iptables substitution or host-kernel change is made by this review. |
+| Fragment/header equivalence | Non-atomic fragment rejection, atomic IPv6 handling and hop-by-hop coverage are represented in source/tests. | OpenFlow packet checks passed; equivalent live nftables behavior still requires a compatible kernel. Exhaustive malformed/extension-header handling is not claimed. |
+
+## Boundaries with the other ADRs
+
+**ADR-001 / C1:** the original YAML, YANG schema and canonical hash stay unchanged. C3 first validates a private snapshot, then performs adapter compatibility checks before creating namespaces. Fixed experiment MACs are documented harness inputs, not a new field or allocation in the shared network intent.
+
+**ADR-002 / C2:** the startup extension defaults to the existing behavior unless a C3 caller supplies its policy hook or experiment MACs. Underlay addressing, six physical links, loopbacks, OSPF timers/costs, ECMP, tenant overlays and endpoint IPs are retained. The C2 test-fixture readiness fix waits for the local HTTP listener; it preserves all original remote connectivity assertions.
+
+**ADR-004 / C4:** a real authenticated, locked reconciliation service is still absent. `Stage` is a local adapter for a disposable lab, not a replacement write API. Its no-op `apply()` checks the installed baseline; it does not implement arbitrary updates, stale-plan admission, rollback or authenticated rule repair. C4 must own the persistent `Lab` lifecycle and writer lock. Its policy readback must normalize observed cookies, full matches, priorities and ordered actions; unexpected physical entries must not be collapsed into a supposedly valid logical rule. `Stage.export()` supplies a mapping only after a full baseline verification, so it is not sufficient by itself for C5's missing-rule readback case.
+
+**ADR-005 / C5:** rule 10 still maps to one IPv4 forward flow; 11 remains its reply, and 20/21 remain IPv6. ND expands under logical 34/35 without renumbering these rules. The experiment starts no live repair process, records experiment mode, and uses a disposable container with no management listener. The modes file is experiment evidence, not a mechanism that disables an arbitrary external daemon. Live C5 is already disabled by its implementation; before future shared deployment, C4 must enforce maintenance/experiment admission under its writer lock. A source outside A1's namespace cannot stand in for the A1-to-A2 probe because B2 shares A2's IP address.
+
+**ADR-006 / C6:** C3 leaves the host-loopback service, bearer authentication, allowlists and audit logic untouched. Control uses private Unix sockets. A1's service filter supplements C2 segmentation; it does not secure every tenant, establish connection state, authenticate a spoofed complete tuple, or prove the SSH deployment.
+
+## Acceptance and honest completion status
+
+The earlier saved evidence proves a C2 regression and OpenFlow C3 integration on the earlier measurement harness. Its raw outputs remain unchanged. Measurement suite 2 adds explicit experimental inputs and separates timing definitions; do not combine its setup/install timing columns with suite 1 as if they measured the same quantity. Current runs additionally verify the declared MACs, request schedule and RTT/loss summary against raw observations.
+
+The review's [run 03](../../evidence/c3/run-03/run.txt) passed C1 examples/fingerprints, nine C2 model tests, the full 812-assertion C2 suite, and 854 independently checked OpenFlow packet cases over seven phases. Both archived evidence checkers passed after copying. Its [manifest](../../evidence/c3/run-03/c3/manifest.json) records fixed endpoint MACs, five warm-up requests per family, ten scheduled samples at 0.25-second spacing, and cgroup resource settings. [Raw measurements](../../evidence/c3/run-03/c3/round-01-openflow/measurements.json) and the [descriptive summary](../../evidence/c3/run-03/c3/comparison.md) separate timing, RTT and loss. Thirteen C3 unit tests ran at pipeline startup; two additional scheduler/partial-evidence tests then passed in the native 15-test run. This remains an OpenFlow diagnostic, not a paired performance result.
+
+Full C3 acceptance still requires both adapters on the same supported kernel/image, at least five alternating paired rounds with identical settings and live recovery off, receiver captures/counters and a measured recommendation that includes correctness and upkeep. OpenFlow remains the integration baseline unless evidence justifies an explicitly reviewed decision change. C4/C5/C6 end-to-end deployment is a separate team integration gate, not an achieved result of local C3 unit tests.
+
+See [C3 evidence](../../evidence/c3/README.md) for completed runs and [the runnable guide](../../comparison/README.md) for commands. An unavailable kernel feature is recorded as a blocker; it does not validate a backend or justify changing another ADR.

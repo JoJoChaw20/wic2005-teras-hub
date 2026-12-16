@@ -1,0 +1,69 @@
+# teras-hub.yaml — the desired state of the Teras Hub network (C1, ADR-001).
+#
+# One shared description that C2 builds, C3 enforces, C4 reconciles and C5 repairs.
+# yang/teras-hub.yang and automation/validate.py check it before any plan or change.
+#
+# Group block (lowest student ID, 4903): 10.3.0.0/16 and fd00:4903::/32.
+# Topology and IPv4 addresses: ADR-002 (Tab 1 design by Sim Jing Jia).
+# IPv6 addresses and access-port names are proposals, labelled in ADR-002 / below.
+
+owner_id_last4: "4903"
+
+# Reserved ranges that tenants must never use.
+reserved:
+  underlay: 10.3.0.0/24
+  management: 10.3.3.0/24
+
+# Fabric: two FRR spines and three OVS/FRR leaf VTEPs. OSPF with ECMP uses both spines.
+devices:
+  - {name: s1, role: spine}
+  - {name: s2, role: spine}
+  - {name: l1, role: leaf, loopback: 10.3.0.101}   # VTEP 1, Floor 1
+  - {name: l2, role: leaf, loopback: 10.3.0.102}   # VTEP 2, Floor 2
+  - {name: l3, role: leaf, loopback: 10.3.0.103}   # VTEP 3, Services room
+
+# Underlay links 1-6 (numbers as on the topology drawing).
+links:
+  - {id: 1, spine: s1, leaf: l1, subnet: 10.3.0.0/30}
+  - {id: 2, spine: s2, leaf: l1, subnet: 10.3.0.4/30}
+  - {id: 3, spine: s1, leaf: l2, subnet: 10.3.0.8/30}
+  - {id: 4, spine: s2, leaf: l2, subnet: 10.3.0.12/30}
+  - {id: 5, spine: s1, leaf: l3, subnet: 10.3.0.16/30}
+  - {id: 6, spine: s2, leaf: l3, subnet: 10.3.0.20/30}
+
+# Tenants: each is its own VXLAN overlay. A and B deliberately share addresses.
+tenants:
+  - {id: startup, name: Software start-up, vlan: 10, vni: 100,
+     ipv4_subnet: 10.3.1.0/24, ipv6_prefix: "fd00:4903:1::/64"}
+  - {id: research, name: University research group, vlan: 20, vni: 200,
+     ipv4_subnet: 10.3.1.0/24, ipv6_prefix: "fd00:4903:1::/64"}
+  - {id: bms, name: Building systems, vlan: 30, vni: 300,
+     ipv4_subnet: 10.3.2.0/24, ipv6_prefix: "fd00:4903:2::/64", protected: true}
+
+# Attachments: which endpoint sits on which leaf port, in which tenant.
+# Port names are a proposal (eth1/eth2 = uplinks to s1/s2, eth3+ = hosts); confirm with C2.
+attachments:
+  - {id: a1, label: Start-up 1, tenant: startup, leaf: l1, port: eth3, ipv4: 10.3.1.10, ipv6: "fd00:4903:1::10"}
+  - {id: b1, label: Research 1, tenant: research, leaf: l1, port: eth4, ipv4: 10.3.1.10, ipv6: "fd00:4903:1::10"}
+  - {id: sensor, label: Sensor, tenant: bms, leaf: l1, port: eth5, ipv4: 10.3.2.10, ipv6: "fd00:4903:2::10"}
+  - {id: a2, label: Start-up 2, tenant: startup, leaf: l2, port: eth3, ipv4: 10.3.1.20, ipv6: "fd00:4903:1::20"}
+  - {id: b2, label: Research 2, tenant: research, leaf: l2, port: eth4, ipv4: 10.3.1.20, ipv6: "fd00:4903:1::20"}
+  - {id: cctv, label: CCTV server, tenant: bms, leaf: l3, port: eth3, ipv4: 10.3.2.20, ipv6: "fd00:4903:2::20"}
+  - {id: door, label: Door access, tenant: bms, leaf: l3, port: eth4, ipv4: 10.3.2.30, ipv6: "fd00:4903:2::30"}
+
+# Shared stateless access policy (ADR-003): one specification for both the nftables and
+# the OpenFlow backend, at the policy stage on A1's attachment inside L1.
+policy:
+  stage: a1
+  default_action: drop
+  rules:
+    - {id: 10, action: allow, family: ipv4, protocol: tcp, src: a1, dst: a2, dst_port: 8080, description: a1-to-a2-service}
+    - {id: 11, action: allow, family: ipv4, protocol: tcp, src: a2, dst: a1, src_port: 8080, description: a2-service-replies}
+    - {id: 20, action: allow, family: ipv6, protocol: tcp, src: a1, dst: a2, dst_port: 8080, description: a1-to-a2-service-v6}
+    - {id: 21, action: allow, family: ipv6, protocol: tcp, src: a2, dst: a1, src_port: 8080, description: a2-service-replies-v6}
+    - {id: 30, action: allow, family: ipv4, protocol: arp, src: a1, dst: a2, description: arp-a1-a2}
+    - {id: 31, action: allow, family: ipv4, protocol: arp, src: a2, dst: a1, description: arp-a2-a1}
+    - {id: 32, action: allow, family: ipv4, protocol: icmp, src: a1, dst: a2, description: icmp-a1-a2}
+    - {id: 33, action: allow, family: ipv4, protocol: icmp, src: a2, dst: a1, description: icmp-a2-a1}
+    - {id: 34, action: allow, family: ipv6, protocol: icmpv6, src: a1, dst: a2, description: icmpv6-nd-a1-a2}
+    - {id: 35, action: allow, family: ipv6, protocol: icmpv6, src: a2, dst: a1, description: icmpv6-nd-a2-a1}
