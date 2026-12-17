@@ -1,0 +1,124 @@
+{
+ "id": "plan-173097e63493",
+ "created": "2026-12-17T11:51:56Z",
+ "intent": "baseline",
+ "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+ "observed_fingerprint": "dab21a51c8194c440d9a3c36d3085bd949e83c7d35b2e05297da7025ef2842da",
+ "status": "applied",
+ "changes": [
+  {
+   "id": "s1/ospf/interface eth1",
+   "action": "modify",
+   "phase": 1,
+   "kind": "ospf",
+   "device": "s1",
+   "name": "interface eth1",
+   "before": [
+    "ip ospf cost 50",
+    "ip ospf dead-interval 3",
+    "ip ospf hello-interval 1",
+    "ip ospf network point-to-point",
+    "no ip ospf passive"
+   ],
+   "after": [
+    "ip ospf cost 10",
+    "ip ospf dead-interval 3",
+    "ip ospf hello-interval 1",
+    "ip ospf network point-to-point",
+    "no ip ospf passive"
+   ]
+  },
+  {
+   "id": "l2/iface/vx100",
+   "action": "modify",
+   "phase": 2,
+   "kind": "iface",
+   "device": "l2",
+   "name": "vx100",
+   "before": {
+    "mtu": 1400,
+    "up": true,
+    "ipv4": [],
+    "ipv6_off": true
+   },
+   "after": {
+    "mtu": 1450,
+    "up": true,
+    "ipv6_off": true
+   }
+  },
+  {
+   "id": "l1/flows/br-policy",
+   "action": "modify",
+   "phase": 3,
+   "kind": "flows",
+   "device": "l1",
+   "name": "br-policy",
+   "before": {
+    "missing": [
+     "priority=30000,tcp,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,nw_src=10.3.1.10,nw_dst=10.3.1.20,nw_frag=no,tp_dst=8080 cookie=0xc300000a0000 actions=output:policy-out"
+    ],
+    "extra": [],
+    "table": [
+     "cookie=0xc300000000000000, priority=0 actions=drop",
+     "cookie=0xc300000b0000, priority=29999,tcp,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,nw_src=10.3.1.20,nw_dst=10.3.1.10,nw_frag=no,tp_src=8080 actions=output:eth3",
+     "cookie=0xc30000140000, priority=29998,tcp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_frag=no,tp_dst=8080 actions=output:\"policy-out\"",
+     "cookie=0xc30000150000, priority=29997,tcp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_frag=no,tp_src=8080 actions=output:eth3",
+     "cookie=0xc300001e0000, priority=29996,arp,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,arp_spa=10.3.1.10,arp_tpa=10.3.1.20,arp_op=1,arp_sha=02:00:00:03:00:01 actions=output:\"policy-out\"",
+     "cookie=0xc300001e0001, priority=29995,arp,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,arp_spa=10.3.1.10,arp_tpa=10.3.1.20,arp_op=2,arp_sha=02:00:00:03:00:01 actions=output:\"policy-out\"",
+     "cookie=0xc300001f0000, priority=29994,arp,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,arp_spa=10.3.1.20,arp_tpa=10.3.1.10,arp_op=1,arp_sha=02:00:00:03:00:02 actions=output:eth3",
+     "cookie=0xc300001f0001, priority=29993,arp,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,arp_spa=10.3.1.20,arp_tpa=10.3.1.10,arp_op=2,arp_sha=02:00:00:03:00:02 actions=output:eth3",
+     "cookie=0xc30000200000, priority=29992,icmp,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,nw_src=10.3.1.10,nw_dst=10.3.1.20,nw_frag=no actions=output:\"policy-out\"",
+     "cookie=0xc30000210000, priority=29991,icmp,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,nw_src=10.3.1.20,nw_dst=10.3.1.10,nw_frag=no actions=output:eth3",
+     "cookie=0xc30000220000, priority=29990,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_frag=no,icmp_type=128,icmp_code=0 actions=output:\"policy-out\"",
+     "cookie=0xc30000220001, priority=29989,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_frag=no,icmp_type=129,icmp_code=0 actions=output:\"policy-out\"",
+     "cookie=0xc30000220002, priority=29988,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:\"policy-out\"",
+     "cookie=0xc30000220003, priority=29987,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=ff02::1:ff00:20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:\"policy-out\"",
+     "cookie=0xc30000220004, priority=29986,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fe80::ff:fe03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:\"policy-out\"",
+     "cookie=0xc30000220005, priority=29985,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=ff02::1:ff03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:\"policy-out\"",
+     "cookie=0xc30000220006, priority=29984,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:\"policy-out\"",
+     "cookie=0xc30000220007, priority=29983,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fe80::ff:fe03:2,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:\"policy-out\"",
+     "cookie=0xc30000220008, priority=29982,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=ff02::1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:\"policy-out\"",
+     "cookie=0xc30000220009, priority=29981,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=fd00:4903:1::20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:\"policy-out\"",
+     "cookie=0xc3000022000a, priority=29980,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=ff02::1:ff00:20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:\"policy-out\"",
+     "cookie=0xc3000022000b, priority=29979,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=fe80::ff:fe03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:\"policy-out\"",
+     "cookie=0xc3000022000c, priority=29978,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=ff02::1:ff03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:\"policy-out\"",
+     "cookie=0xc3000022000d, priority=29977,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=fd00:4903:1::20,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:\"policy-out\"",
+     "cookie=0xc3000022000e, priority=29976,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=fe80::ff:fe03:2,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:\"policy-out\"",
+     "cookie=0xc3000022000f, priority=29975,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=ff02::1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:\"policy-out\"",
+     "cookie=0xc30000220010, priority=29974,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=::,ipv6_dst=ff02::1:ff00:10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:\"policy-out\"",
+     "cookie=0xc30000220011, priority=29973,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=::,ipv6_dst=ff02::1:ff03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:\"policy-out\"",
+     "cookie=0xc30000230000, priority=29972,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_frag=no,icmp_type=128,icmp_code=0 actions=output:eth3",
+     "cookie=0xc30000230001, priority=29971,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_frag=no,icmp_type=129,icmp_code=0 actions=output:eth3",
+     "cookie=0xc30000230002, priority=29970,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:eth3",
+     "cookie=0xc30000230003, priority=29969,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=ff02::1:ff00:10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:eth3",
+     "cookie=0xc30000230004, priority=29968,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fe80::ff:fe03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:eth3",
+     "cookie=0xc30000230005, priority=29967,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=ff02::1:ff03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:eth3",
+     "cookie=0xc30000230006, priority=29966,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:eth3",
+     "cookie=0xc30000230007, priority=29965,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fe80::ff:fe03:1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:eth3",
+     "cookie=0xc30000230008, priority=29964,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=ff02::1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:eth3",
+     "cookie=0xc30000230009, priority=29963,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=fd00:4903:1::10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:eth3",
+     "cookie=0xc3000023000a, priority=29962,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=ff02::1:ff00:10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:eth3",
+     "cookie=0xc3000023000b, priority=29961,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=fe80::ff:fe03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:eth3",
+     "cookie=0xc3000023000c, priority=29960,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=ff02::1:ff03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:eth3",
+     "cookie=0xc3000023000d, priority=29959,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=fd00:4903:1::10,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:eth3",
+     "cookie=0xc3000023000e, priority=29958,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=fe80::ff:fe03:1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:eth3",
+     "cookie=0xc3000023000f, priority=29957,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=ff02::1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:eth3",
+     "cookie=0xc30000230010, priority=29956,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=::,ipv6_dst=ff02::1:ff00:20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:eth3",
+     "cookie=0xc30000230011, priority=29955,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=::,ipv6_dst=ff02::1:ff03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:eth3"
+    ]
+   },
+   "after": {
+    "missing": [],
+    "extra": []
+   }
+  }
+ ],
+ "summary": {
+  "fabric:modify": 1,
+  "tunnels:modify": 1,
+  "policy:modify": 1
+ },
+ "drift": true,
+ "writes": 0
+}

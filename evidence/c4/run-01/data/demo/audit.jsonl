@@ -1,0 +1,26 @@
+{"timestamp": "2026-12-17T11:29:55.559166+00:00", "event": "c4_authentication_failed"}
+{"timestamp": "2026-12-17T11:29:55.580806+00:00", "event": "c4_authentication_failed"}
+{"timestamp": "2026-12-17T11:29:56.534172+00:00", "event": "c4_plan_rejected", "reason": "invalid_intent"}
+{"timestamp": "2026-12-17T11:29:58.249308+00:00", "event": "c4_plan_created", "plan": "plan-86f888dd802f", "changes": 107}
+{"timestamp": "2026-12-17T11:30:10.664228+00:00", "event": "c4_apply_succeeded", "plan": "plan-86f888dd802f", "operation": "op-4b310632bdf1", "writes": 147}
+{"timestamp": "2026-12-17T11:30:28.288414+00:00", "event": "c4_plan_created", "plan": "plan-581e17a6f0c9", "changes": 0}
+{"timestamp": "2026-12-17T11:30:30.277705+00:00", "event": "c4_apply_succeeded", "plan": "plan-581e17a6f0c9", "operation": "op-44ad09726dae", "writes": 0}
+{"timestamp": "2026-12-17T11:30:31.227017+00:00", "event": "c4_plan_created", "plan": "plan-75293449bf56", "changes": 2}
+{"timestamp": "2026-12-17T11:30:32.144882+00:00", "event": "c4_apply_rejected", "reason": "stale_plan", "plan": "plan-75293449bf56"}
+{"timestamp": "2026-12-17T11:30:33.042247+00:00", "event": "c4_plan_created", "plan": "plan-c70f8c3bc65c", "changes": 3}
+{"timestamp": "2026-12-17T11:30:35.226730+00:00", "event": "c4_apply_succeeded", "plan": "plan-c70f8c3bc65c", "operation": "op-3323c1abbdcb", "writes": 5}
+{"timestamp": "2026-12-17T11:30:36.132624+00:00", "event": "c4_plan_created", "plan": "plan-97dec98a680e", "changes": 0}
+{"timestamp": "2026-12-17T11:30:36.139678+00:00", "event": "c4_apply_rejected", "reason": "plan_already_used", "plan": "plan-c70f8c3bc65c"}
+{"timestamp": "2026-12-17T11:30:37.961557+00:00", "event": "c4_plan_created", "plan": "plan-ad2319157cfa", "changes": 1}
+{"timestamp": "2026-12-17T11:30:37.969243+00:00", "event": "c4_apply_rejected", "reason": "writer_busy", "plan": "plan-ad2319157cfa"}
+{"timestamp": "2026-12-17T11:30:40.136060+00:00", "event": "c4_apply_failed_rolled_back", "plan": "plan-ad2319157cfa", "operation": "op-dfdcce893248", "writes": 5}
+{"timestamp": "2026-12-17T11:30:42.039033+00:00", "event": "c4_plan_created", "plan": "plan-1e9987a50ed1", "changes": 1}
+{"timestamp": "2026-12-17T11:30:42.053697+00:00", "event": "c4_apply_rejected", "reason": "recovery_blocked", "plan": "plan-1e9987a50ed1"}
+{"timestamp": "2026-12-17T11:30:43.041870+00:00", "event": "c4_plan_created", "plan": "plan-d0c0171c2bd4", "changes": 2}
+{"timestamp": "2026-12-17T11:30:43.058783+00:00", "event": "c4_apply_rejected", "reason": "recovery_scope", "plan": "plan-d0c0171c2bd4"}
+{"timestamp": "2026-12-17T11:30:43.989749+00:00", "event": "c4_plan_created", "plan": "plan-28b4a108a1b1", "changes": 1}
+{"timestamp": "2026-12-17T11:30:50.806506+00:00", "event": "c4_apply_succeeded", "plan": "plan-28b4a108a1b1", "operation": "op-b64f2c4afac1", "writes": 3}
+{"timestamp": "2026-12-17T11:30:52.886317+00:00", "event": "c4_plan_created", "plan": "plan-62367f0af3c1", "changes": 1}
+{"timestamp": "2026-12-17T11:30:54.377271+00:00", "event": "c4_apply_succeeded", "plan": "plan-62367f0af3c1", "operation": "op-711980fee312", "writes": 3}
+{"timestamp": "2026-12-17T11:30:58.291104+00:00", "event": "c4_plan_created", "plan": "plan-5ea6faeb5764", "changes": 1}
+{"timestamp": "2026-12-17T11:31:00.552375+00:00", "event": "c4_apply_succeeded", "plan": "plan-5ea6faeb5764", "operation": "op-09c8f78ffb61", "writes": 3}

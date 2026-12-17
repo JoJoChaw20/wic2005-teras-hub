@@ -1,0 +1,83 @@
+{
+ "id": "op-99d960d5a4db",
+ "plan_id": "plan-b2560f9c9eff",
+ "origin": "operator",
+ "intent": "no-ipv6-service",
+ "intent_fingerprint": "ebf23b0d316af0bc4ac171b086d154525b04e7d9d04744f3322f4abffaa4c08f",
+ "started": "2026-12-17T11:52:27Z",
+ "status": "succeeded",
+ "steps": [
+  {
+   "id": "l1/admission/eth3",
+   "action": "gate",
+   "reason": "close A1 admission before policy writes",
+   "result": "ok",
+   "at": "2026-12-17T11:52:27Z"
+  },
+  {
+   "id": "l1/flows/br-policy",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:52:27Z"
+  },
+  {
+   "id": "verify-policy",
+   "result": "ok",
+   "at": "2026-12-17T11:52:27Z"
+  },
+  {
+   "id": "l1/admission/eth3",
+   "action": "admit",
+   "reason": "re-admit A1 after verified policy",
+   "result": "ok",
+   "at": "2026-12-17T11:52:27Z"
+  }
+ ],
+ "verification": {
+  "readback": "in_sync",
+  "observed_fingerprint": "b1300d3e0541c0c3570efc24b4864a00a6879270017c96fcde64f37039612cd9",
+  "fabric": "ospf_full_and_ecmp_routes_match"
+ },
+ "rollback": null,
+ "writes": [
+  {
+   "at": 1797508347.17756,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "down"
+   ]
+  },
+  {
+   "at": 1797508347.1957364,
+   "device": "l1",
+   "argv": [
+    "ovs-ofctl",
+    "-O",
+    "OpenFlow13",
+    "--timeout=10",
+    "--bundle",
+    "replace-flows",
+    "unix:/tmp/teras-c2-651s5te5/l1/br-policy.mgmt",
+    "/tmp/teras-c2-651s5te5/c4-l1-br-policy.apply.flows"
+   ]
+  },
+  {
+   "at": 1797508347.37276,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "up"
+   ]
+  }
+ ],
+ "write_count": 3,
+ "finished": "2026-12-17T11:52:28Z"
+}

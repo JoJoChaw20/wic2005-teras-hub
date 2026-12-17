@@ -1,39 +1,125 @@
 # C4 — Safe change pipeline (ADR-004)
 
-Status: stage 1 (check intent) is built and tested. The reconciliation service and stages
-2–4 are designed in ADR-004 and come next, on C2's network.
+Owner: Yap Zhe Cheng (4982) · [ADR-004](../docs/adr/ADR-004.md) · [C2 handoff](../topology/INTEGRATION.md) · [Evidence](../evidence/c4/README.md)
 
-## Stages
+C4 is the only way the network is configured. It owns one live lab, takes the
+checked network file (C1) as the only input, and builds or changes the network in
+four steps: **check → plan → apply → verify**. A rebuild from nothing uses the
+same path as any small change.
 
-| Stage | What it does | Status |
+## What it does
+
+| Step | What happens | Safety rule |
 |---|---|---|
-| 1. Check intent | `validate.py`: YANG instance validation, then semantic preflight. Invalid → stop, zero writes. Prints the intent fingerprint: SHA-256 of the checked data in canonical JSON (comments and key order ignored, rule order kept). | Built |
-| 2. Plan | `POST /plan`, read-only: compares the validated intent with live managed configuration; returns the intent hash, observed-configuration hash and ordered delta. | Next |
-| 3. Apply | `POST /apply` with the expected hash; rechecked under a single-writer lock; dependency order: fabric → tunnels → isolation policy → tenant admission. | Next |
-| 4. Verify | `GET /operations/{id}`: device changes, partial failures, readback plus allowed/denied/isolation probes. A rerun must give an empty delta and zero writes. | Next |
+| 1. Check | `validate.py` (C1): YANG + preflight on a private snapshot. C3's `check_supported` and C2's `compile_plan` must also accept it. | Invalid → `422`, zero device writes. The client picks an intent **name** from a list fixed at start-up, never a path. |
+| 2. Plan (`POST /plan`) | Reads every managed object from the devices and compares it with what the intent says. Returns the ordered list of changes. | Read-only. Records two fingerprints: the intent (C1 canonical hash) and the observed configuration. |
+| 3. Apply (`POST /apply`) | Takes the single-writer lock, re-checks both fingerprints, then writes in ADR order: fabric → tunnels → A1 policy → tenant admission. | Stale intent or changed devices → `409`, zero writes. Plans are single-use. A second writer gets `409 writer_busy`. |
+| 4. Verify (`GET /operations/{id}`) | Reads everything back until it matches the intent, and checks OSPF neighbours and ECMP routes (C2's `read_fabric`). | Any failure → undo the writes already made, in reverse, then prove the devices are back to the planned-from fingerprint. |
 
-Drift: a non-empty plan for an unchanged intent means a hand change; it is reported, never ignored.
+A1 is never exposed to unchecked policy: before any policy write C4 closes A1's
+leaf port (L1 `eth3`), writes the flows, reads them back, and only then re-opens it.
+The flows are written as one OpenFlow bundle (`ovs-ofctl --bundle replace-flows`):
+OVS applies the whole batch or, if any flow is rejected, none of it.
 
-## Endpoints to implement (not a built-in course API)
+Every plan and operation is also saved as JSON (`--store`, default `/tmp/teras-c4/store`).
+After a restart, `GET /plans/{id}` and `GET /operations/{id}` still answer from that
+history. A plan from an earlier run shows as `expired` and is refused (`409 plan_expired`),
+because the lab it was made against no longer exists.
 
-| Method and path | Meaning |
+### What C4 manages
+
+| Phase | Device objects (read back and compared) |
 |---|---|
-| `GET /state` | Readback of managed configuration: FRR addresses/OSPF settings, OVS ports/tunnels, owned OpenFlow entries (table, priority, cookie, match, ordered actions). Counters, learned MAC/ARP and computed routes are excluded. |
-| `POST /plan` | Read-only diff; records intent hash + observed hash. |
-| `POST /apply` | Requires the expected observed hash; single writer; returns an operation ID. |
-| `GET /operations/{id}` | Changed objects, failures, verification results. |
+| Fabric | `ip_forward`/`rp_filter`; fabric port address, MTU 1500, up; leaf loopback; FRR `router ospf` and per-interface OSPF lines (`vtysh show running-config`) |
+| Tunnels | `br-tenant` (netdev, standalone, OpenFlow13); `vx100/200/300` (VNI, local, remote, port 4789, no learning) with MTU 1450 and IPv6 off; access ports with VLAN tag; leaf tenant ports MTU 1450, IPv6 off |
+| Policy (A1, L1) | `policy-out`/`fabric-in` veth; `br-policy` (netdev, **secure**, OpenFlow13) with `eth3` and `policy-out`; `fabric-in` on `br-tenant` VLAN 10; every C3 OpenFlow entry (cookie, priority, match, actions) compared with `ovs-ofctl diff-flows` |
+| Admission | Leaf tenant ports up |
 
-The API listens on host loopback only and needs a token from the environment (ADR-006).
-Unsupported changes or unexpected permissive state stop the run; unrelated objects are never deleted.
+Not compared (they change on their own): counters, durations, learned MACs,
+neighbour timers, computed routes, ofport numbers, process paths. Routes are
+checked separately by the OSPF/ECMP verification. Extra objects of a kind C4 owns
+(an unknown `vx*` device, OVS bridge or port, or OSPF stanza) are reported and
+removed. Anything else on the host is left alone.
 
-```bash
-python3 automation/validate.py intent/teras-hub.yaml
-sh tests/run_c1_tests.sh
+Not changed by C4 (the *substrate*): nodes, cables, tenant endpoints and their
+addresses, and the FRR/OVS daemons themselves. An intent that would need those
+to change is refused with `needs_physical_change`; rebuild instead.
+
+## API
+
+Loopback only (`127.0.0.1` or `::1`, default port 8767). Every request needs
+`Authorization: Bearer <token>` with the same `TERAS_HUB_MANAGEMENT_TOKEN` and the
+same token checks as the C6 service (ADR-006). The audit log holds fixed event
+names and server-made IDs only.
+
+| Method and path | Body | Result |
+|---|---|---|
+| `GET /state` | – | Managed readback, both fingerprints, `in_sync` |
+| `POST /plan` | `{"intent": "baseline"}` | Plan ID, ordered changes, fingerprints, `drift` flag |
+| `POST /apply` | `{"plan_id": "plan-…"}` (optional `"origin": "c5"`) | Operation: steps, writes, verification, rollback |
+| `GET /plans/{id}`, `GET /operations/{id}` | – | Stored plan or operation |
+
+Built-in intent names: `baseline`, `invalid-example`, `no-ipv6-service`
+(baseline without rules 20/21, used to show a real change and its revert).
+
+**C5 rule-10 repair.** C5 calls `POST /plan` with `baseline` and `POST /apply` with
+`"origin": "c5"`. Under the writer lock C4 then refuses if
+`recovery/config/modes.json` has maintenance or experiment on, and refuses any
+plan that does more than re-add missing baseline rule 10 (ADR-005).
+
+## Run it
+
+All commands run as root inside the lab image `teras-c3:dev` (built from
+`topology/Dockerfile` then `comparison/Dockerfile`). From the repository root in PowerShell:
+
+```powershell
+# One command: build images, rebuild the whole network from the intent, keep evidence in .cache/
+powershell -File scripts/rebuild.ps1
+
+# Full C4 suite: unit tests + rebuild + every ADR-004 check through the HTTP API
+$out = Join-Path $PWD ('.cache/c4-' + (Get-Date -Format yyyyMMdd-HHmmss))
+New-Item -ItemType Directory -Path $out | Out-Null
+docker run --rm --network none --privileged -v "${PWD}:/lab:ro" -v "${out}:/evidence" teras-c3:dev sh tests/run_c4_tests.sh /evidence/data 2>&1 | Tee-Object -FilePath "$out/run.txt"
 ```
 
-## Checked on every pull request
+Keep a lab running and use the API by hand (two terminals):
 
-`.github/workflows/c1-check.yml` runs pyang, the validator and all C1 tests on every pull request
-and push to `main`, with pinned tool versions (pyang 2.7.1, PyYAML 6.0.2, Ubuntu 24.04's yanglint).
-To make it block bad merges, the repository owner turns on branch protection for `main` and
-requires the `c1-check` status (Settings → Branches).
+```bash
+docker run --rm -it --name teras-c4 --network none --privileged -v "$PWD:/lab:ro" teras-c3:dev bash
+# inside the container
+read -r -s -p 'Management token: ' TERAS_HUB_MANAGEMENT_TOKEN; export TERAS_HUB_MANAGEMENT_TOKEN
+python3 -m automation.c4 serve --build
+# second terminal: docker exec -it teras-c4 bash, then use curl with the token on 127.0.0.1:8767
+```
+
+`--inject-failure KIND[:N]` (test only) makes the Nth write of one kind fail once,
+to show rollback. It is printed at start-up and shown in `GET /state`. The demo also
+uses a test-only delay on one apply so that a second, real apply arrives while the
+first holds the lock.
+
+## Files
+
+| File | Role |
+|---|---|
+| `validate.py` | Step 1 (C1): YANG + preflight + canonical fingerprint |
+| `c4/model.py` | Intent → managed objects, ordering, delta |
+| `c4/driver.py` | Reads and writes through C2's scoped `lab.cmd/ovs/vty`; counts every write |
+| `c4/engine.py` | Plan, lock, fingerprints, apply, verify, rollback, C5 limits |
+| `c4/substrate.py` | Starts nodes, cables, endpoints and empty FRR/OVS daemons (C2 `Lab` subclass) |
+| `c4/service.py` | HTTP API with C6 token checks |
+| `c4/demo.py` | Every ADR-004 check through the API, with evidence files |
+| `../tests/test_c4_engine.py` | 20 contract tests on an in-memory network (CI: `c4-check`) |
+
+## Limits
+
+- OpenFlow only. C3's nftables variant is not managed by C4 (OpenFlow is the
+  integration baseline after C3's comparison). Adding it would mean one more resource
+  kind; it could only be tested on the Ubuntu VM, because the WSL2 kernel lacks nftables bridge support.
+- One lab, one process. Mininet namespaces belong to the process that created them
+  (C2's design), so if the service stops, the lab stops with it. Plan and operation
+  history is kept on disk; the network is rebuilt through C4 in about 20 s.
+- Rollback returns to the state the plan was made from, which can include earlier
+  drift. This is deliberate: rollback undoes only C4's own writes. The next plan
+  shows any remaining drift so it is repaired through the pipeline, not silently.
+- The demo's concurrency check slows the first apply's first write by 3 s (test hook)
+  so the second apply reliably arrives while the lock is held.

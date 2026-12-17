@@ -83,7 +83,7 @@ Follow the [C1–C3 manual testing guide](docs/architecture/C3_MANUAL_TEST.md) f
 - Reject invalid changes before they are applied.
 - Record command output, API responses and verification evidence.
 
-**Status:** stage 1 (check) is built (`automation/validate.py`); the change service (read, plan, apply, verify) is next. Decision: [ADR-004](docs/adr/ADR-004.md).
+**Status:** the change service is built: check → plan → apply → verify over a token-protected loopback API, with a single-writer lock, two fingerprints, rollback and a one-command rebuild. See the [C4 guide](automation/README.md) and [evidence](evidence/c4/README.md). Decision: [ADR-004](docs/adr/ADR-004.md).
 
 ### C5 — Monitoring and automatic recovery (Chaw Yen Hua, 5019)
 
@@ -136,7 +136,13 @@ Follow the [Docker build and test instructions](topology/README.md). The disposa
 
 ### Rebuild the whole network
 
-_To be added with the C4 change service (ADR-004): one documented command that rebuilds the network from scratch._
+One command, from the repository root with Docker Desktop running (Linux containers):
+
+```powershell
+powershell -File scripts/rebuild.ps1
+```
+
+On Linux or macOS use `sh scripts/rebuild.sh`. It builds the lab images, starts empty nodes and cables, and lets C4 build the whole network from `intent/teras-hub.yaml` through plan and apply. It then checks that a second plan is empty and runs the tenant traffic checks. Output goes to `.cache/c4-rebuild-<time>/`. The full C4 suite is in the [C4 guide](automation/README.md).
 
 ### Tool versions
 
@@ -202,7 +208,7 @@ Use the dates in the lecturer's latest announcement/official brief; the followin
 ├── topology/               # C2: topology and underlay
 ├── overlays/               # C2: VXLAN and tenant configuration
 ├── comparison/             # C3: traditional and programmable variants
-├── automation/             # C4: validate.py (stage 1); change service next
+├── automation/             # C1 validate.py; C4 change service in automation/c4/
 ├── monitoring/             # C5: metrics and dashboard
 ├── recovery/               # C5: remediation logic
 ├── security/               # C6: risk assessment and protection
@@ -238,7 +244,8 @@ I reran the live test suite on my laptop and reported a mismatch in the packet c
 
 - Design: ADR-001 to ADR-006 agreed and recorded in `docs/adr/`.
 - C1 intent validation is built and tested.
-- C2 passed the standalone lab suite. C3 passed five paired nftables/OpenFlow rounds and the C2 regression; see [results and recommendation](evidence/c3/run-04/README.md). The C4 change service and integrated verification remain pending.
+- C2 passed the standalone lab suite. C3 passed five paired nftables/OpenFlow rounds and the C2 regression; see [results and recommendation](evidence/c3/run-04/README.md).
+- The C4 change service is built and builds the C2 network with the C3 OpenFlow policy from the intent. [Run 02](evidence/c4/README.md) passed all 20 unit tests, the one-command rebuild and 17 safety checks through the API on Docker Desktop.
 - C5 monitoring and hardened simulated recovery are built and merged into `main`. Live automatic recovery remains disabled.
 - C6's host-only validation service is built and merged into `main`. Its integration with the C2 lab and network-changing operations remains pending.
 - End-to-end integration is pending. See the [project plan](docs/PROJECT_PLAN.md) for owners, evidence and outstanding work.

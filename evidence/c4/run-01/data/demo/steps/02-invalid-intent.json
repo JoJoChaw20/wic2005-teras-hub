@@ -1,0 +1,4 @@
+{
+  "error": "invalid_intent",
+  "detail": "preflight: tenant bms: 10.3.3.0/24 overlaps the reserved range 10.3.3.0/24"
+}

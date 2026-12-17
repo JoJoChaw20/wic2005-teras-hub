@@ -1,0 +1,143 @@
+"""C4 safe change pipeline.
+
+  rebuild --evidence DIR   build the whole network from the intent through plan/apply,
+                           prove a second plan is empty, run traffic checks, tear down
+  serve                    keep one lab alive and expose the ADR-004 API on loopback
+  demo --evidence DIR      run every ADR-004 safety check through the HTTP API
+
+Run as root in the dedicated privileged lab container (image teras-c3:dev).
+"""
+import argparse
+import os
+import secrets
+import signal
+import sys
+import time
+from pathlib import Path
+
+from automation.c4.runtime import CATALOG, Runtime, save, versions
+
+
+def terminate(signum, frame):
+    raise KeyboardInterrupt
+
+
+def empty_dir(parser, path):
+    path.mkdir(parents=True, exist_ok=True)
+    if any(path.iterdir()):
+        parser.error(f"evidence directory must be empty: {path}")
+    return path
+
+
+def traffic(runtime, out):
+    """C3's own probes on the C4-built network: tenant reachability, identity, MTU, isolation."""
+    from comparison.probes import connectivity, packet_matrix, services
+    with services(runtime.lab):
+        result = dict(connectivity=connectivity(runtime.lab))
+        result["packet_cases"] = len(packet_matrix(runtime.lab, out / "packets"))
+    return result
+
+
+def rebuild(args, parser):
+    out = empty_dir(parser, args.evidence)
+    (out / "versions.txt").write_text(versions())
+    runtime = Runtime(store=out / "store")
+    summary = dict(command="python3 -m automation.c4 rebuild", passed=False)
+    try:
+        start = time.monotonic()
+        runtime.start()
+        summary["substrate_seconds"] = round(time.monotonic() - start, 2)
+        plan, op = runtime.build()
+        save(out / "plan-1.json", plan)
+        save(out / "apply-1.json", op)
+        second = runtime.engine.plan("baseline")
+        save(out / "plan-2.json", second)
+        if second["changes"]:
+            raise AssertionError("second plan is not empty")
+        summary.update(intent_fingerprint=plan["intent_fingerprint"],
+                       planned_changes=len(plan["changes"]), writes=op["write_count"],
+                       build_seconds=round(time.monotonic() - start, 2),
+                       second_plan_changes=0,
+                       observed_fingerprint=second["observed_fingerprint"])
+        if not args.skip_traffic:
+            summary["traffic"] = traffic(runtime, out)
+        save(out / "state.json", runtime.engine.state("baseline"))
+        summary["passed"] = True
+        print(f"PASS rebuild: {len(plan['changes'])} changes, {op['write_count']} writes, "
+              f"second plan empty; evidence {out}", flush=True)
+    finally:
+        save(out / "summary.json", summary)
+        runtime.close(keep=out / "daemon-logs")
+    return 0
+
+
+def serve(args, parser):
+    from security.service import TOKEN_ENV, TokenAuth
+    from automation.c4.service import Audit, ChangeServer
+    auth = TokenAuth(os.environ.pop(TOKEN_ENV, None))
+    extra = {}
+    for item in args.intent:
+        name, _, path = item.partition("=")
+        if not name or not Path(path).is_file():
+            parser.error("--intent needs NAME=PATH to an existing file")
+        extra[name] = Path(path).resolve()
+    args.audit_log.parent.mkdir(parents=True, exist_ok=True)
+    audit = Audit(args.audit_log)
+    runtime = Runtime(extra, fail_kind=args.inject_failure, store=args.store)
+    try:
+        runtime.start()
+        if args.build:
+            runtime.build()
+        with ChangeServer(args.bind, args.port, auth, runtime.engine, audit) as server:
+            signal.signal(signal.SIGTERM, terminate)
+            audit.record("c4_service_started")
+            print(f"C4 listening on [{args.bind}]:{server.server_port}"
+                  f"{' (TEST FAULT ' + args.inject_failure + ')' if args.inject_failure else ''}",
+                  flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            finally:
+                audit.record("c4_service_stopped")
+    finally:
+        runtime.close()
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="python3 -m automation.c4", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("rebuild")
+    p.add_argument("--evidence", type=Path, required=True)
+    p.add_argument("--skip-traffic", action="store_true", help="configuration checks only")
+    p = sub.add_parser("serve")
+    p.add_argument("--bind", choices=("127.0.0.1", "::1"), default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8767)
+    p.add_argument("--build", action="store_true", help="apply the baseline before serving")
+    p.add_argument("--intent", action="append", default=[], metavar="NAME=PATH",
+                   help=f"extra catalog entry (built in: {', '.join(CATALOG)})")
+    p.add_argument("--inject-failure", metavar="KIND[:N]",
+                   help="TEST ONLY: fail the Nth write of KIND once (e.g. flows, admission:2)")
+    p.add_argument("--audit-log", type=Path, default=Path("/tmp/teras-c4/audit.jsonl"))
+    p.add_argument("--store", type=Path, default=Path("/tmp/teras-c4/store"),
+                   help="plan and operation history (kept across restarts)")
+    p = sub.add_parser("demo")
+    p.add_argument("--evidence", type=Path, required=True)
+    p.add_argument("--skip-traffic", action="store_true")
+    args = parser.parse_args()
+    if os.geteuid() != 0:
+        parser.error("run as root inside the dedicated privileged lab container")
+    if args.command == "rebuild":
+        return rebuild(args, parser)
+    if args.command == "serve":
+        return serve(args, parser)
+    from automation.c4.demo import run
+    out = empty_dir(parser, args.evidence)
+    return run(out, token=secrets.token_urlsafe(32), skip_traffic=args.skip_traffic,
+               traffic=traffic)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

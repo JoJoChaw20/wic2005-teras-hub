@@ -1,0 +1,2755 @@
+{
+ "id": "op-551500e1be92",
+ "plan_id": "plan-4429c8538058",
+ "origin": "operator",
+ "intent": "baseline",
+ "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+ "started": "2026-12-17T11:50:40Z",
+ "status": "succeeded",
+ "steps": [
+  {
+   "id": "l1/sysctl/net.ipv4.conf.all.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l1/sysctl/net.ipv4.conf.default.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l1/sysctl/net.ipv4.conf.eth1.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l1/sysctl/net.ipv4.conf.eth2.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l2/sysctl/net.ipv4.conf.all.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l2/sysctl/net.ipv4.conf.default.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l2/sysctl/net.ipv4.conf.eth1.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l2/sysctl/net.ipv4.conf.eth2.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l3/sysctl/net.ipv4.conf.all.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l3/sysctl/net.ipv4.conf.default.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l3/sysctl/net.ipv4.conf.eth1.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "l3/sysctl/net.ipv4.conf.eth2.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:40Z"
+  },
+  {
+   "id": "s1/sysctl/net.ipv4.conf.all.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/sysctl/net.ipv4.conf.default.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/sysctl/net.ipv4.conf.eth1.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/sysctl/net.ipv4.conf.eth2.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/sysctl/net.ipv4.conf.eth3.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/sysctl/net.ipv4.conf.all.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/sysctl/net.ipv4.conf.default.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/sysctl/net.ipv4.conf.eth1.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/sysctl/net.ipv4.conf.eth2.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/sysctl/net.ipv4.conf.eth3.rp_filter",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l1/iface/eth1",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l1/iface/eth2",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l1/iface/lo",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l2/iface/eth1",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l2/iface/eth2",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l2/iface/lo",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l3/iface/eth1",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l3/iface/eth2",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l3/iface/lo",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/iface/eth1",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/iface/eth2",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/iface/eth3",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/iface/eth1",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/iface/eth2",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/iface/eth3",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l1/ospf/interface eth1",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l1/ospf/interface eth2",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l1/ospf/router ospf",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l2/ospf/interface eth1",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l2/ospf/interface eth2",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l2/ospf/router ospf",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l3/ospf/interface eth1",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l3/ospf/interface eth2",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l3/ospf/router ospf",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/ospf/interface eth1",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/ospf/interface eth2",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/ospf/interface eth3",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s1/ospf/router ospf",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/ospf/interface eth1",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/ospf/interface eth2",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/ospf/interface eth3",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "s2/ospf/router ospf",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:41Z"
+  },
+  {
+   "id": "l1/ovs-bridge/br-tenant",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/ovs-bridge/br-tenant",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/ovs-bridge/br-tenant",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/vxlan/vx100",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/vxlan/vx200",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/vxlan/vx300",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/vxlan/vx100",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/vxlan/vx200",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/vxlan/vx300",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/br-tenant",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/eth3",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/eth4",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/eth5",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/vx100",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/vx200",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/vx300",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/iface/br-tenant",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/iface/eth3",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/iface/eth4",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/iface/vx100",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/iface/vx200",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/iface/br-tenant",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/iface/eth3",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/iface/eth4",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/iface/vx300",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-port/eth4",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-port/eth5",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-port/vx100",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-port/vx200",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-port/vx300",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/ovs-port/eth3",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/ovs-port/eth4",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/ovs-port/vx100",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/ovs-port/vx200",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/ovs-port/eth3",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/ovs-port/eth4",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/ovs-port/vx300",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/admission/eth3",
+   "action": "gate",
+   "reason": "close A1 admission before policy writes",
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/veth/policy-out",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-bridge/br-policy",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/br-policy",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/fabric-in",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/iface/policy-out",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-port/eth3",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-port/fabric-in",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/ovs-port/policy-out",
+   "action": "add",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/flows/br-policy",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "verify-policy",
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/admission/eth3",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/admission/eth4",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l1/admission/eth5",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/admission/eth3",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l2/admission/eth4",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:42Z"
+  },
+  {
+   "id": "l3/admission/eth3",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:43Z"
+  },
+  {
+   "id": "l3/admission/eth4",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:50:43Z"
+  }
+ ],
+ "verification": {
+  "readback": "in_sync",
+  "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "fabric": "ospf_full_and_ecmp_routes_match"
+ },
+ "rollback": null,
+ "writes": [
+  {
+   "at": 1797508240.9444525,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.all.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9499328,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.default.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9539542,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth1.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9574168,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth2.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9613192,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.all.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9651034,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.default.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9700685,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth1.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.976664,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth2.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9815004,
+   "device": "l3",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.all.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9850807,
+   "device": "l3",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.default.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9900646,
+   "device": "l3",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth1.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9943593,
+   "device": "l3",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth2.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508240.9992974,
+   "device": "s1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.all.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.004197,
+   "device": "s1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.default.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.0086567,
+   "device": "s1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth1.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.013274,
+   "device": "s1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth2.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.0180707,
+   "device": "s1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth3.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.022431,
+   "device": "s2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.all.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.027289,
+   "device": "s2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.default.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.03215,
+   "device": "s2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth1.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.036959,
+   "device": "s2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth2.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.0418901,
+   "device": "s2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv4.conf.eth3.rp_filter=0"
+   ]
+  },
+  {
+   "at": 1797508241.0476565,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.1/30",
+    "dev",
+    "eth1"
+   ]
+  },
+  {
+   "at": 1797508241.0524833,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth1",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.058075,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.5/30",
+    "dev",
+    "eth2"
+   ]
+  },
+  {
+   "at": 1797508241.0648324,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth2",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.0709302,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.101/32",
+    "dev",
+    "lo"
+   ]
+  },
+  {
+   "at": 1797508241.0789673,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.9/30",
+    "dev",
+    "eth1"
+   ]
+  },
+  {
+   "at": 1797508241.0856807,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth1",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.0911193,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.13/30",
+    "dev",
+    "eth2"
+   ]
+  },
+  {
+   "at": 1797508241.0958526,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth2",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.100164,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.102/32",
+    "dev",
+    "lo"
+   ]
+  },
+  {
+   "at": 1797508241.1042104,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.17/30",
+    "dev",
+    "eth1"
+   ]
+  },
+  {
+   "at": 1797508241.1086242,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth1",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.1125388,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.21/30",
+    "dev",
+    "eth2"
+   ]
+  },
+  {
+   "at": 1797508241.1159062,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth2",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.1198184,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.103/32",
+    "dev",
+    "lo"
+   ]
+  },
+  {
+   "at": 1797508241.1233106,
+   "device": "s1",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.2/30",
+    "dev",
+    "eth1"
+   ]
+  },
+  {
+   "at": 1797508241.1267972,
+   "device": "s1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth1",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.1310232,
+   "device": "s1",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.10/30",
+    "dev",
+    "eth2"
+   ]
+  },
+  {
+   "at": 1797508241.1346126,
+   "device": "s1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth2",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.1389797,
+   "device": "s1",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.18/30",
+    "dev",
+    "eth3"
+   ]
+  },
+  {
+   "at": 1797508241.1426876,
+   "device": "s1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.146456,
+   "device": "s2",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.6/30",
+    "dev",
+    "eth1"
+   ]
+  },
+  {
+   "at": 1797508241.1499853,
+   "device": "s2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth1",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.1541302,
+   "device": "s2",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.14/30",
+    "dev",
+    "eth2"
+   ]
+  },
+  {
+   "at": 1797508241.1579363,
+   "device": "s2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth2",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.1627452,
+   "device": "s2",
+   "argv": [
+    "ip",
+    "addr",
+    "add",
+    "10.3.0.22/30",
+    "dev",
+    "eth3"
+   ]
+  },
+  {
+   "at": 1797508241.1666384,
+   "device": "s2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508241.1704876,
+   "device": "l1",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth1",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.2212524,
+   "device": "l1",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth2",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.2649004,
+   "device": "l1",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "router ospf",
+    "-c",
+    "maximum-paths 2",
+    "-c",
+    "network 10.3.0.0/30 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.101/32 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.4/30 area 0.0.0.0",
+    "-c",
+    "ospf router-id 10.3.0.101",
+    "-c",
+    "passive-interface default",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.3081079,
+   "device": "l2",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth1",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.34968,
+   "device": "l2",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth2",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.3918824,
+   "device": "l2",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "router ospf",
+    "-c",
+    "maximum-paths 2",
+    "-c",
+    "network 10.3.0.102/32 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.12/30 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.8/30 area 0.0.0.0",
+    "-c",
+    "ospf router-id 10.3.0.102",
+    "-c",
+    "passive-interface default",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.443375,
+   "device": "l3",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth1",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.490634,
+   "device": "l3",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth2",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.5361948,
+   "device": "l3",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "router ospf",
+    "-c",
+    "maximum-paths 2",
+    "-c",
+    "network 10.3.0.103/32 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.16/30 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.20/30 area 0.0.0.0",
+    "-c",
+    "ospf router-id 10.3.0.103",
+    "-c",
+    "passive-interface default",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.5761948,
+   "device": "s1",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth1",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.6243618,
+   "device": "s1",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth2",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.6692538,
+   "device": "s1",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth3",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.7158394,
+   "device": "s1",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "router ospf",
+    "-c",
+    "maximum-paths 2",
+    "-c",
+    "network 10.3.0.0/30 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.16/30 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.8/30 area 0.0.0.0",
+    "-c",
+    "ospf router-id 10.3.0.2",
+    "-c",
+    "passive-interface default",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.7593458,
+   "device": "s2",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth1",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.8049233,
+   "device": "s2",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth2",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.8562315,
+   "device": "s2",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "interface eth3",
+    "-c",
+    "ip ospf cost 10",
+    "-c",
+    "ip ospf dead-interval 3",
+    "-c",
+    "ip ospf hello-interval 1",
+    "-c",
+    "ip ospf network point-to-point",
+    "-c",
+    "no ip ospf passive",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.9010403,
+   "device": "s2",
+   "argv": [
+    "-c",
+    "configure terminal",
+    "-c",
+    "router ospf",
+    "-c",
+    "maximum-paths 2",
+    "-c",
+    "network 10.3.0.12/30 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.20/30 area 0.0.0.0",
+    "-c",
+    "network 10.3.0.4/30 area 0.0.0.0",
+    "-c",
+    "ospf router-id 10.3.0.6",
+    "-c",
+    "passive-interface default",
+    "-c",
+    "exit",
+    "-c",
+    "end"
+   ]
+  },
+  {
+   "at": 1797508241.9417214,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-br",
+    "br-tenant",
+    "--",
+    "set",
+    "Bridge",
+    "br-tenant",
+    "datapath_type=netdev",
+    "fail_mode=standalone",
+    "protocols=OpenFlow13"
+   ]
+  },
+  {
+   "at": 1797508242.0829616,
+   "device": "l2",
+   "argv": [
+    "--may-exist",
+    "add-br",
+    "br-tenant",
+    "--",
+    "set",
+    "Bridge",
+    "br-tenant",
+    "datapath_type=netdev",
+    "fail_mode=standalone",
+    "protocols=OpenFlow13"
+   ]
+  },
+  {
+   "at": 1797508242.2283034,
+   "device": "l3",
+   "argv": [
+    "--may-exist",
+    "add-br",
+    "br-tenant",
+    "--",
+    "set",
+    "Bridge",
+    "br-tenant",
+    "datapath_type=netdev",
+    "fail_mode=standalone",
+    "protocols=OpenFlow13"
+   ]
+  },
+  {
+   "at": 1797508242.367661,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "add",
+    "vx100",
+    "type",
+    "vxlan",
+    "id",
+    "100",
+    "local",
+    "10.3.0.101",
+    "remote",
+    "10.3.0.102",
+    "dstport",
+    "4789",
+    "nolearning"
+   ]
+  },
+  {
+   "at": 1797508242.373534,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "add",
+    "vx200",
+    "type",
+    "vxlan",
+    "id",
+    "200",
+    "local",
+    "10.3.0.101",
+    "remote",
+    "10.3.0.102",
+    "dstport",
+    "4789",
+    "nolearning"
+   ]
+  },
+  {
+   "at": 1797508242.3780668,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "add",
+    "vx300",
+    "type",
+    "vxlan",
+    "id",
+    "300",
+    "local",
+    "10.3.0.101",
+    "remote",
+    "10.3.0.103",
+    "dstport",
+    "4789",
+    "nolearning"
+   ]
+  },
+  {
+   "at": 1797508242.3826103,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "add",
+    "vx100",
+    "type",
+    "vxlan",
+    "id",
+    "100",
+    "local",
+    "10.3.0.102",
+    "remote",
+    "10.3.0.101",
+    "dstport",
+    "4789",
+    "nolearning"
+   ]
+  },
+  {
+   "at": 1797508242.3873436,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "add",
+    "vx200",
+    "type",
+    "vxlan",
+    "id",
+    "200",
+    "local",
+    "10.3.0.102",
+    "remote",
+    "10.3.0.101",
+    "dstport",
+    "4789",
+    "nolearning"
+   ]
+  },
+  {
+   "at": 1797508242.3918002,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "add",
+    "vx300",
+    "type",
+    "vxlan",
+    "id",
+    "300",
+    "local",
+    "10.3.0.103",
+    "remote",
+    "10.3.0.101",
+    "dstport",
+    "4789",
+    "nolearning"
+   ]
+  },
+  {
+   "at": 1797508242.3960407,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.br-tenant.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4001968,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "br-tenant",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.4049993,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.409511,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.eth3.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4139655,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth4",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.4178796,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.eth4.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4229505,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth5",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.4268317,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.eth5.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4310887,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx100",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.4357622,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.vx100.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4416919,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx100",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.4481997,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx200",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.4529321,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.vx200.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4575408,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx200",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.4616957,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx300",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.4658837,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.vx300.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4705048,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx300",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.4751039,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.br-tenant.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4797466,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "br-tenant",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.4844046,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.4897184,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.eth3.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.4941356,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth4",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.4990425,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.eth4.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.5037446,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx100",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.5089593,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.vx100.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.5133255,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx100",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.5173862,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx200",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.521384,
+   "device": "l2",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.vx200.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.5256417,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx200",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.5298984,
+   "device": "l3",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.br-tenant.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.533866,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "br-tenant",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.538254,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.5423667,
+   "device": "l3",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.eth3.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.5465677,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth4",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.5500288,
+   "device": "l3",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.eth4.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.553802,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx300",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.5574367,
+   "device": "l3",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.vx300.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.561576,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "vx300",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.5652194,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "eth4",
+    "--",
+    "set",
+    "Port",
+    "eth4",
+    "tag=20",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.5765574,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "eth5",
+    "--",
+    "set",
+    "Port",
+    "eth5",
+    "tag=30",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.586689,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "vx100",
+    "--",
+    "set",
+    "Port",
+    "vx100",
+    "tag=10",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.59817,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "vx200",
+    "--",
+    "set",
+    "Port",
+    "vx200",
+    "tag=20",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.6095977,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "vx300",
+    "--",
+    "set",
+    "Port",
+    "vx300",
+    "tag=30",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.6213694,
+   "device": "l2",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "eth3",
+    "--",
+    "set",
+    "Port",
+    "eth3",
+    "tag=10",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.6318948,
+   "device": "l2",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "eth4",
+    "--",
+    "set",
+    "Port",
+    "eth4",
+    "tag=20",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.643014,
+   "device": "l2",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "vx100",
+    "--",
+    "set",
+    "Port",
+    "vx100",
+    "tag=10",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.6530373,
+   "device": "l2",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "vx200",
+    "--",
+    "set",
+    "Port",
+    "vx200",
+    "tag=20",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.6635206,
+   "device": "l3",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "eth3",
+    "--",
+    "set",
+    "Port",
+    "eth3",
+    "tag=30",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.6738968,
+   "device": "l3",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "eth4",
+    "--",
+    "set",
+    "Port",
+    "eth4",
+    "tag=30",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.6850078,
+   "device": "l3",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "vx300",
+    "--",
+    "set",
+    "Port",
+    "vx300",
+    "tag=30",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.696182,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "down"
+   ]
+  },
+  {
+   "at": 1797508242.6998062,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "add",
+    "policy-out",
+    "type",
+    "veth",
+    "peer",
+    "name",
+    "fabric-in"
+   ]
+  },
+  {
+   "at": 1797508242.705134,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-br",
+    "br-policy",
+    "--",
+    "set",
+    "Bridge",
+    "br-policy",
+    "datapath_type=netdev",
+    "fail_mode=secure",
+    "protocols=OpenFlow13"
+   ]
+  },
+  {
+   "at": 1797508242.7217212,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.br-policy.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.7265098,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "br-policy",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.7302582,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "fabric-in",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.7337832,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.fabric-in.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.7380922,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "fabric-in",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.742006,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "policy-out",
+    "mtu",
+    "1450"
+   ]
+  },
+  {
+   "at": 1797508242.7461545,
+   "device": "l1",
+   "argv": [
+    "sysctl",
+    "-qw",
+    "net.ipv6.conf.policy-out.disable_ipv6=1"
+   ]
+  },
+  {
+   "at": 1797508242.7501945,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "policy-out",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.754043,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-policy",
+    "eth3",
+    "--",
+    "clear",
+    "Port",
+    "eth3",
+    "tag",
+    "vlan_mode",
+    "trunks"
+   ]
+  },
+  {
+   "at": 1797508242.765737,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-tenant",
+    "fabric-in",
+    "--",
+    "set",
+    "Port",
+    "fabric-in",
+    "tag=10",
+    "vlan_mode=access",
+    "trunks=[]"
+   ]
+  },
+  {
+   "at": 1797508242.7776237,
+   "device": "l1",
+   "argv": [
+    "--may-exist",
+    "add-port",
+    "br-policy",
+    "policy-out",
+    "--",
+    "clear",
+    "Port",
+    "policy-out",
+    "tag",
+    "vlan_mode",
+    "trunks"
+   ]
+  },
+  {
+   "at": 1797508242.80477,
+   "device": "l1",
+   "argv": [
+    "ovs-ofctl",
+    "-O",
+    "OpenFlow13",
+    "--timeout=10",
+    "--bundle",
+    "replace-flows",
+    "unix:/tmp/teras-c2-xow8rveg/l1/br-policy.mgmt",
+    "/tmp/teras-c2-xow8rveg/c4-l1-br-policy.apply.flows"
+   ]
+  },
+  {
+   "at": 1797508242.9764624,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.9813616,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth4",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.985712,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth5",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.9904487,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508242.9949775,
+   "device": "l2",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth4",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508243.0004663,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "up"
+   ]
+  },
+  {
+   "at": 1797508243.0049024,
+   "device": "l3",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth4",
+    "up"
+   ]
+  }
+ ],
+ "write_count": 147,
+ "finished": "2026-12-17T11:50:53Z"
+}

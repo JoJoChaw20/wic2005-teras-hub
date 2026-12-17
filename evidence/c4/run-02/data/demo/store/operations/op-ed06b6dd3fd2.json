@@ -1,0 +1,19 @@
+{
+ "id": "op-ed06b6dd3fd2",
+ "plan_id": "plan-be716c92d432",
+ "origin": "operator",
+ "intent": "baseline",
+ "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+ "started": "2026-12-17T11:51:51Z",
+ "status": "succeeded",
+ "steps": [],
+ "verification": {
+  "readback": "in_sync",
+  "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "fabric": "ospf_full_and_ecmp_routes_match"
+ },
+ "rollback": null,
+ "writes": [],
+ "write_count": 0,
+ "finished": "2026-12-17T11:51:53Z"
+}
