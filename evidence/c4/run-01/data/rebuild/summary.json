@@ -1,0 +1,36 @@
+{
+  "command": "python3 -m automation.c4 rebuild",
+  "passed": true,
+  "substrate_seconds": 5.65,
+  "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+  "planned_changes": 107,
+  "writes": 147,
+  "build_seconds": 20.05,
+  "second_plan_changes": 0,
+  "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "traffic": {
+    "connectivity": [
+      "a1->a2/ipv4",
+      "a1->a2/ipv6",
+      "b1->b2/ipv4",
+      "b1->b2/ipv6",
+      "sensor->cctv/ipv4",
+      "sensor->cctv/ipv6",
+      "sensor->door/ipv4",
+      "sensor->door/ipv6",
+      "a2->a1/ipv4",
+      "a2->a1/ipv6",
+      "b2->b1/ipv4",
+      "b2->b1/ipv6",
+      "cctv->sensor/ipv4",
+      "cctv->sensor/ipv6",
+      "cctv->door/ipv4",
+      "cctv->door/ipv6",
+      "door->sensor/ipv4",
+      "door->sensor/ipv6",
+      "door->cctv/ipv4",
+      "door->cctv/ipv6"
+    ],
+    "packet_cases": 122
+  }
+}

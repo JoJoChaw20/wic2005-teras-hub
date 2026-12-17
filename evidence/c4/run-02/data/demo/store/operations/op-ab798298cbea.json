@@ -1,0 +1,109 @@
+{
+ "id": "op-ab798298cbea",
+ "plan_id": "plan-f705f4406329",
+ "origin": "operator",
+ "intent": "baseline",
+ "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+ "started": "2026-12-17T11:52:10Z",
+ "status": "failed_rolled_back",
+ "steps": [
+  {
+   "id": "l1/admission/eth3",
+   "action": "gate",
+   "reason": "close A1 admission before policy writes",
+   "result": "ok",
+   "at": "2026-12-17T11:52:10Z"
+  },
+  {
+   "id": "l1/flows/br-policy",
+   "action": "modify",
+   "reason": null,
+   "result": "ok",
+   "at": "2026-12-17T11:52:10Z"
+  },
+  {
+   "id": "verify-policy",
+   "result": "ok",
+   "at": "2026-12-17T11:52:11Z"
+  },
+  {
+   "id": "failure",
+   "result": "error",
+   "error": "injected test failure on admission write #2",
+   "at": "2026-12-17T11:52:11Z"
+  }
+ ],
+ "verification": null,
+ "rollback": {
+  "undone": 2,
+  "errors": [],
+  "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+  "verified": true
+ },
+ "writes": [
+  {
+   "at": 1797508330.810712,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "down"
+   ]
+  },
+  {
+   "at": 1797508330.838951,
+   "device": "l1",
+   "argv": [
+    "ovs-ofctl",
+    "-O",
+    "OpenFlow13",
+    "--timeout=10",
+    "--bundle",
+    "replace-flows",
+    "unix:/tmp/teras-c2-651s5te5/l1/br-policy.mgmt",
+    "/tmp/teras-c2-651s5te5/c4-l1-br-policy.apply.flows"
+   ]
+  },
+  {
+   "at": 1797508331.0681615,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "up"
+   ],
+   "injected_failure": true
+  },
+  {
+   "at": 1797508331.0783737,
+   "device": "l1",
+   "argv": [
+    "ovs-ofctl",
+    "-O",
+    "OpenFlow13",
+    "--timeout=10",
+    "--bundle",
+    "replace-flows",
+    "unix:/tmp/teras-c2-651s5te5/l1/br-policy.mgmt",
+    "/tmp/teras-c2-651s5te5/c4-l1-br-policy.rollback.flows"
+   ]
+  },
+  {
+   "at": 1797508331.1060975,
+   "device": "l1",
+   "argv": [
+    "ip",
+    "link",
+    "set",
+    "eth3",
+    "up"
+   ]
+  }
+ ],
+ "write_count": 5,
+ "finished": "2026-12-17T11:52:11Z"
+}

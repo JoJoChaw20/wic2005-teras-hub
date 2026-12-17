@@ -1,0 +1,33 @@
+{"timestamp": "2026-12-17T11:51:18.239604+00:00", "event": "c4_authentication_failed"}
+{"timestamp": "2026-12-17T11:51:18.246491+00:00", "event": "c4_authentication_failed"}
+{"timestamp": "2026-12-17T11:51:19.202471+00:00", "event": "c4_plan_rejected", "reason": "invalid_intent"}
+{"timestamp": "2026-12-17T11:51:20.899419+00:00", "event": "c4_plan_created", "plan": "plan-a46f3343bbab", "changes": 107}
+{"timestamp": "2026-12-17T11:51:33.083290+00:00", "event": "c4_apply_succeeded", "plan": "plan-a46f3343bbab", "operation": "op-46f61d13181d", "writes": 147}
+{"timestamp": "2026-12-17T11:51:50.916164+00:00", "event": "c4_plan_created", "plan": "plan-be716c92d432", "changes": 0}
+{"timestamp": "2026-12-17T11:51:53.054465+00:00", "event": "c4_apply_succeeded", "plan": "plan-be716c92d432", "operation": "op-ed06b6dd3fd2", "writes": 0}
+{"timestamp": "2026-12-17T11:51:54.068443+00:00", "event": "c4_plan_created", "plan": "plan-586267622cba", "changes": 2}
+{"timestamp": "2026-12-17T11:51:55.028217+00:00", "event": "c4_apply_rejected", "reason": "stale_plan", "plan": "plan-586267622cba"}
+{"timestamp": "2026-12-17T11:51:56.122035+00:00", "event": "c4_plan_created", "plan": "plan-173097e63493", "changes": 3}
+{"timestamp": "2026-12-17T11:51:58.426368+00:00", "event": "c4_apply_succeeded", "plan": "plan-173097e63493", "operation": "op-aca5dd1d7b50", "writes": 5}
+{"timestamp": "2026-12-17T11:51:59.426669+00:00", "event": "c4_plan_created", "plan": "plan-8be34801676f", "changes": 0}
+{"timestamp": "2026-12-17T11:51:59.457687+00:00", "event": "c4_apply_rejected", "reason": "plan_already_used", "plan": "plan-173097e63493"}
+{"timestamp": "2026-12-17T11:52:01.482360+00:00", "event": "c4_plan_created", "plan": "plan-07e56b629f51", "changes": 1}
+{"timestamp": "2026-12-17T11:52:02.475982+00:00", "event": "c4_plan_created", "plan": "plan-8512112301ca", "changes": 1}
+{"timestamp": "2026-12-17T11:52:02.534944+00:00", "event": "c4_apply_rejected", "reason": "writer_busy", "plan": "plan-8512112301ca"}
+{"timestamp": "2026-12-17T11:52:07.067122+00:00", "event": "c4_apply_succeeded", "plan": "plan-07e56b629f51", "operation": "op-481f80976698", "writes": 3}
+{"timestamp": "2026-12-17T11:52:08.001841+00:00", "event": "c4_apply_rejected", "reason": "stale_plan", "plan": "plan-8512112301ca"}
+{"timestamp": "2026-12-17T11:52:09.901957+00:00", "event": "c4_plan_created", "plan": "plan-f705f4406329", "changes": 1}
+{"timestamp": "2026-12-17T11:52:11.960745+00:00", "event": "c4_apply_failed_rolled_back", "plan": "plan-f705f4406329", "operation": "op-ab798298cbea", "writes": 5}
+{"timestamp": "2026-12-17T11:52:13.845260+00:00", "event": "c4_plan_created", "plan": "plan-5777f54c5cc1", "changes": 1}
+{"timestamp": "2026-12-17T11:52:13.873540+00:00", "event": "c4_apply_rejected", "reason": "recovery_blocked", "plan": "plan-5777f54c5cc1"}
+{"timestamp": "2026-12-17T11:52:14.857557+00:00", "event": "c4_plan_created", "plan": "plan-3a3a744b5e04", "changes": 2}
+{"timestamp": "2026-12-17T11:52:14.885937+00:00", "event": "c4_apply_rejected", "reason": "recovery_scope", "plan": "plan-3a3a744b5e04"}
+{"timestamp": "2026-12-17T11:52:15.920409+00:00", "event": "c4_plan_created", "plan": "plan-539e627c2697", "changes": 1}
+{"timestamp": "2026-12-17T11:52:18.177741+00:00", "event": "c4_apply_succeeded", "plan": "plan-539e627c2697", "operation": "op-66f70f673887", "writes": 3}
+{"timestamp": "2026-12-17T11:52:22.250005+00:00", "event": "c4_plan_created", "plan": "plan-73b763ebb7f3", "changes": 0}
+{"timestamp": "2026-12-17T11:52:24.315902+00:00", "event": "c4_apply_succeeded", "plan": "plan-73b763ebb7f3", "operation": "op-3fd57df01822", "writes": 0}
+{"timestamp": "2026-12-17T11:52:25.239878+00:00", "event": "c4_plan_created", "plan": "plan-43760b20cffc", "changes": 0}
+{"timestamp": "2026-12-17T11:52:26.270617+00:00", "event": "c4_plan_created", "plan": "plan-b2560f9c9eff", "changes": 1}
+{"timestamp": "2026-12-17T11:52:28.399016+00:00", "event": "c4_apply_succeeded", "plan": "plan-b2560f9c9eff", "operation": "op-99d960d5a4db", "writes": 3}
+{"timestamp": "2026-12-17T11:52:32.136905+00:00", "event": "c4_plan_created", "plan": "plan-c51b604d9743", "changes": 1}
+{"timestamp": "2026-12-17T11:52:34.270760+00:00", "event": "c4_apply_succeeded", "plan": "plan-c51b604d9743", "operation": "op-080eab789415", "writes": 3}

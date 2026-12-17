@@ -1,0 +1,223 @@
+[
+  {
+    "step": 1,
+    "name": "auth",
+    "claim": "requests without the right bearer token get 401",
+    "passed": true,
+    "no_token": 401,
+    "wrong_token": 401
+  },
+  {
+    "step": 2,
+    "name": "invalid-intent",
+    "claim": "invalid intent -> 422, zero writes, devices unchanged",
+    "passed": true,
+    "status": 422,
+    "error": "invalid_intent",
+    "writes": 0
+  },
+  {
+    "step": 3,
+    "name": "build",
+    "claim": "fresh lab built from intent; readback in sync; OSPF/ECMP verified",
+    "passed": true,
+    "planned": 107,
+    "summary": {
+      "fabric:modify": 37,
+      "fabric:add": 17,
+      "tunnels:add": 30,
+      "tunnels:modify": 7,
+      "policy:add": 8,
+      "policy:modify": 1,
+      "admission:modify": 7
+    },
+    "writes": 147,
+    "operation": "op-46f61d13181d"
+  },
+  {
+    "step": 4,
+    "name": "traffic",
+    "claim": "same-tenant reachability, identity, 1450 MTU, C3 packet matrix",
+    "passed": true,
+    "connectivity": [
+      "a1->a2/ipv4",
+      "a1->a2/ipv6",
+      "b1->b2/ipv4",
+      "b1->b2/ipv6",
+      "sensor->cctv/ipv4",
+      "sensor->cctv/ipv6",
+      "sensor->door/ipv4",
+      "sensor->door/ipv6",
+      "a2->a1/ipv4",
+      "a2->a1/ipv6",
+      "b2->b1/ipv4",
+      "b2->b1/ipv6",
+      "cctv->sensor/ipv4",
+      "cctv->sensor/ipv6",
+      "cctv->door/ipv4",
+      "cctv->door/ipv6",
+      "door->sensor/ipv4",
+      "door->sensor/ipv6",
+      "door->cctv/ipv4",
+      "door->cctv/ipv6"
+    ],
+    "packet_cases": 122
+  },
+  {
+    "step": 5,
+    "name": "idempotent",
+    "claim": "second plan is empty and its apply makes zero writes",
+    "passed": true,
+    "changes": 0,
+    "writes": 0
+  },
+  {
+    "step": 6,
+    "name": "drift",
+    "claim": "hand changes (rule 10 deleted, s1 OSPF cost) reported as drift",
+    "passed": true,
+    "changes": [
+      "l1/flows/br-policy",
+      "s1/ospf/interface eth1"
+    ]
+  },
+  {
+    "step": 7,
+    "name": "stale-plan",
+    "claim": "device changed after plan -> 409 stale_plan, zero writes",
+    "passed": true,
+    "status": 409,
+    "error": "stale_plan",
+    "writes": 0
+  },
+  {
+    "step": 8,
+    "name": "repair",
+    "claim": "3 drifted objects repaired; next plan empty; plan IDs single-use",
+    "passed": true,
+    "changes": [
+      "s1/ospf/interface eth1",
+      "l2/iface/vx100",
+      "l1/flows/br-policy"
+    ],
+    "writes": 5,
+    "steps": [
+      "s1/ospf/interface eth1",
+      "l2/iface/vx100",
+      "l1/admission/eth3",
+      "l1/flows/br-policy",
+      "verify-policy",
+      "l1/admission/eth3"
+    ]
+  },
+  {
+    "step": 9,
+    "name": "single-writer",
+    "claim": "two concurrent applies: the second gets 409 writer_busy; retried after the first finishes, its plan is stale (409)",
+    "passed": true,
+    "second_apply": "writer_busy",
+    "first_apply": "succeeded",
+    "second_retry": "stale_plan",
+    "note": "the first apply's first write was delayed 3 s by a test hook"
+  },
+  {
+    "step": 10,
+    "name": "partial-failure",
+    "claim": "mid-apply failure -> rolled back, device state equals pre-apply",
+    "passed": true,
+    "injected": "admission:2 (TEST HOOK)",
+    "undone": 2,
+    "writes": 5
+  },
+  {
+    "step": 11,
+    "name": "c5-recovery",
+    "claim": "C5 blocked in experiment mode and for non-policy changes; rule-10 repair allowed",
+    "passed": true,
+    "experiment_mode": "recovery_blocked",
+    "wider_plan": "recovery_scope",
+    "repair_writes": 3
+  },
+  {
+    "step": 12,
+    "name": "bundle-atomic",
+    "claim": "a batch with one switch-rejected flow: with --bundle nothing changes; without it the good flows land (partial)",
+    "passed": true,
+    "bundle_error": "OFPBFC_MSG_FAILED",
+    "unbundled_left_rule10_installed": true,
+    "note": "direct ovs-ofctl on L1; C4 itself always uses --bundle"
+  },
+  {
+    "step": 13,
+    "name": "history",
+    "claim": "after a restart, saved operations are readable and old plans are expired, not applicable",
+    "passed": true,
+    "build_operation": "op-46f61d13181d",
+    "old_plan_status": "expired",
+    "apply_old_plan": "plan_expired",
+    "files": 20
+  },
+  {
+    "step": 14,
+    "name": "intent-change",
+    "claim": "only rules 20/21 disappear from the policy; IPv6 service now denied",
+    "passed": true,
+    "changes": [
+      "l1/flows/br-policy"
+    ],
+    "cookies_removed": [
+      "0xc30000140000",
+      "0xc30000150000"
+    ],
+    "flows_deleted": 44,
+    "flows_added": 42,
+    "writes": 3,
+    "ipv4_http": true,
+    "ipv6_http_denied": true
+  },
+  {
+    "step": 15,
+    "name": "revert",
+    "claim": "reapplying baseline restores the exact original fingerprint",
+    "passed": true,
+    "writes": 3,
+    "fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420"
+  },
+  {
+    "step": 16,
+    "name": "traffic-after-revert",
+    "claim": "full traffic checks pass again after revert",
+    "passed": true,
+    "connectivity": [
+      "a1->a2/ipv4",
+      "a1->a2/ipv6",
+      "b1->b2/ipv4",
+      "b1->b2/ipv6",
+      "sensor->cctv/ipv4",
+      "sensor->cctv/ipv6",
+      "sensor->door/ipv4",
+      "sensor->door/ipv6",
+      "a2->a1/ipv4",
+      "a2->a1/ipv6",
+      "b2->b1/ipv4",
+      "b2->b1/ipv6",
+      "cctv->sensor/ipv4",
+      "cctv->sensor/ipv6",
+      "cctv->door/ipv4",
+      "cctv->door/ipv6",
+      "door->sensor/ipv4",
+      "door->sensor/ipv6",
+      "door->cctv/ipv4",
+      "door->cctv/ipv6"
+    ],
+    "packet_cases": 122
+  },
+  {
+    "step": 17,
+    "name": "final",
+    "claim": "network in sync with baseline",
+    "passed": true,
+    "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3"
+  }
+]
