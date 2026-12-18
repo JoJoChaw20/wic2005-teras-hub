@@ -17,6 +17,7 @@ from pathlib import Path
 import yaml
 
 from automation.c4 import model
+from automation.c4.auth import OPERATOR, RECOVERY
 from automation.validate import fingerprint, validate
 from comparison.policy import check_supported
 from topology.model import compile_plan
@@ -136,6 +137,7 @@ class Engine:
         observed = self.observe(desired)
         changes = model.delta(desired, observed)
         plan = dict(id="plan-" + uuid.uuid4().hex[:12], created=now(), intent=name,
+                    principal=OPERATOR,
                     intent_fingerprint=digest,
                     observed_fingerprint=self.observed_fingerprint(observed),
                     status="planned", changes=changes, summary=self._summary(changes),
@@ -178,16 +180,25 @@ class Engine:
                 return flag
         return None
 
-    def apply(self, plan_id, origin="operator"):
+    def apply(self, plan_id, origin=OPERATOR, *, principal=None):
+        if (origin not in (OPERATOR, RECOVERY)
+                or (principal is not None and (principal != OPERATOR or origin != principal))):
+            raise Rejected("authorization_failed", status=403)
         if not self.lock.acquire(blocking=False):
             raise Rejected("writer_busy", "another apply holds the single-writer lock")
         try:
-            op = self._apply_locked(plan_id, origin)
-            self._save("operations", op)
-            return op
+            if principal is not None and self.load_for("plans", plan_id, principal) is None:
+                raise Rejected("unknown_plan", status=404)
+            plan = self.plans.get(plan_id, {}).get("plan")
+            status = plan["status"] if plan is not None else None
+            try:
+                op = self._apply_locked(plan_id, origin)
+                self._save("operations", op)
+                return op
+            finally:
+                if plan is not None and plan["status"] != status:
+                    self._save("plans", plan)
         finally:
-            if plan_id in self.plans:
-                self._save("plans", self.plans[plan_id]["plan"])
             self.lock.release()
 
     def _apply_locked(self, plan_id, origin):
@@ -200,7 +211,7 @@ class Engine:
         plan = record["plan"]
         if plan["status"] != "planned":
             raise Rejected("plan_already_used", f"plan status is {plan['status']}")
-        if origin == "c5":
+        if origin == RECOVERY:
             blocked = self._modes_block()
             if blocked:
                 raise Rejected("recovery_blocked", f"{blocked} mode is on")
@@ -227,7 +238,7 @@ class Engine:
             raise Rejected("stale_plan", "device configuration changed since plan")
         assert len(self.driver.writes) == writes_before
         plan["status"] = "applying"
-        op = dict(id="op-" + uuid.uuid4().hex[:12], plan_id=plan_id, origin=origin,
+        op = dict(id="op-" + uuid.uuid4().hex[:12], plan_id=plan_id, origin=origin, principal=origin,
                   intent=plan["intent"], intent_fingerprint=digest, started=now(),
                   status="running", steps=[], verification=None, rollback=None)
         self.operations[op["id"]] = op
@@ -356,17 +367,29 @@ class Engine:
 
     def load(self, kind, record_id):
         """A plan or operation from memory, else from the on-disk history."""
+        prefix = {"plans": "plan", "operations": "op"}.get(kind)
+        if prefix is None or not re.fullmatch(rf"{prefix}-[0-9a-f]{{12}}", record_id):
+            return None
         live = self.plans.get(record_id, {}).get("plan") if kind == "plans" else \
             self.operations.get(record_id)
         if live is not None:
             return live
-        if self.store and re.fullmatch(r"(plan|op)-[0-9a-f]{12}", record_id):
+        if self.store:
             path = self.store / kind / f"{record_id}.json"
             if path.exists():
                 record = json.loads(path.read_text())
                 if kind == "plans" and record.get("status") == "planned":
                     record["status"] = "expired"
                 return record
+        return None
+
+    def load_for(self, kind, record_id, principal):
+        if principal != OPERATOR:
+            return None
+        record = self.load(kind, record_id)
+        # Pre-2A history is operator-readable; its plans still expire on restart.
+        if record is not None and record.get("principal", OPERATOR) == principal:
+            return record
         return None
 
     def operation(self, op_id):

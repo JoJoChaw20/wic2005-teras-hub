@@ -1,0 +1,645 @@
+[
+  {
+    "check": "recovery summary",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+        "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+        "in_sync": true
+      }
+    }
+  },
+  {
+    "check": "plan creation",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "operator plan retrieval",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "operator duplicate authorization",
+    "result": {
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "error": "authentication_failed"
+      }
+    }
+  },
+  {
+    "check": "operator conflicting authorization",
+    "result": {
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "error": "authentication_failed"
+      }
+    }
+  },
+  {
+    "check": "operator malformed authorization",
+    "result": {
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "error": "authentication_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery duplicate authorization",
+    "result": {
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "error": "authentication_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery conflicting authorization",
+    "result": {
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "error": "authentication_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery malformed authorization",
+    "result": {
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "error": "authentication_failed"
+      }
+    }
+  },
+  {
+    "check": "missing authorization",
+    "result": {
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "error": "authentication_failed"
+      }
+    }
+  },
+  {
+    "check": "invalid token",
+    "result": {
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "error": "authentication_failed"
+      }
+    }
+  },
+  {
+    "check": "operator invalid JSON",
+    "result": {
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "error": "malformed_request"
+      }
+    }
+  },
+  {
+    "check": "operator duplicate field",
+    "result": {
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "error": "malformed_request"
+      }
+    }
+  },
+  {
+    "check": "operator oversized",
+    "result": {
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "error": "malformed_request"
+      }
+    }
+  },
+  {
+    "check": "recovery invalid JSON",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery duplicate field",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery oversized",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "unsupported route",
+    "result": {
+      "status": 404,
+      "expected": 404,
+      "response": {
+        "error": "route_rejected"
+      }
+    }
+  },
+  {
+    "check": "unsupported method",
+    "result": {
+      "status": 405,
+      "expected": 405,
+      "response": {
+        "error": "method_rejected"
+      }
+    }
+  },
+  {
+    "check": "invalid record ID",
+    "result": {
+      "status": 404,
+      "expected": 404,
+      "response": {
+        "error": "route_rejected"
+      }
+    }
+  },
+  {
+    "check": "invalid apply ID",
+    "result": {
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "error": "malformed_request"
+      }
+    }
+  },
+  {
+    "check": "unsupported field",
+    "result": {
+      "status": 404,
+      "expected": 404,
+      "response": {
+        "error": "route_rejected"
+      }
+    }
+  },
+  {
+    "check": "role spoof",
+    "result": {
+      "status": 404,
+      "expected": 404,
+      "response": {
+        "error": "route_rejected"
+      }
+    }
+  },
+  {
+    "check": "origin spoof",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery plan",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery apply",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery protected plan",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "recovery protected operation",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "parallel 1 operator",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "parallel 0 recovery",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "parallel 2 recovery",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "parallel 4 recovery",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "parallel 5 operator",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "parallel 3 operator",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "parallel 6 recovery",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "parallel 7 operator",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "parallel 8 recovery",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "parallel 9 operator",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "parallel 10 recovery",
+    "result": {
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "error": "authorization_failed"
+      }
+    }
+  },
+  {
+    "check": "parallel 11 operator",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "rejected batch unchanged",
+    "result": {
+      "attempts_before": 125,
+      "attempts_after": 125,
+      "confirmed_managed_writes_before": 125,
+      "confirmed_managed_writes_after": 125,
+      "plan_id": "plan-92b689a1c752",
+      "principal": "operator",
+      "plan_sha256_before": "f55376af65f32ed56f717584c278e89e33ee9ec2b10ac01786791878c0b45d8a",
+      "plan_sha256_after": "f55376af65f32ed56f717584c278e89e33ee9ec2b10ac01786791878c0b45d8a",
+      "operations": {
+        "op-630a68a53620.json": "d6c0866f968de857ec320a4ef7326271215d38a327ed6db3f84654a4d715fcb3",
+        "op-973e746d0c72.json": "fbc1d8bfc460fcd087c207e8c1f520bf7173552d73f9fecf504341586123ee86"
+      },
+      "fingerprints": {
+        "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+        "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+        "in_sync": true
+      }
+    }
+  },
+  {
+    "check": "draft no-op plan",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "stale intent",
+    "result": {
+      "status": 409,
+      "expected": 409,
+      "response": {
+        "error": "stale_intent"
+      }
+    }
+  },
+  {
+    "check": "legacy operator origin no-op",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "finished",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "origin",
+          "plan_id",
+          "principal",
+          "rollback",
+          "started",
+          "status",
+          "steps",
+          "verification",
+          "write_count",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "operator operation retrieval",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "finished",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "origin",
+          "plan_id",
+          "principal",
+          "rollback",
+          "started",
+          "status",
+          "steps",
+          "verification",
+          "write_count",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "used plan",
+    "result": {
+      "status": 409,
+      "expected": 409,
+      "response": {
+        "error": "plan_already_used"
+      }
+    }
+  },
+  {
+    "check": "plan retained for restart",
+    "result": {
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "fields": [
+          "changes",
+          "created",
+          "drift",
+          "id",
+          "intent",
+          "intent_fingerprint",
+          "observed_fingerprint",
+          "principal",
+          "status",
+          "summary",
+          "writes"
+        ]
+      }
+    }
+  },
+  {
+    "check": "end of first generation",
+    "result": {
+      "writes": 125,
+      "extra_operation": "op-c91051119260",
+      "extra_write_count": 0,
+      "unused_plan": "plan-7555abb88eab"
+    }
+  }
+]

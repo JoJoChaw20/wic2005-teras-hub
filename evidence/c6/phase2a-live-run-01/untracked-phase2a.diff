@@ -1,0 +1,312 @@
+﻿diff --git a/automation/PHASE_2A.md b/automation/PHASE_2A.md
+new file mode 100644
+index 0000000..123fbb2
+--- /dev/null
++++ b/automation/PHASE_2A.md
+@@ -0,0 +1,106 @@
++# Phase 2A protected C4 API
++
++C4 remains the sole managed network writer. The C4 loopback service uses C6's existing URL-safe bearer token format, duplicate-header checks and constant-time SHA-256 digest comparison. A C4 token maps to one role. The network operator can use the existing intent catalog and plan/apply pipeline. An enrolled C5 credential can read a minimal state summary. Grafana stays notification-only and the recovery adapter remains simulated.
++
++Before Phase 2A, C4 used a single token, let the caller select the apply origin and exposed plan and operation records to any authenticated caller. C6 already protected its independent `POST /management` validation endpoint with one token, a device and operation allowlist, a read-only approved intent snapshot, path and symlink checks, and redacted audit events. That endpoint and its CLI contract are unchanged.
++
++## Credentials and migration
++
++Generate independent values with `secrets.token_urlsafe(32)`. For a dedicated Linux lab, store each in a private directory owned by the service account, with the directory at mode `0700` and files at `0600` or `0400`. Supply the files using `serve --operator-token-file /private/operator --recovery-token-file /private/recovery`. These arguments are paths. The loader requires an owner-only regular file and rejects links, ambiguous operator configuration, invalid token formats and identical C4 role credentials. Use one token per file, optionally ending in a single LF. Rotate credentials by replacing the files and restarting the service. Keep tokens out of Git, command arguments, Docker environment options, logs and evidence.
++
++An existing operator setup can continue to provide `TERAS_HUB_MANAGEMENT_TOKEN` to C4 through its private bootstrap. C4 consumes and removes it before starting the lab and its subprocesses. That variable enrolls the operator only. Omitting the recovery file leaves recovery access disabled. Existing C6 validation clients continue to use their own `TERAS_HUB_MANAGEMENT_TOKEN` on the C6 service. Provision independent C4 and C6 service credentials when deploying both.
++
++The storage and network boundary assumes a trusted lab administrator and Linux container. Both C4 listener addresses remain loopback only. Remote administration follows the existing secure tunnel design in ADR-006. Phase 2A does not add a tenant or management bridge path.
++
++## Endpoint permissions
++
++| Endpoint | Network operator | C5 recovery service |
++|---|---|---|
++| `GET /state` | Full existing managed readback | Only `intent_fingerprint`, `observed_fingerprint` and `in_sync` |
++| `POST /plan` | Existing catalogued intent names | Denied |
++| `POST /apply` | The operator's current single-use plan | Denied |
++| `GET /plans/{id}` | Operator-owned plans and earlier history | Denied |
++| `GET /operations/{id}` | Operator-owned operations and earlier history | Denied |
++
++Recovery denial happens before body processing or plan lookup. Missing or invalid authentication returns 401. An authenticated role denied by the matrix returns 403. Valid routes with unsupported methods return 405 for principals allowed on the route. Unknown routes and inaccessible individual records return 404. There are no general filesystem or command endpoints.
++
++Plans and operations carry a server-assigned role. The API derives the apply origin from authentication. An omitted origin and the old explicit `"origin": "operator"` both work for an operator. A mismatched origin is refused and an extra role field fails request validation. Previously stored records without a role remain operator-readable. Persisted plans from an earlier service run still expire. Phase 2A does not assign a per-person identity to clients sharing the operator credential. The trusted in-process test and startup workflows still use the existing C4 engine.
++
++C4 checks role and record ownership before apply under the existing writer lock. Intent and observed fingerprint checks, stale/used/expired handling, write ordering, verification and rollback remain in effect. Request parsing rejects ambiguous authorization and body framing, duplicate JSON fields and out-of-bounds bodies. Errors use fixed response codes. Audit entries include a role when authenticated, a fixed route or event name, and server-generated record IDs for successful operations. The admission audit must succeed before entering the engine. An audit failure after a completed apply can still leave a stored operation. Durable reconciliation remains Phase 2C work. Phase 2B still owns the future narrow restoration and mutation admission contract. There is no live C5 writer in Phase 2A.
++
++## Offline verification
++
++Run from the repository root in PowerShell with the existing local verification and Phase 1C images. The C4 driver is a test double for these tests. The full privileged `tests/run_c4_tests.sh` lab workflow is separate.
++
++```powershell
++$regression = @'
++import subprocess
++from pathlib import Path
++
++def run(*command):
++    print("+", " ".join(command) if command[0] != "sh" else "sh tests/run_c1_tests.sh (normalized line endings)", flush=True)
++    subprocess.run(command, check=True)
++
++run("pyang", "--strict", "yang/teras-hub.yang")
++run("sh", "-c", Path("tests/run_c1_tests.sh").read_text(), "tests/run_c1_tests.sh")
++for folder, pattern in (
++    ("tests", "test_c2_model.py"),
++    ("tests", "test_c3_*.py"),
++    ("tests", "test_c4_*.py"),
++    ("monitoring/tests", "test_live_monitor.py"),
++    ("monitoring/tests", "test_live_history.py"),
++    ("monitoring/tests", "test_live_config.py"),
++    ("recovery/tests", "test*.py"),
++    ("security/tests", "test*.py"),
++):
++    run("python3", "-B", "-m", "unittest", "discover", "-s", folder, "-p", pattern, "-v")
++'@
++$regression | docker run -i --rm --pull never --network none --cap-drop ALL -e PYTHONDONTWRITEBYTECODE=1 -v "${PWD}:/lab:ro" -w /lab --entrypoint python3 teras-c6-verification:latest -B -
++docker run --rm --pull never --network none --cap-drop ALL --user 0:0 --group-add 65534 -e PYTHONPATH=/lab:/lab/monitoring/exporter -v "${PWD}:/lab:ro" -w /lab --entrypoint python teras-c5-live:phase1c-check -B -m unittest discover -s monitoring/tests -p 'test*exporter.py' -v
++docker run --rm --pull never --network none --cap-drop ALL -v "${PWD}/monitoring/prometheus:/etc/prometheus:ro" -w /etc/prometheus --entrypoint /bin/promtool prom/prometheus:v3.5.0 check config /etc/prometheus/live.yml
++docker run --rm --pull never --network none --cap-drop ALL -v "${PWD}/monitoring/prometheus:/etc/prometheus:ro" -w /etc/prometheus --entrypoint /bin/promtool prom/prometheus:v3.5.0 test rules live-rules.test.yml
++```
++
++## Prepared privileged acceptance
++
++Run only after separate live authorization. The test uses the built-in baseline, no policy faults, and no published ports. The driver witness counts attempted managed writes before the corresponding device command. It also proves the witness saw baseline build writes. The checker compares the count, operation IDs, operator plan bytes and fingerprints over the rejection batch, then exercises an authenticated no-op operator apply. Both credentials are generated and consumed inside the lab. The repository mount is read-only. Copy only the redacted audit file if evidence is needed.
++
++```powershell
++$id = [guid]::NewGuid().ToString('N').Substring(0,10)
++$lab = "teras-phase2a-$id"
++$c2 = "teras-c2:phase2a-$id"
++$c3 = "teras-c3:phase2a-$id"
++New-Item -ItemType Directory -Path .cache -Force | Out-Null
++docker build -f topology/Dockerfile -t $c2 topology
++if ($LASTEXITCODE) { throw 'C2 build failed' }
++docker build -f comparison/Dockerfile --build-arg "C2_IMAGE=$c2" -t $c3 comparison
++if ($LASTEXITCODE) { throw 'C3 build failed' }
++
++docker run -d --init --name $lab --label "org.teras-hub.acceptance=$lab" --privileged --network none --pull never -e PYTHONPATH=/lab -e PYTHONDONTWRITEBYTECODE=1 -v "${PWD}:/lab:ro" -w /lab --entrypoint python3 $c3 -B /lab/tests/phase2a_live_acceptance.py start
++if ($LASTEXITCODE) { throw 'Lab launch failed' }
++
++try {
++    $deadline = (Get-Date).AddSeconds(110)
++    do {
++        $logs = docker logs $lab 2>&1
++        if ($logs -match '^C4 listening') { break }
++        if ((docker inspect --format '{{.State.Running}}' $lab) -ne 'true') { throw 'Lab exited' }
++        Start-Sleep -Seconds 2
++    } while ((Get-Date) -lt $deadline)
++    if (-not ($logs -match '^C4 listening')) { throw 'C4 startup timed out' }
++    docker inspect --format 'Network={{.HostConfig.NetworkMode}} PidMode={{.HostConfig.PidMode}} Ports={{json .HostConfig.PortBindings}} Mounts={{range .Mounts}}{{.Destination}}(RW={{.RW}}) {{end}}' $lab
++    docker exec $lab ss -lntH 'sport = :8767'
++    docker exec $lab python3 -B /lab/tests/phase2a_live_acceptance.py check
++    if ($LASTEXITCODE) { throw 'Acceptance check failed' }
++    docker cp "${lab}:/tmp/teras-phase2a/audit.jsonl" ".cache/$lab-audit.jsonl"
++    if ($LASTEXITCODE) { throw 'Audit capture failed' }
++} finally {
++    $labels = docker inspect --format '{{json .Config.Labels}}' $lab | ConvertFrom-Json
++    if ($labels.'org.teras-hub.acceptance' -ne $lab) { throw 'Owned lab label missing' }
++    docker stop --timeout 30 $lab
++    docker rm $lab
++    docker image rm $c3 $c2
++}
++```
++
++Expect `Network=none`, a private PID namespace, a read-only `/lab` mount, no port bindings or Docker socket, and the listener at `127.0.0.1:8767`. The checker must report equal baseline and final write counts, equal state fingerprints, and exactly one extra successful no-op operator operation. The credentials remain in the removed lab container.
+diff --git a/automation/c4/auth.py b/automation/c4/auth.py
+new file mode 100644
+index 0000000..fbb5896
+--- /dev/null
++++ b/automation/c4/auth.py
+@@ -0,0 +1,50 @@
++"""C4 role authentication using the C6 bearer token contract."""
++
++import hashlib
++import os
++import stat
++
++from security.service import ConfigurationError, TokenAuth, bearer_digest
++
++OPERATOR = "operator"
++RECOVERY = "c5"
++
++
++class PrincipalAuth:
++    def __init__(self, operator_token, recovery_token=None):
++        self.operator = TokenAuth(operator_token)
++        self.recovery = TokenAuth(recovery_token) if recovery_token is not None else None
++        if self.recovery and self.operator.matches_digest(hashlib.sha256(recovery_token.encode("ascii")).digest()):
++            raise ConfigurationError("C4 operator and recovery credentials must be distinct")
++
++    def authenticate(self, headers):
++        candidate = bearer_digest(headers)
++        if candidate is None:
++            return None
++        operator = self.operator.matches_digest(candidate)
++        recovery = self.recovery is not None and self.recovery.matches_digest(candidate)
++        if operator:
++            return OPERATOR
++        return RECOVERY if recovery else None
++
++
++def read_token_file(path):
++    """Read a small owner-only credential without following links."""
++    path = path.absolute()
++    try:
++        before = path.lstat()
++        if (path.resolve(strict=True) != path or not stat.S_ISREG(before.st_mode)
++                or before.st_nlink != 1 or before.st_uid != os.geteuid()
++                or stat.S_IMODE(before.st_mode) not in (0o400, 0o600)):
++            raise ValueError
++        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
++            opened = os.fstat(stream.fileno())
++            if (not os.path.samestat(before, opened)
++                    or opened.st_mode != before.st_mode or opened.st_uid != before.st_uid
++                    or opened.st_nlink != 1 or path.resolve(strict=True) != path
++                    or not os.path.samestat(path.lstat(), opened)):
++                raise ValueError
++            # At most one terminal newline from a text editor or file writer.
++            return stream.read(131).decode("ascii").removesuffix("\n")
++    except (OSError, RuntimeError, ValueError):
++        raise ConfigurationError("C4 credential file must be readable, owner-only, regular and unlinked") from None
+diff --git a/tests/phase2a_live_acceptance.py b/tests/phase2a_live_acceptance.py
+new file mode 100644
+index 0000000..2c6a856
+--- /dev/null
++++ b/tests/phase2a_live_acceptance.py
+@@ -0,0 +1,138 @@
++"""Test harness for a later, separately authorized Phase 2A lab run."""
++
++import http.client
++import json
++import os
++import secrets
++import stat
++import sys
++from pathlib import Path
++
++PRIVATE = Path("/tmp/teras-phase2a")
++WRITE_ATTEMPTS = PRIVATE / "managed-write-attempts"
++STATE_FIELDS = {"intent_fingerprint", "observed_fingerprint", "in_sync"}
++
++
++def start():
++    from automation.c4 import __main__ as c4
++    from automation.c4.driver import LabDriver
++    from security.service import TOKEN_ENV
++
++    PRIVATE.mkdir(mode=0o700, exist_ok=False)
++    inherited = os.umask(0o077)
++    try:
++        for role in ("operator", "recovery"):
++            with (PRIVATE / role).open("x", encoding="ascii") as stream:
++                stream.write(secrets.token_urlsafe(32))
++        WRITE_ATTEMPTS.touch(exist_ok=False)
++    finally:
++        os.umask(inherited)
++    os.environ.pop(TOKEN_ENV, None)
++    original_record = LabDriver._record
++
++    def record(driver, kind, device, argv):
++        # Count at the existing mutation boundary. Store no command or endpoint data.
++        with WRITE_ATTEMPTS.open("ab") as stream:
++            stream.write(b"write\n")
++        return original_record(driver, kind, device, argv)
++
++    LabDriver._record = record
++    sys.argv = [
++        "c4", "serve", "--build", "--monitor", "--bind", "127.0.0.1",
++        "--operator-token-file", str(PRIVATE / "operator"),
++        "--recovery-token-file", str(PRIVATE / "recovery"),
++        "--audit-log", str(PRIVATE / "audit.jsonl"), "--store", str(PRIVATE / "store"),
++    ]
++    return c4.main()
++
++
++def check():
++    tokens = {role: (PRIVATE / role).read_text(encoding="ascii") for role in ("operator", "recovery")}
++    assert tokens["operator"] != tokens["recovery"]
++    for role in tokens:
++        info = (PRIVATE / role).stat()
++        assert (info.st_uid, stat.S_IMODE(info.st_mode), info.st_nlink) == (os.geteuid(), 0o600, 1)
++    assert stat.S_IMODE(PRIVATE.stat().st_mode) == 0o700
++
++    def request(method, path, role="operator", data=None, authorization=None):
++        payload = json.dumps(data) if data is not None else None
++        values = authorization if authorization is not None else (
++            [f"Bearer {tokens[role]}"] if role is not None else [])
++        conn = http.client.HTTPConnection("127.0.0.1", 8767, timeout=45)
++        try:
++            conn.putrequest(method, path)
++            for value in values:
++                conn.putheader("Authorization", value)
++            if payload is not None:
++                conn.putheader("Content-Type", "application/json")
++                conn.putheader("Content-Length", str(len(payload)))
++            conn.endheaders(payload.encode("ascii") if payload is not None else None)
++            response = conn.getresponse()
++            raw = response.read().decode("utf-8")
++            assert all(token not in raw for token in tokens.values())
++            return response.status, json.loads(raw)
++        finally:
++            conn.close()
++
++    def writes():
++        return len(WRITE_ATTEMPTS.read_bytes().splitlines())
++
++    def operations():
++        return sorted(path.name for path in (PRIVATE / "store/operations").glob("*.json"))
++
++    before_writes, before_ops = writes(), operations()
++    assert before_writes > 0 and len(before_ops) == 1  # prove the witness observed initial writes
++    status, operator = request("GET", "/state")
++    assert status == 200 and operator["in_sync"]
++    status, recovery = request("GET", "/state", "recovery")
++    assert (status, recovery) == (200, {field: operator[field] for field in STATE_FIELDS})
++
++    status, plan = request("POST", "/plan", data={"intent": "baseline"})
++    assert status == 200 and plan["principal"] == "operator" and plan["writes"] == 0 and not plan["changes"]
++    plan_id = plan["id"]
++    plan_path = f"/plans/{plan_id}"
++    plan_file = PRIVATE / "store/plans" / f"{plan_id}.json"
++    saved_plan = plan_file.read_bytes()
++
++    for method, path, role, body, header, expected in (
++        ("GET", "/state", None, None, None, 401),
++        ("GET", "/state", None, None, ["Bearer " + secrets.token_urlsafe(32)], 401),
++        ("GET", "/state", None, None, ["Basic " + tokens["operator"]], 401),
++        ("GET", "/state", None, None, ["Bearer " + token for token in tokens.values()], 401),
++        ("POST", "/plan", "recovery", {"intent": "baseline"}, None, 403),
++        ("POST", "/plan", "operator", {"intent": "baseline", "role": "c5"}, None, 404),
++        ("POST", "/apply", "recovery", {"plan_id": plan_id, "origin": "operator"}, None, 403),
++        ("POST", "/apply", "operator", {"plan_id": plan_id, "origin": "c5"}, None, 403),
++        ("GET", plan_path, "recovery", None, None, 403),
++        ("GET", "/operations/" + before_ops[0].removesuffix(".json"), "recovery", None, None, 403),
++        ("POST", "/apply", "operator", None, None, 400),
++        ("DELETE", "/plan", "operator", None, None, 405),
++    ):
++        status, response = request(method, path, role, body, header)
++        assert status == expected, (method, path, status, response)
++    assert writes() == before_writes and operations() == before_ops and plan_file.read_bytes() == saved_plan
++    assert request("GET", "/state", "recovery") == (200, recovery)
++
++    status, op = request("POST", "/apply", data={"plan_id": plan_id})
++    assert status == 200 and op["status"] == "succeeded" and op["write_count"] == 0
++    assert op["origin"] == op["principal"] == "operator"
++    assert request("GET", "/operations/" + op["id"])[0] == 200
++    assert request("GET", plan_path)[1]["status"] == "applied"
++    assert request("POST", "/apply", data={"plan_id": plan_id})[0] == 409
++    assert writes() == before_writes and request("GET", "/state", "recovery") == (200, recovery)
++    audit = (PRIVATE / "audit.jsonl").read_text(encoding="utf-8")
++    assert all(token not in audit for token in tokens.values())
++    print(json.dumps({"baseline_write_attempts": before_writes,
++                      "final_write_attempts": writes(),
++                      "rejected_request_writes": 0,
++                      "state": recovery, "before_operations": before_ops,
++                      "final_operations": operations(), "status": "pass"}))
++    return 0
++
++
++if __name__ == "__main__":
++    if sys.argv[1:] == ["start"]:
++        sys.exit(start())
++    if sys.argv[1:] == ["check"]:
++        sys.exit(check())
++    sys.exit("expected start or check")

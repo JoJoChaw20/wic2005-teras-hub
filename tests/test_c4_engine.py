@@ -7,19 +7,24 @@ A1 gating, stale/lock/single-use refusals, rollback and the C5 limits.
 import copy
 import http.client
 import json
+import os
 import secrets
 import shutil
 import tempfile
 import threading
 import unittest
+from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
 from automation.c4 import model
+from automation.c4.auth import PrincipalAuth, read_token_file
 from automation.c4.driver import LabDriver
 from automation.c4.engine import Engine, Rejected
 from topology.model import compile_plan
+from security.service import ConfigurationError
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "intent/teras-hub.yaml"
@@ -368,12 +373,13 @@ class EngineTests(unittest.TestCase):
 class ServiceTests(unittest.TestCase):
     def setUp(self):
         from automation.c4.service import Audit, ChangeServer
-        from security.service import TokenAuth
         self.dir = tempfile.TemporaryDirectory()
         self.token = secrets.token_urlsafe(32)
+        self.recovery = secrets.token_urlsafe(32)
         self.engine, self.driver = make_engine()
-        self.server = ChangeServer("127.0.0.1", 0, TokenAuth(self.token), self.engine,
-                                   Audit(Path(self.dir.name) / "audit.jsonl"))
+        self.audit_path = Path(self.dir.name) / "audit.jsonl"
+        self.server = ChangeServer("127.0.0.1", 0, PrincipalAuth(self.token, self.recovery),
+                                   self.engine, Audit(self.audit_path))
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
     def tearDown(self):
@@ -399,8 +405,11 @@ class ServiceTests(unittest.TestCase):
     def test_plan_apply_operation_roundtrip(self):
         status, plan = self.call("POST", "/plan", {"intent": "baseline"})
         self.assertEqual(status, 200)
-        status, op = self.call("POST", "/apply", {"plan_id": plan["id"]})
+        self.assertEqual(plan["principal"], "operator")
+        status, op = self.call("POST", "/apply", {"plan_id": plan["id"], "origin": "operator"})
         self.assertEqual((status, op["status"]), (200, "succeeded"))
+        self.assertEqual((op["principal"], op["origin"]), ("operator", "operator"))
+        self.assertEqual(self.call("POST", "/apply", {"plan_id": plan["id"]})[0], 409)
         status, again = self.call("GET", f"/operations/{op['id']}")
         self.assertEqual((status, again["id"]), (200, op["id"]))
         self.assertTrue(self.call("GET", "/state")[1]["in_sync"])
@@ -416,9 +425,162 @@ class ServiceTests(unittest.TestCase):
 
     def test_refuses_non_loopback(self):
         from automation.c4.service import ChangeServer
-        from security.service import TokenAuth
         with self.assertRaises(ValueError):
-            ChangeServer("0.0.0.0", 0, TokenAuth(self.token), self.engine, None)
+            ChangeServer("0.0.0.0", 0, PrincipalAuth(self.token), self.engine, None)
+
+    def raw(self, method, path, headers, body=""):
+        with closing(http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)) as conn:
+            conn.putrequest(method, path)
+            for name, value in headers:
+                conn.putheader(name, value)
+            conn.endheaders(body.encode("utf-8"))
+            response = conn.getresponse()
+            return response.status, json.loads(response.read() or b"{}")
+
+    def test_recovery_state_and_endpoint_denials_never_reach_mutation(self):
+        plan = self.engine.plan("baseline")
+        status, summary = self.call("GET", "/state", token=self.recovery)
+        operator_state = self.call("GET", "/state")[1]
+        self.assertEqual(status, 200)
+        self.assertEqual(set(summary), {"in_sync", "intent_fingerprint", "observed_fingerprint"})
+        self.assertEqual(summary, {key: operator_state[key] for key in summary})
+        with (patch.object(self.engine, "plan", wraps=self.engine.plan) as create,
+              patch.object(self.engine, "apply", wraps=self.engine.apply) as apply,
+              patch.object(self.engine, "load_for", wraps=self.engine.load_for) as load):
+            for method, path, data in (
+                    ("POST", "/plan", {"intent": "baseline"}),
+                    ("POST", "/apply", {"plan_id": plan["id"], "origin": "operator"}),
+                    ("GET", f"/plans/{plan['id']}", None),
+                    ("GET", "/operations/op-000000000000", None)):
+                with self.subTest(path=path):
+                    self.assertEqual(self.call(method, path, data, token=self.recovery)[0], 403)
+            create.assert_not_called()
+            apply.assert_not_called()
+            load.assert_not_called()
+        self.assertEqual(self.driver.writes, [])
+        self.assertEqual(plan["status"], "planned")
+
+    def test_foreign_owner_never_enters_locked_mutation(self):
+        plan = self.engine.plan("baseline")
+        plan["principal"] = "c5"
+        with patch.object(self.engine, "_apply_locked", wraps=self.engine._apply_locked) as mutate:
+            self.assertEqual(self.call("GET", f"/plans/{plan['id']}")[0], 404)
+            self.assertEqual(self.call("POST", "/apply", {"plan_id": plan["id"]})[0], 404)
+            mutate.assert_not_called()
+        self.assertEqual(plan["status"], "planned")
+        self.assertEqual(self.driver.writes, [])
+
+    def test_legacy_disk_plan_is_operator_readable_and_expired(self):
+        self.engine.store = Path(self.dir.name)
+        directory = self.engine.store / "plans"
+        directory.mkdir()
+        plan_id = "plan-000000000000"
+        record = directory / f"{plan_id}.json"
+        record.write_text(json.dumps({"id": plan_id, "status": "planned"}), encoding="utf-8")
+        reply = self.call("GET", f"/plans/{plan_id}")
+        self.assertEqual(reply, (200, {"id": plan_id, "status": "expired"}))
+        self.assertEqual(self.call("GET", f"/plans/{plan_id}", token=self.recovery)[0], 403)
+        self.assertEqual(self.call("POST", "/apply", {"plan_id": plan_id}),
+                         (409, {"error": "plan_expired"}))
+        self.assertEqual(json.loads(record.read_bytes())["status"], "planned")
+        self.assertEqual(self.driver.writes, [])
+
+    def test_role_and_origin_spoofing(self):
+        plan = self.engine.plan("baseline")
+        with (patch.object(self.engine, "plan", wraps=self.engine.plan) as create,
+              patch.object(self.engine, "apply", wraps=self.engine.apply) as apply):
+            self.assertEqual(self.call("POST", "/plan", {"intent": "baseline", "role": "operator"})[0], 404)
+            self.assertEqual(self.call("POST", "/plan", {"intent": "baseline", "origin": "c5"})[0], 404)
+            for origin in ("c5", "admin", "Operator"):
+                self.assertEqual(self.call("POST", "/apply", {"plan_id": plan["id"], "origin": origin})[0], 403)
+            create.assert_not_called()
+            apply.assert_not_called()
+        self.assertEqual(self.driver.writes, [])
+
+    def test_invalid_or_ambiguous_authorization(self):
+        valid = ("Authorization", "Bearer " + self.token)
+        cases = ([], [("Authorization", "Basic " + self.token)], [("Authorization", "Bearer  " + self.token)],
+                 [("Authorization", "Bearer " + self.token + ", " + self.recovery)],
+                 [("Authorization", "Bearer " + secrets.token_urlsafe(32))],
+                 [valid, ("authorization", "Bearer " + self.recovery)], [valid, valid])
+        with patch.object(self.engine, "state", wraps=self.engine.state) as state:
+            for headers in cases:
+                self.assertEqual(self.raw("GET", "/state", headers), (401, {"error": "authentication_failed"}))
+            state.assert_not_called()
+        self.assertEqual(self.driver.writes, [])
+
+    def test_malformed_framing_json_methods_and_routes(self):
+        auth = ("Authorization", "Bearer " + self.token)
+        ctype = ("Content-Type", "application/json")
+        body = '{"intent":"baseline"}'
+        size = ("Content-Length", str(len(body)))
+        duplicate = '{"intent":"baseline","intent":"other"}'
+        with patch.object(self.engine, "plan", wraps=self.engine.plan) as plan:
+            for headers, payload in (
+                    ([auth, ctype, size, size], body),
+                    ([auth, ctype, ctype, size], body),
+                    ([auth, ctype, size, ("Expect", "100-continue")], body),
+                    ([auth, ctype, size, ("Transfer-Encoding", "chunked")], body),
+                    ([auth, ctype, ("Content-Length", "4097")], ""),
+                    ([auth, ctype, ("Content-Length", str(len(duplicate)))], duplicate)):
+                self.assertEqual(self.raw("POST", "/plan", headers, payload)[0], 400)
+            self.assertEqual(self.raw("DELETE", "/plan", [auth])[0], 405)
+            for path in ("//plan", "/plan?intent=baseline", "/plans/{id}", "/plans/op-000000000000"):
+                self.assertEqual(self.raw("GET", path, [auth])[0], 404)
+            plan.assert_not_called()
+        self.assertEqual(self.driver.writes, [])
+
+    def test_failed_admission_audit_blocks_engine_and_never_echoes_credentials(self):
+        with (patch.object(self.server.audit, "record", side_effect=OSError(self.token)),
+              patch.object(self.engine, "plan", wraps=self.engine.plan) as plan):
+            self.assertEqual(self.call("POST", "/plan", {"intent": "baseline"}),
+                             (503, {"error": "audit_unavailable"}))
+            plan.assert_not_called()
+        status, _ = self.call("POST", "/plan", {"intent": self.token})
+        self.assertEqual(status, 400)
+        self.assertEqual(self.call("GET", "/state", token=self.recovery)[0], 200)
+        log = self.audit_path.read_text()
+        self.assertNotIn(self.token, log)
+        self.assertNotIn(self.recovery, log)
+        self.assertNotIn("Bearer", log)
+        self.assertIn('"principal": "c5"', log)
+        self.assertEqual(self.driver.writes, [])
+
+
+class PrincipalTests(unittest.TestCase):
+    def test_distinct_credentials_and_disabled_recovery(self):
+        from email.message import Message
+        operator, recovery = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+        with self.assertRaises(ConfigurationError):
+            PrincipalAuth(operator, operator)
+        for tokens in ((None, recovery), (operator, "")):
+            with self.assertRaises(ConfigurationError):
+                PrincipalAuth(*tokens)
+        headers = Message()
+        headers["Authorization"] = "Bearer " + recovery
+        self.assertIsNone(PrincipalAuth(operator).authenticate(headers))
+        self.assertEqual(PrincipalAuth(operator, recovery).authenticate(headers), "c5")
+
+    @unittest.skipUnless(os.name == "posix", "Linux credential file permissions")
+    def test_owner_only_credential_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            credential = Path(directory) / "credential"
+            token = secrets.token_urlsafe(32)
+            credential.write_text(token + "\n", encoding="ascii")
+            credential.chmod(0o600)
+            self.assertEqual(read_token_file(credential), token)
+            credential.chmod(0o644)
+            with self.assertRaises(ConfigurationError):
+                read_token_file(credential)
+            credential.chmod(0o400)
+            link = Path(directory) / "link"
+            link.symlink_to(credential)
+            with self.assertRaises(ConfigurationError):
+                read_token_file(link)
+            link.unlink()
+            os.link(credential, link)
+            with self.assertRaises(ConfigurationError):
+                read_token_file(credential)
 
 
 if __name__ == "__main__":

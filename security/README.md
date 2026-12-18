@@ -1,6 +1,6 @@
 # C6 security
 
-C6 implements the host-only management boundary in [ADR-006](../docs/adr/ADR-006.md). The current service supports intent validation through C1. C4's change pipeline and C2's topology and isolation verification are pending.
+C6 implements the host-only management boundary in [ADR-006](../docs/adr/ADR-006.md). The C6 service supports intent validation through C1. The separate [C4 change API](../automation/PHASE_2A.md) uses the same bearer validation and defines its own operator and recovery permissions.
 
 ## Request flow
 

@@ -1,0 +1,6 @@
+$e='evidence/c6/phase2a-live-run-01'
+$lab='teras-phase2a-71c6d4-lab'
+$volume='teras-phase2a-71c6d4-observations'
+$exporter='teras-phase2a-71c6d4-exporter'
+$c2='teras-c2:phase2a-71c6d4'
+$c3='teras-c3:phase2a-71c6d4'

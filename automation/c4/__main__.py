@@ -73,9 +73,24 @@ def rebuild(args, parser):
 
 
 def serve(args, parser):
-    from security.service import TOKEN_ENV, TokenAuth
+    from security.service import TOKEN_ENV, ConfigurationError
+    from automation.c4.auth import PrincipalAuth, read_token_file
     from automation.c4.service import Audit, ChangeServer
-    auth = TokenAuth(os.environ.pop(TOKEN_ENV, None))
+    if not 0 <= args.port <= 65535:
+        parser.error("invalid listener port")
+    operator = os.environ.pop(TOKEN_ENV, None)
+    try:
+        if args.operator_token_file is not None:
+            if operator is not None:
+                raise ConfigurationError("choose either the C4 operator token file or the legacy environment token")
+            operator = read_token_file(args.operator_token_file)
+        recovery = read_token_file(args.recovery_token_file) if args.recovery_token_file is not None else None
+        auth = PrincipalAuth(operator, recovery)
+    except ConfigurationError as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    finally:
+        operator = recovery = None
     extra = {}
     for item in args.intent:
         name, _, path = item.partition("=")
@@ -137,6 +152,8 @@ def main():
     p = sub.add_parser("serve")
     p.add_argument("--bind", choices=("127.0.0.1", "::1"), default="127.0.0.1")
     p.add_argument("--port", type=int, default=8767)
+    p.add_argument("--operator-token-file", type=Path, help="owner-only bearer credential for the operator")
+    p.add_argument("--recovery-token-file", type=Path, help="owner-only bearer credential for read-only C5 access")
     p.add_argument("--build", action="store_true", help="apply the baseline before serving")
     p.add_argument("--monitor", action="store_true", help="start namespace monitoring after --build")
     p.add_argument("--monitor-share", type=Path, help="dedicated shared snapshot directory for the live exporter")

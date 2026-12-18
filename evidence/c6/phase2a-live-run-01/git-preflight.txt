@@ -1,0 +1,15 @@
+﻿## feature/c5-c6-integration...origin/feature/c5-c6-integration
+ M automation/README.md
+ M automation/c4/__main__.py
+ M automation/c4/demo.py
+ M automation/c4/engine.py
+ M automation/c4/service.py
+ M docs/adr/ADR-006.md
+ M security/README.md
+ M security/service.py
+ M tests/test_c4_engine.py
+?? automation/PHASE_2A.md
+?? automation/c4/auth.py
+?? evidence/c6/phase2a-live-run-01/
+?? tests/phase2a_live_acceptance.py
+2a7eef8b10c1d9df18bee63f99585210eea10598

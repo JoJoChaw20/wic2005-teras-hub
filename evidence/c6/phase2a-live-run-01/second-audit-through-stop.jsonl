@@ -1,0 +1,8 @@
+{"timestamp": "2026-12-18T05:42:32.448510+00:00", "event": "c4_service_started"}
+{"timestamp": "2026-12-18T05:42:39.391243+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/state"}
+{"timestamp": "2026-12-18T05:42:39.913036+00:00", "event": "c4_authentication_failed", "principal": null}
+{"timestamp": "2026-12-18T05:42:39.914873+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/plans/{id}"}
+{"timestamp": "2026-12-18T05:42:39.916617+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/apply"}
+{"timestamp": "2026-12-18T05:42:39.917402+00:00", "event": "c4_apply_rejected", "principal": "operator", "reason": "plan_expired"}
+{"timestamp": "2026-12-18T05:42:39.921419+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/state"}
+{"timestamp": "2026-12-18T05:43:34.541436+00:00", "event": "c4_service_stopped"}
