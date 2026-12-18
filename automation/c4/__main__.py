@@ -13,6 +13,7 @@ import secrets
 import signal
 import sys
 import time
+from contextlib import ExitStack
 from pathlib import Path
 
 from automation.c4.runtime import CATALOG, Runtime, save, versions
@@ -81,15 +82,22 @@ def serve(args, parser):
         if not name or not Path(path).is_file():
             parser.error("--intent needs NAME=PATH to an existing file")
         extra[name] = Path(path).resolve()
+    if args.monitor and (not args.build or "baseline" in extra or args.inject_failure):
+        parser.error("--monitor requires --build with the built-in baseline and no test fault")
     args.audit_log.parent.mkdir(parents=True, exist_ok=True)
     audit = Audit(args.audit_log)
     runtime = Runtime(extra, fail_kind=args.inject_failure, store=args.store)
+    signal.signal(signal.SIGTERM, terminate)
     try:
         runtime.start()
         if args.build:
             runtime.build()
-        with ChangeServer(args.bind, args.port, auth, runtime.engine, audit) as server:
-            signal.signal(signal.SIGTERM, terminate)
+        with ExitStack() as lifecycle:
+            if args.monitor:
+                from monitoring.live_monitor import LiveMonitor
+                monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation))
+                print(f"C5 monitoring status: {monitor.path}", flush=True)
+            server = lifecycle.enter_context(ChangeServer(args.bind, args.port, auth, runtime.engine, audit))
             audit.record("c4_service_started")
             print(f"C4 listening on [{args.bind}]:{server.server_port}"
                   f"{' (TEST FAULT ' + args.inject_failure + ')' if args.inject_failure else ''}",
@@ -100,6 +108,8 @@ def serve(args, parser):
                 pass
             finally:
                 audit.record("c4_service_stopped")
+    except KeyboardInterrupt:
+        pass
     finally:
         runtime.close()
     return 0
@@ -116,6 +126,7 @@ def main():
     p.add_argument("--bind", choices=("127.0.0.1", "::1"), default="127.0.0.1")
     p.add_argument("--port", type=int, default=8767)
     p.add_argument("--build", action="store_true", help="apply the baseline before serving")
+    p.add_argument("--monitor", action="store_true", help="start namespace monitoring after --build")
     p.add_argument("--intent", action="append", default=[], metavar="NAME=PATH",
                    help=f"extra catalog entry (built in: {', '.join(CATALOG)})")
     p.add_argument("--inject-failure", metavar="KIND[:N]",

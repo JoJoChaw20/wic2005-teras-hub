@@ -10,20 +10,29 @@ from topology.verify import capture, ping
 from comparison.experiment import ping_summary
 
 HTTP = '''
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 import socket, sys
-class Server(ThreadingHTTPServer):
-    address_family = socket.AF_INET6
+address = sys.argv[3] if len(sys.argv) == 4 else None
+class Server(HTTPServer if address else ThreadingHTTPServer):
+    address_family = socket.AF_INET if address and ':' not in address else socket.AF_INET6
     def server_bind(self):
-        self.socket.setsockopt(socket.IPPROTO_IPV6,socket.IPV6_V6ONLY,0)
+        if self.address_family == socket.AF_INET6:
+            self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, int(address is not None))
         super().server_bind()
+    def get_request(self):
+        conn, peer = super().get_request()
+        if address:
+            conn.settimeout(1)
+        return conn, peer
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(sys.argv[1].encode())
     def log_message(self, *args): pass
-Server(('::',int(sys.argv[2])),Handler).serve_forever()
+with Server((address or '::', int(sys.argv[2])), Handler) as server:
+    print('ready', flush=True)
+    server.serve_forever()
 '''
 
 
@@ -33,19 +42,34 @@ def http(lab, source, address, port=8080):
                    f'http://{host}:{port}/')
 
 
+def listener_ready(log):
+    with log.open('rb') as stream:
+        return stream.read(6) == b'ready\n'
+
+
 @contextmanager
 def services(lab):
+    for host in ('a2', 'b2'):
+        if lab.cmd(host, 'ss', '-H', '-ltn', 'sport = :8080 or sport = :8081').strip():
+            raise RuntimeError(f'{host} already has a listener on TCP 8080 or 8081. '
+                               'Run temporary traffic verification in a separate lab without monitoring.')
     processes = []
+    logs = []
     hosts = {a['id']: a for a in lab.plan['attachments']}
     try:
         for host in ('a2', 'b2'):
             for port in (8080, 8081):
-                proc = lab.spawn(host, [sys.executable, '-c', HTTP, host, str(port)],
-                                 lab.temp / f'{host}-{port}.log')
+                log = lab.temp / f'{host}-{port}.log'
+                proc = lab.spawn(host, [sys.executable, '-c', HTTP, host, str(port)], log)
                 processes.append(proc)
+                logs.append(log)
         deadline = time.monotonic() + 10
         while True:
+            if any(p.poll() is not None for p in processes):
+                raise RuntimeError('Temporary service exited before readiness')
             try:
+                if not all(listener_ready(log) for log in logs):
+                    raise RuntimeError('Temporary services are not ready')
                 for host in ('a2', 'b2'):
                     for port in (8080, 8081):
                         for family in ('ipv4', 'ipv6'):

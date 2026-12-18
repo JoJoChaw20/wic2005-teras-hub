@@ -1,5 +1,8 @@
 # C5 monitoring
 
+For the opt-in C4 namespace probes and manual live checks, see [Phase 1A](LIVE_PHASE_1A.md).
+For the local collector's bounded history, continuity and freshness checks, and the proposed live acceptance procedure, see [Phase 1B](LIVE_PHASE_1B.md). The collector publishes history through its private status file. Prometheus and Grafana integration with this history is deferred to Phase 1C.
+
 The Python exporter sends ICMP echo requests and opens TCP connections from its own network namespace. It exposes the latest observations at `/metrics`. Prometheus scrapes the exporter and stores a timestamped history in the `prometheus-data` Docker volume. Grafana provisions a Prometheus data source and a dashboard for RTT, packet loss, link reachability, TCP reachability, probe freshness and scrape status. The design follows [ADR-005](../docs/adr/ADR-005.md).
 
 ```text
