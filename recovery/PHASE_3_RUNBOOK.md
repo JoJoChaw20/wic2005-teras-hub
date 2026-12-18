@@ -54,10 +54,13 @@ $env:C5_GRAFANA_ADMIN_USER = 'teras-admin'
 $compose = @('compose','-p',$project,'-f','monitoring/docker-compose.live.yml')
 docker @compose config --quiet
 if ($LASTEXITCODE) { throw 'Compose validation failed' }
-docker @compose up -d --build
+docker build -f monitoring/exporter/Dockerfile.live -t $env:C5_LIVE_IMAGE .
+if ($LASTEXITCODE) { throw 'Monitoring image build failed' }
+docker @compose up -d --no-build
+if ($LASTEXITCODE) { throw 'Monitoring stack startup failed' }
 ```
 
-Open **http://127.0.0.1:3300** and sign in as **teras-admin** using the password in `$env:C5_GRAFANA_PASSWORD_FILE`. Open **Teras Hub | Network Operations** from Dashboards. The accepted dashboard shows dual-stack reachability, A2 identity, expected denial and valid fresh history while the collector runs. The observation-only decisions appear in the CLI. [Phase 1C deployment](../monitoring/LIVE_PHASE_1C.md)
+The exporter and notification receiver share the image built above. Use the same PowerShell session and project variables for startup and cleanup. Open **http://127.0.0.1:3300** and sign in as **teras-admin** using the password in `$env:C5_GRAFANA_PASSWORD_FILE`. Open **Teras Hub | Network Operations** from Dashboards. The accepted dashboard shows dual-stack reachability, A2 identity, expected denial and valid fresh history while the collector runs. The observation-only decisions appear in the CLI. [Phase 1C deployment](../monitoring/LIVE_PHASE_1C.md)
 
 ## Demonstrate infrastructure failure and restore
 

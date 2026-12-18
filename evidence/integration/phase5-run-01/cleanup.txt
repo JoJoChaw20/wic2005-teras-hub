@@ -1,0 +1,11 @@
+Untagged: teras-c5-live:phase5-126fabc
+Deleted: sha256:7da5654a2bd58dd9060115817520ae6ac8588f4ba97552f04bfec9f5052e7936
+Untagged: teras-c3:phase5-126fabc
+Deleted: sha256:1cb112238783e4add9f18732d36d13ade803901d9789fa3c0280813aabf3979c
+Untagged: teras-c2:phase5-126fabc
+Deleted: sha256:9240bc83dada3ca7c1308ff0800b2fd7fea8518878e1e5c48335afb26c6ba7ac
+containers preflight=9 final=9 unchanged
+images preflight=28 final=28 unchanged
+networks preflight=4 final=4 unchanged
+volumes preflight=38 final=38 unchanged
+Dedicated lab, Grafana stack and generated Grafana credential directory are absent.

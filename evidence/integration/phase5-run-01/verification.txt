@@ -1,0 +1,7 @@
+Final baseline: 126fabc684f6a8c02632fb1c0e17517c20affb80
+224 unique Python tests passed across the existing offline regressions.
+Working-tree, index and untracked-file whitespace checks passed. Index is empty.
+Only the monitoring runbook and Phase 5 evidence are modified.
+No credential values or protected readback tickets in new evidence. No tracked runtime credential or key files matched the inventory scan.
+The live C4 API and the live notification check independently preserved the startup write count of 125.
+Docker states after both supervised stops: not running, PID 0, exit 0.

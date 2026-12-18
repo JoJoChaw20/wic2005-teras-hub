@@ -1,0 +1,6 @@
+126fabc feat(c5): enable guarded live automatic network recovery
+078ada8 feat(c5): integrate revision-attested observation-only recovery
+64ce903 feat(c5,c6): implement protected recovery contract and durable operation tracking
+b6c34df feat(c6): enforce authenticated principals and C4 authorization
+2a7eef8 feat(c5): integrate live Prometheus monitoring and Grafana alerting
+a7af861 feat(c5): integrate live namespace monitoring and validated probe history

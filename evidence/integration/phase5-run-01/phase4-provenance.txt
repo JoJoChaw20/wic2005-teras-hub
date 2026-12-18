@@ -1,0 +1,3 @@
+Phase 4 automated: a417105766cb4b14a68da2f01b9ed67e verified; 26.323s total; 5.499s protected; 1 C4 write; 17+17 controls
+Phase 4 manual: a0c1d283397f4e3bb42fb613dd3bc461 verified; 21.684s total; 5.196s protected; 1 C4 write; 17+17 controls
+Committed Phase 4 acceptance reports 224 unique Python tests; checked-in guarded enablement is false.

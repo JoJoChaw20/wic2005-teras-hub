@@ -1,0 +1,4 @@
+/teras-phase5-126fabc-exporter-1 privileged=false ports={} mounts=/monitor(RW=false)
+/teras-phase5-126fabc-prometheus-1 privileged=false ports={} mounts=/etc/prometheus/live-rules.yml(RW=false) /prometheus(RW=true) /etc/prometheus/prometheus.yml(RW=false)
+/teras-phase5-126fabc-grafana-1 privileged=false ports={"3000/tcp":[{"HostIp":"127.0.0.1","HostPort":"33309"}]} mounts=/etc/grafana/provisioning/datasources(RW=false) /etc/grafana/provisioning/dashboards(RW=false) /etc/grafana/provisioning/alerting(RW=false) /var/lib/grafana/dashboards(RW=false) /run/secrets/grafana_password(RW=false)
+/teras-phase5-126fabc-notifications-1 privileged=false ports={} mounts=

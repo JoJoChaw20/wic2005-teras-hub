@@ -1,0 +1,2 @@
+Verified 1424 historical SHA-256 records.
+1678 tracked evidence files match HEAD.
