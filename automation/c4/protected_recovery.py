@@ -16,6 +16,7 @@ from automation.c4.engine import Rejected
 from monitoring.live_history import MAX_SNAPSHOT_BYTES, load_snapshot, validate_history
 from monitoring.live_share import READER_GID
 from recovery.models import FORWARD, REPLY, Rule
+from recovery.safeguards import attempt_issue, load_settings
 from recovery.verifier import protected_traffic_verified
 from security.service import unique_fields
 
@@ -57,7 +58,7 @@ class ProtectedRecovery:
         self.uncertain_operation = None
         self.monitor = None
 
-    def mode_reason(self):
+    def mode_reason(self, *, observation_only=False):
         try:
             modes = read_modes(self.engine.modes_file, LEGACY_MODES)
             protected = read_modes(self.mode_path, PROTECTED_MODES)
@@ -69,9 +70,22 @@ class ProtectedRecovery:
         for name in ("manual_change", "halted"):
             if protected[name]:
                 return name
-        if not protected["recovery_enabled"] or self.fixture is None:
+        if not observation_only and (not protected["recovery_enabled"] or self.fixture is None):
             return "recovery_disabled"
         return None
+
+    def observation_safety(self):
+        reason = self.mode_reason(observation_only=True)
+        if reason:
+            return reason
+        if self.halted or self.ledger is not None and self.ledger.blocked():
+            return "recovery_halted"
+        if self.ledger is None:
+            return "journal_unavailable"
+        settings = load_settings(self.engine.modes_file.with_name("recovery.json"))
+        now = time.time_ns()
+        latest, count = self.ledger.attempts(now - int(settings.attempt_window * 1e9))
+        return attempt_issue(now / 1e9, latest / 1e9 if latest is not None else None, count, settings)
 
     def _inspect(self):
         engine = self.engine
@@ -130,7 +144,9 @@ class ProtectedRecovery:
 
     def state(self):
         with self.engine.coherent():
+            started = time.monotonic_ns()
             revision, _ = self._inspect()
+            completed = time.monotonic_ns()
             ticket = uuid.uuid4().hex
             at_ns = time.monotonic_ns()
             self.tickets[ticket] = (revision, at_ns)
@@ -141,8 +157,18 @@ class ProtectedRecovery:
                 reason = "recovery_halted" if self.halted else "journal_unavailable"
             elif self.ledger.blocked():
                 reason = "recovery_halted"
+            safety = None
+            if self.monitor is not None:
+                try:
+                    safety = self.observation_safety()
+                except STORE_ERRORS:
+                    safety = "safety_state_unavailable"
             return {**revision, "ticket": ticket, "observed_at_unix_ns": time.time_ns(),
                     "admission_enabled": reason is None, "admission_reason": reason,
+                    "observation_safety": safety,
+                    "readback": {"started_monotonic_ns": started, "completed_monotonic_ns": completed,
+                                 "last_write_monotonic_ns": self.engine.last_write_ns,
+                                 "worker_generation": self.monitor.worker_generation if self.monitor else None},
                     "monitoring": self._monitor_summary(revision)}
 
     def lookup(self, operation):

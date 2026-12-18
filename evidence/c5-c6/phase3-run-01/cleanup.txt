@@ -1,0 +1,9 @@
+Untagged: teras-c3:phase3-c8130b
+Deleted: sha256:efe18fd5deab5b76172486cb228158b016835b2f53fc40c02f82ed80c73f6c87
+Untagged: teras-c2:phase3-c8130b
+Deleted: sha256:c3b2b66cd3189ba3cb8617a3b70ced9b800ef147144d9f1cb46d6e6ff0316bd2
+Dedicated containers, volume and image tags absent.
+containers preflight=9 final=9 unchanged
+images preflight=28 final=28 unchanged
+networks preflight=4 final=4 unchanged
+volumes preflight=38 final=38 unchanged

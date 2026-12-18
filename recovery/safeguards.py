@@ -51,6 +51,14 @@ def mode_issue(modes):
     return None
 
 
+def attempt_issue(now, latest, count, settings):
+    if latest is not None and now - latest < settings.cooldown:
+        return "cooldown"
+    if count >= settings.max_attempts:
+        return "attempt_limit"
+    return None
+
+
 def failure_tail(data, now, settings):
     history = data.tcp_history
     if type(history) is not tuple or not history:

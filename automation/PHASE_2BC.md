@@ -53,4 +53,11 @@ The client can request 1 to 20,000 milliseconds. C4 uses a monotonic deadline an
 
 The controlled fixture counts the single exact restoration and rereads complete configuration. `verified` additionally requires independently collected traffic proof tied to the operation, post-write revision and lab generation. It requires verified A2 service on IPv4 TCP 8080, pre-handshake IPv4 TCP 8081 timeout with a working A2-local listener, IPv6 reachability and verified A2 service, and tenant isolation. Stale, incomplete or contradictory proof cannot verify an operation. Configuration and traffic results are recorded separately.
 
-Phase 3 must connect genuine, gap-detectable Phase 1 observation history to C5 observation-only decisions and establish revision-bound proof. Phase 4 must qualify a bounded live writer and post-write verifier under separately authorized fault and recovery testing. The existing Phase 2C live evidence covers healthy readback, refusals, operator no-ops, restart and monitoring compatibility. Successful restoration and execution failure paths use controlled fixtures.
+Phase 4 must qualify a bounded live writer and post-write verifier under separately authorized fault and recovery testing. The existing Phase 2C live evidence covers healthy readback, refusals, operator no-ops, restart and monitoring compatibility. Successful restoration and execution failure paths use controlled fixtures.
+
+Phase 3 adds `readback.started_monotonic_ns`, `readback.completed_monotonic_ns`,
+`readback.last_write_monotonic_ns` (integers), and `readback.worker_generation`
+(32-character lowercase hex string or null). `observation_safety` gives the
+current mode or journal refusal reason, or null. The existing mutation
+admission fields continue to govern the write gate.
+[Phase 3 observation contract](../recovery/PHASE_3.md)

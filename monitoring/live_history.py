@@ -171,8 +171,6 @@ def validate_history(report, *, lab_generation, worker_generation, after_sequenc
 
 def tcp_history(snapshot, settings):
     """Project the approved IPv4 probe into failure_tail's input tuple."""
-    from recovery.models import TcpObservation
-
     now = clock_sample()
     if now[0] >= snapshot.expires_monotonic_ns or not clocks_agree(completion(snapshot.entries[-1]), now):
         raise HistoryError("monitor snapshot expired or clock changed")
@@ -184,12 +182,15 @@ def tcp_history(snapshot, settings):
     probes = tuple(entry for entry in snapshot.entries if entry["probe"] == RECOVERY_PROBE)
     if any(current - latest >= max_age_ns for latest, current in zip(completion(probes[-1]), now)):
         raise HistoryError("approved TCP observation is stale")
-    observations = []
-    for entry in probes:
-        status = -1
-        if entry["outcome"] == "success":
-            status = 1
-        elif entry["outcome"] in ("failed", "timeout") and entry["connected"] is False:
-            status = 0
-        observations.append(TcpObservation(entry["probe_sequence"], entry["completed_unix_ns"] / 1e9, status))
-    return tuple(observations)
+    return tuple(tcp_observation(entry) for entry in probes)
+
+
+def tcp_observation(entry):
+    from recovery.models import TcpObservation
+
+    status = -1
+    if entry["outcome"] == "success":
+        status = 1
+    elif entry["outcome"] in ("failed", "timeout") and entry["connected"] is False:
+        status = 0
+    return TcpObservation(entry["probe_sequence"], entry["completed_unix_ns"] / 1e9, status)

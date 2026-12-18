@@ -3,6 +3,9 @@
 For the opt-in C4 namespace probes and manual live checks, see [Phase 1A](LIVE_PHASE_1A.md).
 For the local collector's bounded history and freshness checks, see [Phase 1B](LIVE_PHASE_1B.md). For the opt-in C4 live exporter, Grafana dashboard and local alert delivery, see [Phase 1C](LIVE_PHASE_1C.md). The standalone Compose demo remains available below.
 
+The [Phase 3 observer](../recovery/PHASE_3.md) reads the same schema-v2 history
+and brackets the original probe timestamps with C4 managed-state readbacks.
+
 The Python exporter sends ICMP echo requests and opens TCP connections from its own network namespace. It exposes the latest observations at `/metrics`. Prometheus scrapes the exporter and stores a timestamped history in the `prometheus-data` Docker volume. Grafana provisions a Prometheus data source and a dashboard for RTT, packet loss, link reachability, TCP reachability, probe freshness and scrape status. The design follows [ADR-005](../docs/adr/ADR-005.md).
 
 ```text
@@ -104,4 +107,4 @@ The tests use ICMP command fixtures, Prometheus metric exposition and disposable
 
 ## Limitations
 
-ICMP is an end-to-end reachability signal. Filtering or rate limiting can look like loss and a working alternate route can hide an individual interface failure. Standalone TCP confirms a handshake. Overlapping tenants require separate probe vantage points. The standalone non-root exporter needs permission to send ICMP echo requests in its deployed namespace. Resolver process startup and cleanup can add operating-system overhead to its TCP deadline. Phase 1C provides a separate local alert delivery path. Live recovery integration remains pending.
+ICMP is an end-to-end reachability signal. Filtering or rate limiting can look like loss and a working alternate route can hide an individual interface failure. Standalone TCP confirms a handshake. Overlapping tenants require separate probe vantage points. The standalone non-root exporter needs permission to send ICMP echo requests in its deployed namespace. Resolver process startup and cleanup can add operating-system overhead to its TCP deadline. Phase 1C provides a separate local alert delivery path. Live recovery mutation remains disabled.

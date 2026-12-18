@@ -84,6 +84,14 @@ class RecoveryStore:
             return db.execute("SELECT 1 FROM operations WHERE status IN "
                               "('admitted','executing','uncertain','failed') LIMIT 1").fetchone() is not None
 
+    def attempts(self, cutoff_ns):
+        with self.transaction(write=False) as db:
+            return db.execute(
+                "SELECT MAX(started), COALESCE(SUM(started > ?), 0) FROM "
+                "(SELECT json_extract(record, '$.execution_started_at_unix_ns') AS started "
+                "FROM operations WHERE status = 'verified')", (cutoff_ns,)
+            ).fetchone()
+
     def insert(self, digest, record):
         with self.transaction() as db:
             db.execute("INSERT INTO operations VALUES (?, ?, ?, ?)",
