@@ -1,0 +1,39 @@
+{"timestamp": "2026-12-18T15:11:07.783941+00:00", "event": "c4_service_started"}
+{"timestamp": "2026-12-18T15:11:12.717486+00:00", "event": "c4_authentication_failed", "principal": null}
+{"timestamp": "2026-12-18T15:11:12.720391+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:13.778094+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/state"}
+{"timestamp": "2026-12-18T15:11:14.338222+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/plan"}
+{"timestamp": "2026-12-18T15:11:14.849844+00:00", "event": "c4_plan_created", "principal": "operator", "plan": "plan-9a46d97644ed", "changes": 0}
+{"timestamp": "2026-12-18T15:11:14.851400+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/apply"}
+{"timestamp": "2026-12-18T15:11:16.037484+00:00", "event": "c4_apply_succeeded", "principal": "operator", "plan": "plan-9a46d97644ed", "operation": "op-3975df45c56b", "writes": 0}
+{"timestamp": "2026-12-18T15:11:18.946909+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:20.944543+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:22.942598+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:24.943021+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:26.943562+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:28.945166+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:30.234193+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:30.943775+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:30.944058+00:00", "event": "c4_recovery_read_rejected", "principal": "c5", "reason": "writer_busy"}
+{"timestamp": "2026-12-18T15:11:31.474953+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:32.604711+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/state"}
+{"timestamp": "2026-12-18T15:11:32.943507+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:32.943840+00:00", "event": "c4_recovery_read_rejected", "principal": "c5", "reason": "writer_busy"}
+{"timestamp": "2026-12-18T15:11:34.944242+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:36.037625+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:37.045522+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:38.169292+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:39.180274+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:40.265618+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:41.335596+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:45.709975+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:46.796041+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:47.906808+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:48.957047+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:50.032072+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:51.125001+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:52.215313+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:53.335999+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:54.440848+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/operations"}
+{"timestamp": "2026-12-18T15:11:55.090665+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T15:11:56.616888+00:00", "event": "c4_service_stopped"}

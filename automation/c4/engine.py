@@ -20,6 +20,7 @@ import yaml
 from automation.c4 import model
 from automation.c4.auth import OPERATOR
 from automation.validate import fingerprint, validate
+from automation.c4.deadline import operation_end, remaining
 from comparison.policy import check_supported
 from topology.model import compile_plan
 from topology.routing import expected_fabric, read_fabric
@@ -76,7 +77,8 @@ class Engine:
         with tempfile.TemporaryDirectory(prefix="teras-c4-") as directory:
             snapshot = Path(directory) / "intent.yaml"
             snapshot.write_bytes(data)
-            ok, message, digest = validate(snapshot)
+            options = {"timeout": remaining(25)} if operation_end.get() is not None else {}
+            ok, message, digest = validate(snapshot, **options)
         if not ok:
             raise Rejected("invalid_intent", str(message)[-2000:], status=422)
         intent = yaml.safe_load(data)

@@ -66,6 +66,8 @@ Built-in intent names: `baseline`, `invalid-example`, `no-ipv6-service`
 **C5 recovery.** The general plan and apply routes remain operator-only.
 See [Phase 2B and 2C](PHASE_2BC.md) for the separate rule-10 API, authorization,
 durable operation records and live refusal behavior.
+The [Phase 4 lab contract](../recovery/PHASE_4.md) describes the separate live
+opt-in, protected deadline and pre- and post-operation checks.
 
 ## Run it
 

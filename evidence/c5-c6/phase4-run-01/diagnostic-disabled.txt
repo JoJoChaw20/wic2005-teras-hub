@@ -1,0 +1,60 @@
+{
+  "scope": "exact_missing_rule_10",
+  "admission_enabled": false,
+  "admission_reason": "recovery_disabled",
+  "observation_safety": null,
+  "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+  "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+  "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+  "monitoring": {
+    "status": "fresh",
+    "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+    "worker_generation": "823e0499d62f40d1b988736c10451a90",
+    "last_sequence": 98,
+    "revision_attested": false,
+    "observations": [
+      {
+        "probe": "a1-a2-v4-icmp",
+        "outcome": "success",
+        "connected": null,
+        "identity": null,
+        "completed_unix_ns": 1797576925542771352
+      },
+      {
+        "probe": "a1-a2-v4-tcp-8080",
+        "outcome": "timeout",
+        "connected": false,
+        "identity": null,
+        "completed_unix_ns": 1797576927545168676
+      },
+      {
+        "probe": "a1-a2-v4-tcp-8081",
+        "outcome": "timeout",
+        "connected": false,
+        "identity": null,
+        "completed_unix_ns": 1797576923423673012
+      },
+      {
+        "probe": "a1-a2-v6-icmp",
+        "outcome": "success",
+        "connected": null,
+        "identity": null,
+        "completed_unix_ns": 1797576923430537386
+      },
+      {
+        "probe": "a1-a2-v6-tcp-8080",
+        "outcome": "success",
+        "connected": true,
+        "identity": "a2",
+        "completed_unix_ns": 1797576923434411515
+      },
+      {
+        "probe": "a1-a2-v6-tcp-8081",
+        "outcome": "timeout",
+        "connected": false,
+        "identity": null,
+        "completed_unix_ns": 1797576925437590049
+      }
+    ]
+  }
+}

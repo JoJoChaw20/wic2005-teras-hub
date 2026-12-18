@@ -1,0 +1,19 @@
+# Phase 4 manual acceptance
+
+The dedicated project was `teras-phase4-3adc2ce75e`. The operation `a0c1d283397f4e3bb42fb613dd3bc461` finished as `verified`. One fault deletion and one managed restoration write were recorded. The C4 managed-write counter ended at 126, including 125 startup writes. All 17 checks passed before and after the write. Exact rule 10, exact rule 11, and the original observed fingerprint were verified. [Operation](operations.json) · [Fault receipt](fault-attempt.jsonl) · [Final state](final-state.json)
+
+## Freshness and decision review
+
+The durable operation binds three eligible probe failures to the lab and worker generations and the faulted fingerprint. The oldest required failure was about 11.024 seconds old at the first write attempt, within the 15-second limit. The pre-operation control run used the same generation, worker and faulted fingerprint. It started about 5.351 seconds before the mutation command returned. The post-operation controls started after the command returned and used the restored fingerprint. The operation took 21.684 seconds from fault start to completed verification. The protected request took 5.196 seconds from receipt to completed verification. [Operation timestamps](operations.json)
+
+The pasted scheduler log shows `verification_evidence_unavailable` with three eligible failures, followed 8.768 milliseconds later by the protected submission. The label describes the scheduler's local observer, which has no independent namespace-control provider. The guarded scheduler only submits when the authenticated C4 response independently reports `guarded_candidate_ready=true` for the same generation and fingerprints. C4 then revalidates the qualifying history and controls under its writer lock before admission and again before dispatch. The verified operation records both proof sets. The transcript shows temporary `c4_state_unavailable` decisions followed by new readback brackets, and a normal cooldown after recovery followed by healthy monitoring. None of those decisions submitted an operation. [Scheduler transcript](manual-scheduler.jsonl) · [Audit](audit.jsonl) · [Guarded scheduler](../../../recovery/guarded.py) · [C4 admission](../../../automation/c4/protected_recovery.py)
+
+## Implementation and final fault command
+
+The lab started from a read-only repository mount after the cache-invalidation correction was written. The lab and host source hashes match for the protected C4 implementation, guarded scheduler, live observer, and probe worker. The mounted C4 source contains the invalidation helper and its call on readback failure. This evidence establishes the source version available to the process at startup. [Lab configuration](lab.json) · [Source provenance](source-provenance.json)
+
+Docker recorded a successful `disable` command before the last `fault` invocation. The final `fault` invocation exited with code 1. The fault receipt still describes only the initial deletion, the operation ledger contains one verified result, and final C4 readback is in sync with admission disabled. [Docker exec events](fault-command-events.jsonl) · [Final state](final-state.json) · [Scoped cleanup](cleanup.txt)
+
+## Evidence sources
+
+The operation ledger, audit, fault receipt, Docker exec events, source hashes, and final readback were captured directly from the dedicated lab. The scheduler and operator transcripts were normalized from the pasted terminal output. The supplied Grafana screenshot shows restored TCP 8080 service, verified A2 identity and expected TCP 8081 denial on both IP families, and valid probe history. The dashboard displays automatic recovery as disabled. The operation ledger records the actual recovery and the final C4 state confirms admission was disabled. [Grafana screenshot](grafana-restored.png)

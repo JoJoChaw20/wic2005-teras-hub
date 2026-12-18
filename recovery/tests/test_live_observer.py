@@ -113,6 +113,19 @@ class LiveObserverTests(unittest.TestCase):
         self.cycle()
         self.assertEqual(self.decision(10)["eligible_failures"], 1)
 
+    def test_admission_witness_uses_the_most_recent_complete_failure_threshold(self):
+        self.observer.verification = None
+        self.establish()
+        self.cycle()
+        self.decision(7)
+        self.cycle()
+        self.decision(10)
+        self.cycle()
+        record = self.decision(13)
+        self.assertEqual(record["eligible_failures"], 4)
+        self.assertEqual(record["first_required_failure_monotonic_ns"],
+                         self.entries[13]["completed_monotonic_ns"])
+
     def test_managed_write_with_same_fingerprints_invalidates_old_evidence(self):
         self.establish()
         actual = self.readback

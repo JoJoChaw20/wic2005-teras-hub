@@ -55,7 +55,7 @@ def to_json(intent):
     return {"teras-hub:network": translate(intent)}
 
 
-def yang_check(data):
+def yang_check(data, *, timeout=None):
     """(ok, messages) from yanglint -t config."""
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         f.write(data)
@@ -64,7 +64,7 @@ def yang_check(data):
         if p.is_dir():
             cmd += ["-p", str(p)]
     try:
-        p = subprocess.run(cmd + [str(MODULE), f.name], capture_output=True, text=True)
+        p = subprocess.run(cmd + [str(MODULE), f.name], capture_output=True, text=True, timeout=timeout)
     finally:
         pathlib.Path(f.name).unlink()
     lines = [line for line in (p.stdout + p.stderr).splitlines() if not line.startswith("YANGLINT[E]")]
@@ -151,7 +151,7 @@ def fingerprint(intent):
     return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 
-def validate(path, emit=None):
+def validate(path, emit=None, *, timeout=None):
     """(ok, message, sha256-of-intent-or-None)."""
     try:
         raw = pathlib.Path(path).read_bytes()
@@ -163,7 +163,7 @@ def validate(path, emit=None):
     data = json.dumps(to_json(intent), indent=2)
     if emit:
         pathlib.Path(emit).write_text(data + "\n")
-    ok, msg = yang_check(data)
+    ok, msg = yang_check(data, timeout=timeout)
     if not ok:
         return False, msg, None
     problems = preflight(intent)

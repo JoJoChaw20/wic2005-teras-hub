@@ -5,6 +5,8 @@ For the local collector's bounded history and freshness checks, see [Phase 1B](L
 
 The [Phase 3 observer](../recovery/PHASE_3.md) reads the same schema-v2 history
 and brackets the original probe timestamps with C4 managed-state readbacks.
+The [Phase 4 lab](../recovery/PHASE_4.md) adds independent endpoint controls
+for the exact guarded repair and preserves the existing Grafana notification path.
 
 The Python exporter sends ICMP echo requests and opens TCP connections from its own network namespace. It exposes the latest observations at `/metrics`. Prometheus scrapes the exporter and stores a timestamped history in the `prometheus-data` Docker volume. Grafana provisions a Prometheus data source and a dashboard for RTT, packet loss, link reachability, TCP reachability, probe freshness and scrape status. The design follows [ADR-005](../docs/adr/ADR-005.md).
 

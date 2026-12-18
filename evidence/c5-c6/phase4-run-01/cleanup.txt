@@ -1,0 +1,10 @@
+Untagged: teras-c3:phase4-849b7a
+Deleted: sha256:d946b8d128d3304fc6bbb9cde2a5d0c86ea31006137d784acd936f6a445a757a
+Untagged: teras-c2:phase4-849b7a
+Deleted: sha256:6ef0f6ed0eb25ded1b400b07eba7ed50573d5b10de68df150edc2569522847cf
+Dedicated lab, monitoring and Grafana resources removed.
+containers preflight=9 final=9 unchanged
+images preflight=28 final=28 unchanged
+networks preflight=4 final=4 unchanged
+volumes preflight=38 final=38 unchanged
+No Phase 4 smoke credential directories remain.

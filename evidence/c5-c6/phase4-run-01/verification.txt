@@ -1,0 +1,8 @@
+Git working-tree, index and untracked whitespace checks passed. Index is empty.
+All 26 changed source, test and documentation paths are listed in the recommended staging command.
+All six manual PowerShell blocks and both acceptance scripts parsed.
+No embedded bearer credentials, Grafana credentials, live revision tickets or private keys found in new evidence.
+Verified operation a417105766cb4b14a68da2f01b9ed67e has one fault injection, one C4 recovery write, and a complete post-operation record.
+Refusal-only lab recorded zero protected operations and zero managed writes after startup.
+Grafana authenticated smoke verified 10 panels and six alert rules.
+Final HEAD 078ada83c6de47a32e5980094ce96776abc12cc8

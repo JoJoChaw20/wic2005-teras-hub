@@ -16,7 +16,7 @@ from monitoring.live_history import HISTORY_CAPACITY, SCHEMA_VERSION, publish_sn
 from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE
 from monitoring.live_probe import (
     ADDRESSES, MAX_AGE_NS, MAX_FRAME, PIPE_BACKPRESSURE_EXIT, PORTS, PROBES,
-    clock_sample, completion, decode,
+    advance_completion, clock_sample, completion, decode,
 )
 
 
@@ -36,10 +36,11 @@ class ObservationStream:
         if len(self.pending) >= MAX_FRAME:
             raise ValueError("oversized observation")
         for line in lines:
+            earlier = completion(self.entries[-4]) if self.sequence % len(PROBES) == 5 else None
             entry = decode(line, self.sequence + 1, self.lab_generation, self.worker_generation,
-                           self.previous)
+                           self.previous, earlier)
             self.sequence += 1
-            self.previous = completion(entry)
+            self.previous = advance_completion(self.previous, entry)
             self.latest[entry["probe"]] = entry
             self.entries.append(entry)
         return bool(lines)
@@ -76,10 +77,11 @@ def wait_for_processes(processes):
 
 
 class LiveMonitor:
-    def __init__(self, lab, lab_generation, share=None):
+    def __init__(self, lab, lab_generation, share=None, *, guarded=False):
         self.lab = lab
         self.lab_generation = lab_generation
         self.share = share
+        self.probe_options = ["guarded"] if guarded else []
         self.worker_generation = uuid4().hex
         self.listeners = []
         self.worker = None
@@ -122,7 +124,7 @@ class LiveMonitor:
             # anonymous stdout pipe owned by this lifecycle instead of a log.
             self.worker = self.lab.nodes["a1"].popen(
                 [sys.executable, "-u", "-m", "monitoring.live_probe", self.lab_generation,
-                 self.worker_generation],
+                 self.worker_generation, *self.probe_options],
                 stdout=subprocess.PIPE, stderr=log,
             )
         self.publish("starting")

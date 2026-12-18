@@ -10,6 +10,8 @@ import socket
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from dataclasses import dataclass
 
 
@@ -78,7 +80,7 @@ def remaining(deadline):
     return budget
 
 
-def request_identity(probe):
+def request_identity(probe, identity="a2"):
     deadline = time.monotonic() + PROBE_TIMEOUT
     address = ADDRESSES[probe.family]
     host = f"[{address}]" if probe.family == 6 else address
@@ -110,8 +112,8 @@ def request_identity(probe):
         return Result("invalid", connected=True)
     if status[0] not in (b"HTTP/1.0", b"HTTP/1.1") or status[1] != b"200":
         return Result("invalid", connected=True)
-    if body == b"a2":
-        return Result("success", identity="a2", connected=True)
+    if body == identity.encode("ascii"):
+        return Result("success", identity=identity, connected=True)
     return Result("unexpected_identity", identity="b2" if body == b"b2" else None, connected=True)
 
 
@@ -141,12 +143,12 @@ def unique_fields(pairs):
     return fields
 
 
-def decode(frame, sequence, lab_generation, worker_generation, previous):
+def decode(frame, sequence, lab_generation, worker_generation, previous, parallel_after=None):
     if not 0 < len(frame) < MAX_FRAME:
         raise ValueError("invalid observation size")
     record = json.loads(frame.decode("ascii"), object_pairs_hook=unique_fields)
     now = clock_sample()
-    validate_observation(record, sequence, lab_generation, worker_generation, previous, now)
+    validate_observation(record, sequence, lab_generation, worker_generation, previous, now, parallel_after)
     if now[0] - record["completed_monotonic_ns"] >= MAX_AGE_NS:
         raise ValueError("stale pipe observation")
     return record
@@ -162,7 +164,12 @@ def completion(record):
     return record["completed_monotonic_ns"], record["completed_unix_ns"]
 
 
-def validate_observation(record, sequence, lab_generation, worker_generation, previous, now):
+def advance_completion(previous, record):
+    current = completion(record)
+    return current if previous is None or current[0] > previous[0] else previous
+
+
+def validate_observation(record, sequence, lab_generation, worker_generation, previous, now, parallel_after=None):
     probe = PROBES[(sequence - 1) % len(PROBES)]
     expected = {
         **probe.labels(), "sequence": sequence, "probe_sequence": (sequence - 1) // len(PROBES) + 1,
@@ -176,9 +183,16 @@ def validate_observation(record, sequence, lab_generation, worker_generation, pr
         raise ValueError("invalid observation stream")
     started = record["started_monotonic_ns"], record["started_unix_ns"]
     completed = completion(record)
-    if (any(type(stamp) is not int for stamp in (*started, *completed))
-            or any(not 0 < start <= end <= current for start, end, current in zip(started, completed, now))
-            or previous is not None and any(start < prior or end <= prior
+    # The guarded worker can overlap the two expected-denial probes. Only the
+    # final IPv6 8081 observation can overlap the preceding entries of a round.
+    if any(type(stamp) is not int for stamp in (*started, *completed)):
+        raise ValueError("invalid observation timestamp")
+    overlaps_denial = (probe == PROBES[-1] and previous is not None
+                       and all(prior - start < 7 * 1_000_000_000 for start, prior in zip(started, previous))
+                       and (parallel_after is None or all(start >= earliest for start, earliest in
+                            zip(started, parallel_after))))
+    if (any(not 0 < start <= end <= current for start, end, current in zip(started, completed, now))
+            or previous is not None and not overlaps_denial and any(start < prior or end <= prior
                                             for start, end, prior in zip(started, completed, previous))
             or type(record["duration_ns"]) is not int or record["duration_ns"] != completed[0] - started[0]
             or not clocks_agree(started, completed) or not clocks_agree(completed, now)
@@ -212,25 +226,38 @@ def terminate(signum, frame):
     raise SystemExit(0)
 
 
-def main(lab_generation, worker_generation):
+def sample(probe):
+    started = clock_sample()
+    result = observe_icmp(probe) if probe.port is None else request_identity(probe)
+    return started, result, clock_sample()
+
+
+def main(lab_generation, worker_generation, cadence="standard"):
     if not all(GENERATION.fullmatch(value) for value in (lab_generation, worker_generation)):
         raise ValueError("invalid generation")
+    if cadence not in ("standard", "guarded"):
+        raise ValueError("invalid probe cadence")
     signal.signal(signal.SIGTERM, terminate)
     fd = sys.stdout.fileno()
     os.set_blocking(fd, False)
     sequence = 0
     try:
-        while True:
-            for probe in PROBES:
-                started = clock_sample()
-                result = observe_icmp(probe) if probe.port is None else request_identity(probe)
-                completed = clock_sample()
-                sequence += 1
-                frame = encode(probe, result, sequence, lab_generation, worker_generation,
-                               started=started, completed=completed)
-                if os.write(fd, frame) != len(frame):
-                    return 2
-            time.sleep(ROUND_PAUSE)
+        with (ThreadPoolExecutor(max_workers=1) if cadence == "guarded" else nullcontext()) as pool:
+            while True:
+                pending_denial = None
+                for probe in PROBES:
+                    if pool is not None and probe == PROBES[2]:
+                        pending_denial = pool.submit(sample, PROBES[-1])
+                    if pending_denial is not None and probe == PROBES[-1]:
+                        started, result, completed = pending_denial.result()
+                    else:
+                        started, result, completed = sample(probe)
+                    sequence += 1
+                    frame = encode(probe, result, sequence, lab_generation, worker_generation,
+                                   started=started, completed=completed)
+                    if os.write(fd, frame) != len(frame):
+                        return 2
+                time.sleep(ROUND_PAUSE if cadence == "standard" else 0.1)
     except BlockingIOError:
         return PIPE_BACKPRESSURE_EXIT
     except OSError:

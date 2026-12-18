@@ -99,6 +99,8 @@ def serve(args, parser):
         extra[name] = Path(path).resolve()
     if args.monitor and (not args.build or "baseline" in extra or args.inject_failure):
         parser.error("--monitor requires --build with the built-in baseline and no test fault")
+    if args.guarded_recovery_modes is not None and (not args.monitor or not args.recovery_token_file):
+        parser.error("--guarded-recovery-modes requires monitored baseline and a recovery credential")
     share = nullcontext()
     if args.monitor_share is not None:
         if not args.monitor:
@@ -125,11 +127,15 @@ def serve_runtime(args, runtime, auth, audit, server_type):
         with ExitStack() as lifecycle:
             if args.monitor:
                 from monitoring.live_monitor import LiveMonitor
-                monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation, args.monitor_share))
+                monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation, args.monitor_share,
+                                                   guarded=args.guarded_recovery_modes is not None))
                 print(f"C5 monitoring status: {monitor.path}", flush=True)
             server = lifecycle.enter_context(server_type(args.bind, args.port, auth, runtime.engine, audit))
             if args.monitor:
                 server.recovery.monitor = monitor
+            if args.guarded_recovery_modes is not None:
+                from recovery.models import Policy
+                server.recovery.configure_guarded(args.guarded_recovery_modes, Policy.from_intent(CATALOG["baseline"]))
             audit.record("c4_service_started")
             print(f"C4 listening on [{args.bind}]:{server.server_port}"
                   f"{' (TEST FAULT ' + args.inject_failure + ')' if args.inject_failure else ''}",
@@ -155,10 +161,12 @@ def main():
     p.add_argument("--bind", choices=("127.0.0.1", "::1"), default="127.0.0.1")
     p.add_argument("--port", type=int, default=8767)
     p.add_argument("--operator-token-file", type=Path, help="owner-only bearer credential for the operator")
-    p.add_argument("--recovery-token-file", type=Path, help="owner-only bearer credential for read-only C5 access")
+    p.add_argument("--recovery-token-file", type=Path, help="owner-only credential for the protected C5 role")
     p.add_argument("--build", action="store_true", help="apply the baseline before serving")
     p.add_argument("--monitor", action="store_true", help="start namespace monitoring after --build")
     p.add_argument("--monitor-share", type=Path, help="dedicated shared snapshot directory for the live exporter")
+    p.add_argument("--guarded-recovery-modes", type=Path,
+                   help="explicit opt-in to narrowly scoped recovery, controlled by this private mode file")
     p.add_argument("--intent", action="append", default=[], metavar="NAME=PATH",
                    help=f"extra catalog entry (built in: {', '.join(CATALOG)})")
     p.add_argument("--inject-failure", metavar="KIND[:N]",

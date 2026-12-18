@@ -337,6 +337,17 @@ class LabDriver:
         self._write("flows", device, "ovs-ofctl", "-O", "OpenFlow13", "--timeout=10", "--bundle",
                     "replace-flows", self._socket(device, bridge), path)
 
+    def restore_ipv4_forward(self, desired, entry):
+        device, bridge = desired.stage_leaf, "br-policy"
+        if entry.rule != 10 or [item for item in desired.entries if item.rule == 10] != [entry]:
+            raise WriteError("expected exactly one compiled rule 10")
+        ports = self.ofports(device, [entry.ingress, entry.egress])
+        if ports is None:
+            raise WriteError("protected policy ports unavailable")
+        flow = openflow(entry, ports, 30000 - desired.entries.index(entry))
+        self._write("protected-rule-10", device, "ovs-ofctl", "-O", "OpenFlow13", "--timeout=3",
+                    "--bundle", "add-flow", self._socket(device, bridge), flow)
+
     def flows_restore(self, device, bridge, table):
         if bridge not in self.bridges_get(device):
             return

@@ -117,6 +117,20 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(result["completed_unix_ns"], BASE_WALL + 70)
         self.assertEqual(result["duration_ns"], 60)
 
+    def test_overlap_keeps_original_denial_times_and_completion_watermark(self):
+        for probe in PROBES[:-1]:
+            result = Result("success", 1.0) if probe.port is None else Result("timeout", connected=False)
+            self.emit(result)
+        high_water_mark = self.stream.previous
+        start, end = self.clocks(270_000_000), self.clocks(420_000_000)
+        with patch("monitoring.live_probe.clock_sample", return_value=self.now):
+            self.stream.feed(encode(PROBES[-1], Result("timeout", connected=False), 6,
+                                    LAB, WORKER, started=start, completed=end))
+        self.assertEqual(self.stream.previous, high_water_mark)
+        row = self.read().observations[-1]
+        self.assertEqual(row["started_monotonic_ns"], start[0])
+        self.assertEqual(row["completed_monotonic_ns"], end[0])
+
     def test_three_distinct_fresh_failures_use_unchanged_recovery_contract(self):
         streak = FailureStreak()
         observed = []

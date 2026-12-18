@@ -11,7 +11,7 @@ from typing import Mapping
 
 from monitoring.live_probe import (
     GENERATION, MAX_AGE_NS, MAX_FRAME, PROBES, Probe, clock_sample, clocks_agree,
-    completion, unique_fields, validate_observation,
+    advance_completion, completion, unique_fields, validate_observation,
 )
 
 
@@ -142,10 +142,12 @@ def validate_history(report, *, lab_generation, worker_generation, after_sequenc
     previous = None
     for sequence, entry in enumerate(entries, first):
         try:
-            validate_observation(entry, sequence, lab_generation, worker_generation, previous, now)
+            index = sequence - first
+            earlier = completion(entries[index - 4]) if sequence % len(PROBES) == 0 and index >= 4 else None
+            validate_observation(entry, sequence, lab_generation, worker_generation, previous, now, earlier)
         except ValueError as error:
             raise HistoryError(f"invalid history at sequence {sequence}: {error}") from error
-        previous = completion(entry)
+        previous = advance_completion(previous, entry)
         latest[entry["probe"]] = entry
 
     expected = [latest[probe.labels()["probe"]] for probe in PROBES]

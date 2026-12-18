@@ -1,0 +1,2 @@
+Network=none Pid= Ports={} Mounts=["C:\\Users\\User\\Downloads\\wic2005-teras-hub-git:/lab:ro","teras-phase4-849b7a-monitor:/monitor"]
+LISTEN 0      5      127.0.0.1:8767 0.0.0.0:*

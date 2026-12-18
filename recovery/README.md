@@ -2,6 +2,8 @@
 
 For the live read-only runtime, see [Phase 3 observation-only recovery](PHASE_3.md)
 and the [manual demonstration](PHASE_3_RUNBOOK.md).
+For the separately enabled built-in lab, see [Phase 4 guarded recovery](PHASE_4.md)
+and its [demonstration](PHASE_4_RUNBOOK.md).
 
 Phase 2 implements the OpenFlow recovery case in [ADR-005](../docs/adr/ADR-005.md). The only eligible repair adds IPv4 rule **10**, which allows A1 to reach A2 on TCP 8080. Rule **11**, the approved reply rule, must already be present and healthy. A missing or modified reply rule, IPv6 rule, or any other unexpected policy difference blocks recovery.
 

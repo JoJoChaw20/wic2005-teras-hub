@@ -1,0 +1,93 @@
+[
+  {
+    "operation_id": "ddf9c514583644f6b0ae70cda21ba638",
+    "operation": "restore_ipv4_forward_rule_10",
+    "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+    "principal": "c5",
+    "received_at_unix_ns": 1797576886539674276,
+    "writes": 0,
+    "verification": null,
+    "status": "rejected",
+    "reason": "preflight_unavailable"
+  },
+  {
+    "operation_id": "24f59fcc609f408cb5e4cc30110ed49b",
+    "operation": "restore_ipv4_forward_rule_10",
+    "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+    "principal": "c5",
+    "received_at_unix_ns": 1797576892711325076,
+    "writes": 0,
+    "verification": null,
+    "status": "rejected",
+    "reason": "preflight_unavailable"
+  },
+  {
+    "operation_id": "3c9b6767040744ec98a96f6770691477",
+    "operation": "restore_ipv4_forward_rule_10",
+    "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+    "principal": "c5",
+    "received_at_unix_ns": 1797576898605133464,
+    "writes": 0,
+    "verification": null,
+    "status": "rejected",
+    "reason": "preflight_unavailable"
+  },
+  {
+    "operation_id": "fe4814251fe14d938a682008f2f5a66e",
+    "operation": "restore_ipv4_forward_rule_10",
+    "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+    "principal": "c5",
+    "received_at_unix_ns": 1797576904575924647,
+    "writes": 0,
+    "verification": null,
+    "status": "rejected",
+    "reason": "preflight_unavailable"
+  },
+  {
+    "operation_id": "871d65441f9f4d41aaa7585c1b55e623",
+    "operation": "restore_ipv4_forward_rule_10",
+    "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+    "principal": "c5",
+    "received_at_unix_ns": 1797576910434281316,
+    "writes": 0,
+    "verification": null,
+    "status": "rejected",
+    "reason": "preflight_unavailable"
+  },
+  {
+    "operation_id": "ea7a20bf5b66414fa34471d34db0456e",
+    "operation": "restore_ipv4_forward_rule_10",
+    "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+    "principal": "c5",
+    "received_at_unix_ns": 1797576916502394407,
+    "writes": 0,
+    "verification": null,
+    "status": "rejected",
+    "reason": "preflight_unavailable"
+  },
+  {
+    "operation_id": "3d1ab623b434466b9747f09945c700f5",
+    "operation": "restore_ipv4_forward_rule_10",
+    "lab_generation": "8cfffa88161c49fd97b562a10d782421",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+    "principal": "c5",
+    "received_at_unix_ns": 1797576922566066097,
+    "writes": 0,
+    "verification": null,
+    "status": "rejected",
+    "reason": "preflight_unavailable"
+  }
+]

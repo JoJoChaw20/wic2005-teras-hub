@@ -12,6 +12,7 @@ from pathlib import Path
 
 from automation.c4 import model
 from automation.c4.auth import RECOVERY
+from automation.c4.deadline import bounded
 from automation.c4.engine import Rejected
 from monitoring.live_history import MAX_SNAPSHOT_BYTES, load_snapshot, validate_history
 from monitoring.live_share import READER_GID
@@ -31,11 +32,13 @@ LEGACY_MODES = {"maintenance", "experiment"}
 PROTECTED_MODES = {"recovery_enabled", "manual_change", "halted"}
 
 
-def read_modes(path, fields):
+def read_modes(path, fields, *, private=False):
     if path is None:
         raise ValueError
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as file:
-        if not stat.S_ISREG(os.fstat(file.fileno()).st_mode):
+        info = os.fstat(file.fileno())
+        if (not stat.S_ISREG(info.st_mode)
+                or private and (info.st_uid != os.geteuid() or info.st_nlink != 1 or info.st_mode & 0o077)):
             raise ValueError
         data = file.read(4097)
     if len(data) > 4096:
@@ -57,11 +60,28 @@ class ProtectedRecovery:
         self.halted = False
         self.uncertain_operation = None
         self.monitor = None
+        self.guarded = False
+        self.witness = None
+        self.candidate = None
+        self.pre_controls = None
+        self.control_probe = None
+
+    def configure_guarded(self, mode_path, baseline):
+        from automation.c4.guarded_recovery import GuardedBackend
+        from recovery.live_observer import Observer
+
+        if self.monitor is None or self.ledger is None or self.fixture is not None:
+            raise ValueError("guarded recovery requires C4 monitoring and a protected ledger")
+        self.mode_path = mode_path
+        self.fixture = GuardedBackend(self.engine)
+        self.guarded = True
+        settings = load_settings(self.engine.modes_file.with_name("recovery.json"))
+        self.witness = Observer(settings, baseline, None, None, guarded=True)
 
     def mode_reason(self, *, observation_only=False):
         try:
             modes = read_modes(self.engine.modes_file, LEGACY_MODES)
-            protected = read_modes(self.mode_path, PROTECTED_MODES)
+            protected = read_modes(self.mode_path, PROTECTED_MODES, private=self.guarded)
         except (OSError, ValueError, RecursionError):
             return "mode_unavailable"
         for name in ("maintenance", "experiment"):
@@ -87,7 +107,7 @@ class ProtectedRecovery:
         latest, count = self.ledger.attempts(now - int(settings.attempt_window * 1e9))
         return attempt_issue(now / 1e9, latest / 1e9 if latest is not None else None, count, settings)
 
-    def _inspect(self):
+    def _inspect(self, *, repeat=True):
         engine = self.engine
         active = engine.active_intent
         if not active or active[0] != "baseline":
@@ -116,7 +136,7 @@ class ProtectedRecovery:
                                                       desired.entries, omit_rule=10)
                     if reduced == {"missing": [], "extra": [], "table": flow["table"]}:
                         scope = "exact_missing_rule_10"
-        if engine.observe(desired) != observed or time.monotonic_ns() - start >= TOKEN_AGE_NS:
+        if (repeat and engine.observe(desired) != observed) or time.monotonic_ns() - start >= TOKEN_AGE_NS:
             raise Rejected("readback_unstable")
         return {"lab_generation": engine.lab_generation, "intent_fingerprint": digest,
                 "observed_fingerprint": engine.observed_fingerprint(observed),
@@ -142,10 +162,53 @@ class ProtectedRecovery:
         except (OSError, ValueError):
             return {"status": "unavailable"}
 
+    def _guarded_evidence(self, data):
+        from recovery.live_observer import Readback
+
+        now = time.monotonic_ns()
+        try:
+            anchor = Readback.parse(data, now, self.witness.history.max_age_ns, guarded=True)
+            report = load_snapshot(self.monitor.path, shared_gid=READER_GID if self.monitor.share else None)
+            issue, history, rows = self.witness.history.update(report, anchor, now)
+            return self.witness.evaluate(anchor, issue, history, rows)
+        except (OSError, ValueError, KeyError, TypeError, IndexError):
+            self.witness.history.reset()
+            return None
+
+    def _clear_guarded_witness(self):
+        self.witness.history.reset()
+        self.candidate = self.pre_controls = self.control_probe = None
+
+    def _controls_fresh(self, revision, *, reserve_ns=0):
+        witness = self.pre_controls
+        return (witness is not None and witness["lab_generation"] == revision["lab_generation"]
+                and witness["observed_fingerprint"] == revision["observed_fingerprint"]
+                and witness["worker_generation"] == self.monitor.worker_generation
+                and witness["last_write_monotonic_ns"] == self.engine.last_write_ns
+                and time.monotonic_ns() - witness["started_monotonic_ns"] + reserve_ns
+                < self.witness.history.max_age_ns)
+
+    def _collect_pre_controls(self, revision):
+        deadline = time.monotonic_ns() + 4_500_000_000
+        with bounded(deadline):
+            try:
+                evidence = self.fixture.controls(revision, "before")
+                checked, _ = self._inspect()
+                if checked == revision and time.monotonic_ns() < deadline:
+                    self.pre_controls = {**evidence, "worker_generation": self.monitor.worker_generation,
+                                         "last_write_monotonic_ns": self.engine.last_write_ns}
+            except (OSError, ValueError, RuntimeError):
+                self.pre_controls = None
+
     def state(self):
         with self.engine.coherent():
             started = time.monotonic_ns()
-            revision, _ = self._inspect()
+            try:
+                revision, _ = self._inspect()
+            except Exception:
+                if self.guarded:
+                    self._clear_guarded_witness()
+                raise
             completed = time.monotonic_ns()
             ticket = uuid.uuid4().hex
             at_ns = time.monotonic_ns()
@@ -163,13 +226,34 @@ class ProtectedRecovery:
                     safety = self.observation_safety()
                 except STORE_ERRORS:
                     safety = "safety_state_unavailable"
-            return {**revision, "ticket": ticket, "observed_at_unix_ns": time.time_ns(),
+            response = {**revision, "ticket": ticket, "observed_at_unix_ns": time.time_ns(),
                     "admission_enabled": reason is None, "admission_reason": reason,
                     "observation_safety": safety,
                     "readback": {"started_monotonic_ns": started, "completed_monotonic_ns": completed,
                                  "last_write_monotonic_ns": self.engine.last_write_ns,
                                  "worker_generation": self.monitor.worker_generation if self.monitor else None},
                     "monitoring": self._monitor_summary(revision)}
+            if self.guarded:
+                self.candidate = self._guarded_evidence(response) if reason is None and safety is None else None
+                if self.candidate is None:
+                    self._clear_guarded_witness()
+                elif (revision["scope"] != "exact_missing_rule_10" or self.candidate["reason"] in
+                      ("revision_or_generation_changed", "readback_interval_unverifiable")):
+                    self.pre_controls = None
+                    self.control_probe = None
+                elif (self.candidate.get("eligible_failures") in (1, 2)
+                      and time.time_ns() - self.candidate["latest_tcp_completed_unix_ns"] < 3_000_000_000
+                      and self.control_probe != (self.monitor.worker_generation, revision["observed_fingerprint"],
+                                                 self.candidate["tcp_probe_sequence"])
+                      and (not self._controls_fresh(revision)
+                           or time.monotonic_ns() - self.pre_controls["completed_monotonic_ns"] > 3_000_000_000)):
+                    self.control_probe = (self.monitor.worker_generation, revision["observed_fingerprint"],
+                                          self.candidate["tcp_probe_sequence"])
+                    self._collect_pre_controls(revision)
+                response["guarded_candidate_ready"] = (self.candidate is not None and
+                       self.candidate["reason"] == "verification_evidence_unavailable"
+                       and self._controls_fresh(revision, reserve_ns=1_500_000_000))
+            return response
 
     def lookup(self, operation):
         entry = self._lookup(operation)
@@ -206,7 +290,8 @@ class ProtectedRecovery:
             existing = self._lookup(operation)
             if existing:
                 return self._same_request(existing, digest)
-            return self._submit_locked(data, digest, end)
+            with bounded(end):
+                return self._submit_locked(data, digest, end)
 
     @staticmethod
     def _same_request(existing, digest):
@@ -223,7 +308,9 @@ class ProtectedRecovery:
         ticket = self.tickets.get(data["ticket"])
         if ticket is None:
             raise Rejected("stale_readback")
-        revision, entry = self._inspect()
+        if end - time.monotonic_ns() < MIN_WRITE_NS:
+            raise Rejected("deadline_insufficient")
+        revision, entry = self._inspect(repeat=not self.guarded)
         keys = ("lab_generation", "intent_fingerprint", "observed_fingerprint")
         if (ticket[0] != revision or any(data[key] != revision[key] for key in keys)
                 or time.monotonic_ns() - ticket[1] >= TOKEN_AGE_NS):
@@ -232,7 +319,41 @@ class ProtectedRecovery:
             raise Rejected("recovery_scope")
         if end - time.monotonic_ns() < MIN_WRITE_NS:
             raise Rejected("deadline_insufficient")
-        return entry
+        if self.guarded:
+            reason = self.observation_safety()
+            if reason:
+                raise Rejected(reason)
+            failures = self._require_live_evidence(revision)
+            if end - time.monotonic_ns() < 9_000_000_000:
+                raise Rejected("deadline_insufficient")
+            if not self._controls_fresh(revision):
+                raise Rejected("pre_operation_controls_unverified")
+            return entry, self.pre_controls, failures
+        return entry, None, None
+
+    def _require_live_evidence(self, revision):
+        candidate = self.candidate
+        if (candidate is None or candidate.get("reason") != "verification_evidence_unavailable"
+                or any(candidate.get(field) != revision[field] for field in
+                       ("lab_generation", "intent_fingerprint", "observed_fingerprint"))
+                or candidate["worker_generation"] != self.monitor.worker_generation
+                or time.monotonic_ns() - candidate["readback_completed_monotonic_ns"] >= 7_000_000_000):
+            raise Rejected("eligible_history_unavailable")
+        report = load_snapshot(self.monitor.path, shared_gid=READER_GID if self.monitor.share else None)
+        history = validate_history(report, lab_generation=revision["lab_generation"],
+                                   worker_generation=self.monitor.worker_generation)
+        from monitoring.live_history import RECOVERY_PROBE
+        latest = next(row for row in history.observations if row["probe"] == RECOVERY_PROBE)
+        cutoff = time.monotonic_ns() - self.witness.history.max_age_ns
+        if (candidate["first_required_failure_monotonic_ns"] <= cutoff
+                or latest["outcome"] not in ("timeout", "failed") or latest["connected"]
+                or latest["probe_sequence"] < candidate["tcp_probe_sequence"]
+                or any(row["probe"] == RECOVERY_PROBE and row["probe_sequence"] > candidate["tcp_probe_sequence"]
+                       and (row["outcome"] not in ("timeout", "failed") or row["connected"])
+                       for row in history.entries)):
+            raise Rejected("eligible_history_unavailable")
+        return {name: candidate[name] for name in ("worker_generation", "attested_through_sequence",
+                "eligible_failures", "first_required_failure_unix_ns", "threshold_failure_unix_ns")}
 
     def _submit_locked(self, data, digest, end):
         record = {key: data[key] for key in ("operation_id", "operation", "lab_generation",
@@ -240,7 +361,7 @@ class ProtectedRecovery:
         record.update(principal=RECOVERY, received_at_unix_ns=time.time_ns(), writes=0,
                       verification=None, status="rejected", reason=None)
         try:
-            entry = self._admission(data, end)
+            entry, controls, failures = self._admission(data, end)
         except Rejected as error:
             record["reason"] = error.code
             return self._store_record(digest, record)
@@ -248,6 +369,9 @@ class ProtectedRecovery:
             record["reason"] = "preflight_unavailable"
             return self._store_record(digest, record)
         record["status"] = "admitted"
+        if controls is not None:
+            record["pre_operation_controls"] = controls
+            record["failure_evidence"] = failures
         record["admitted_at_unix_ns"] = time.time_ns()
         self._store_record(digest, record)
         try:
@@ -266,7 +390,7 @@ class ProtectedRecovery:
         return self._execute(record, entry, end)
 
     def _admission_after_record(self, data, end, entry):
-        revision, compiled = self._inspect()
+        revision, compiled = self._inspect(repeat=not self.guarded)
         reason = self.mode_reason()
         if reason:
             raise Rejected(reason)
@@ -276,6 +400,12 @@ class ProtectedRecovery:
             raise Rejected("stale_readback")
         if end - time.monotonic_ns() < MIN_WRITE_NS:
             raise Rejected("deadline_insufficient")
+        if self.guarded:
+            self._require_live_evidence(revision)
+            if not self._controls_fresh(revision):
+                raise Rejected("pre_operation_controls_unverified")
+            if end - time.monotonic_ns() < 7_000_000_000:
+                raise Rejected("deadline_insufficient")
         self.tickets.pop(data["ticket"])
 
     def _execute(self, record, entry, end):
@@ -304,6 +434,8 @@ class ProtectedRecovery:
                          and protected_traffic_verified(proof, revision, after_write, observed_at))
                 if valid:
                     record["verification"]["traffic"] = vars(proof)
+                    if self.guarded:
+                        record["verification"]["post_operation_controls"] = self.fixture.last_checks
                     record.update(status="verified", reason=None)
                 else:
                     record.update(status="failed", reason="traffic_unverified")
@@ -312,6 +444,10 @@ class ProtectedRecovery:
         record["writes"] = len(self.engine.driver.writes) - before
         if record["writes"]:
             self.engine.last_write_ns = time.monotonic_ns()
+            attempts = self.engine.driver.writes[before:]
+            if self.guarded:
+                record["first_write_attempt_unix_ns"] = int(attempts[0]["at"] * 1e9)
+                record["last_write_attempt_unix_ns"] = int(attempts[-1]["at"] * 1e9)
         if record["status"] in ("failed", "uncertain"):
             self.halted = True
         record["completed_at_unix_ns"] = time.time_ns()

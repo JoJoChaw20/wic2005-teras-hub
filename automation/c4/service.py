@@ -240,8 +240,17 @@ class ChangeServer(ThreadingHTTPServer):
         super().server_close()
         recovery = getattr(self, "recovery", None)
         if recovery is not None and recovery.ledger is not None:
-            recovery.ledger.close()
-            recovery.ledger = None
+            if recovery.guarded:
+                if not self.engine.lock.acquire(timeout=21):
+                    raise RuntimeError("guarded execution did not exit within its shutdown budget")
+                try:
+                    recovery.ledger.close()
+                    recovery.ledger = None
+                finally:
+                    self.engine.lock.release()
+            else:
+                recovery.ledger.close()
+                recovery.ledger = None
 
     def server_bind(self):
         if self.address_family == socket.AF_INET6:

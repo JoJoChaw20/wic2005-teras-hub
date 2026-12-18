@@ -1,5 +1,7 @@
 # Phase 2B and 2C protected recovery
 
+For current opt-in live execution, see [Phase 4](../recovery/PHASE_4.md).
+
 The C4 change service owns recovery admission, serialization, readback and operation records. C5 has a one-shot adapter for the protected API. The deployed service offers live readback and durable refusals. No live mutation backend or automatic recovery scheduler is enabled.
 
 ## Authorization

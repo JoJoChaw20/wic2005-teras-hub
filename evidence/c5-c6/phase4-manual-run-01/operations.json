@@ -1,0 +1,102 @@
+﻿[
+  {
+    "operation_id": "a0c1d283397f4e3bb42fb613dd3bc461",
+    "operation": "restore_ipv4_forward_rule_10",
+    "lab_generation": "6741663d4406451a9cb159f67508742f",
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+    "principal": "c5",
+    "received_at_unix_ns": 1797608454066573408,
+    "writes": 1,
+    "verification": {
+      "configuration": {
+        "in_sync": true,
+        "exact_rule_10": true,
+        "exact_rule_11": true,
+        "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420"
+      },
+      "traffic": {
+        "lab_generation": "6741663d4406451a9cb159f67508742f",
+        "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+        "started_monotonic_ns": 27475307949342,
+        "completed_monotonic_ns": 27477418164943,
+        "ipv4_8080_a2": true,
+        "ipv4_8081_pre_handshake_timeout": true,
+        "ipv4_8081_a2_positive_control": true,
+        "ipv6_connectivity": true,
+        "ipv6_8080_a2": true,
+        "tenant_isolation": true
+      },
+      "post_operation_controls": {
+        "stage": "after",
+        "lab_generation": "6741663d4406451a9cb159f67508742f",
+        "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+        "started_monotonic_ns": 27475307949342,
+        "completed_monotonic_ns": 27477418164943,
+        "checks": {
+          "a1_ipv4_a2": true,
+          "a1_ipv6_a2": true,
+          "a1_ipv6_icmp": true,
+          "a1_ipv4_8081_denied": true,
+          "a1_ipv6_8081_denied": true,
+          "a1_to_bms_ipv4_unroutable": true,
+          "a1_to_bms_ipv6_unroutable": true,
+          "a2_local_ipv4_8080": true,
+          "a2_local_ipv4_8081": true,
+          "a2_local_ipv6_8080": true,
+          "a2_local_ipv6_8081": true,
+          "b1_ipv4_b2": true,
+          "b1_ipv6_b2": true,
+          "b1_to_bms_ipv4_unroutable": true,
+          "b1_to_bms_ipv6_unroutable": true,
+          "bms_to_tenants_ipv4_unroutable": true,
+          "bms_to_tenants_ipv6_unroutable": true
+        }
+      }
+    },
+    "status": "verified",
+    "reason": null,
+    "pre_operation_controls": {
+      "stage": "before",
+      "lab_generation": "6741663d4406451a9cb159f67508742f",
+      "observed_fingerprint": "20b0a4df38eefe3ea6b9901d8b6f49940cfb619f09b9822966fe9d10d2948dff",
+      "started_monotonic_ns": 27469081822620,
+      "completed_monotonic_ns": 27471226424115,
+      "checks": {
+        "a1_ipv4_denied": true,
+        "a1_ipv6_a2": true,
+        "a1_ipv6_icmp": true,
+        "a1_ipv4_8081_denied": true,
+        "a1_ipv6_8081_denied": true,
+        "a1_to_bms_ipv4_unroutable": true,
+        "a1_to_bms_ipv6_unroutable": true,
+        "a2_local_ipv4_8080": true,
+        "a2_local_ipv4_8081": true,
+        "a2_local_ipv6_8080": true,
+        "a2_local_ipv6_8081": true,
+        "b1_ipv4_b2": true,
+        "b1_ipv6_b2": true,
+        "b1_to_bms_ipv4_unroutable": true,
+        "b1_to_bms_ipv6_unroutable": true,
+        "bms_to_tenants_ipv4_unroutable": true,
+        "bms_to_tenants_ipv6_unroutable": true
+      },
+      "worker_generation": "954652ded82a477fbd137cf9b56939df",
+      "last_write_monotonic_ns": 26745717991730
+    },
+    "failure_evidence": {
+      "worker_generation": "954652ded82a477fbd137cf9b56939df",
+      "attested_through_sequence": 2030,
+      "eligible_failures": 3,
+      "first_required_failure_unix_ns": 1797608444338045879,
+      "threshold_failure_unix_ns": 1797608452570333467
+    },
+    "admitted_at_unix_ns": 1797608454667353762,
+    "execution_started_at_unix_ns": 1797608455293296703,
+    "mutation_returned_monotonic_ns": 27474433191208,
+    "first_write_attempt_unix_ns": 1797608455362347520,
+    "last_write_attempt_unix_ns": 1797608455362347520,
+    "completed_at_unix_ns": 1797608459262546628,
+    "completed_monotonic_ns": 27478319048901
+  }
+]

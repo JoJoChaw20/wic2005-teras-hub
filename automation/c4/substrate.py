@@ -8,13 +8,41 @@ pipeline from the intent, so a rebuild goes through plan/apply like any change.
 """
 import os
 import shutil
+import signal
+import subprocess
 from pathlib import Path
 
+from automation.c4.deadline import operation_end, remaining
 from topology.c2_lab import Lab
 from topology.model import TENANT_MTU, zebra_config
 
 
 class C4Lab(Lab):
+    def cmd(self, node, *args, check=True):
+        if operation_end.get() is None:
+            return super().cmd(node, *args, check=check)
+        remaining(25)
+        namespace = f"/proc/{self.nodes[node].pid}/ns/net"
+        child = subprocess.Popen(["nsenter", f"--net={namespace}", "--", *map(str, args)],
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                 text=True, start_new_session=True)
+        try:
+            output, _ = child.communicate(timeout=remaining(25))
+        except (subprocess.TimeoutExpired, TimeoutError):
+            try:
+                os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            try:
+                child.wait(timeout=0.2)
+            finally:
+                child.stdout.close()
+            raise TimeoutError("bounded namespace command timed out") from None
+        allowed = (2,) if args[0] == "ovs-ofctl" and "diff-flows" in args else (1,)
+        if child.returncode and (check or child.returncode not in allowed):
+            raise RuntimeError(f"bounded namespace command failed on {node}: {args[0]}")
+        return output
+
     def start_substrate(self, endpoint_macs=None):
         from mininet.net import Mininet
         from mininet.node import Host

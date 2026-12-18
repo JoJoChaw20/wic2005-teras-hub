@@ -51,7 +51,7 @@ class Readback:
         return self.lab, self.worker, self.intent, self.observed, self.scope, self.write
 
     @classmethod
-    def parse(cls, data, now, max_age_ns):
+    def parse(cls, data, now, max_age_ns, *, guarded=False):
         try:
             window = data["readback"]
             lab, worker = data["lab_generation"], window["worker_generation"]
@@ -65,7 +65,8 @@ class Readback:
                     or not 0 < write <= start <= end <= now or now - start >= max_age_ns
                     or scope not in ("in_sync", "exact_missing_rule_10", "outside_scope")
                     or safety is not None and safety not in SAFETY_REASONS
-                    or data["admission_enabled"] is not False):
+                    or type(data["admission_enabled"]) is not bool
+                    or not guarded and data["admission_enabled"] is not False):
                 raise ValueError
             return cls(lab, worker, intent, observed, scope, write, start, end, safety)
         except (KeyError, TypeError, ValueError) as error:
@@ -75,14 +76,15 @@ class Readback:
 class ReadOnlyC4:
     """The only HTTP operation available to the observer."""
 
-    def __init__(self, token, port):
+    def __init__(self, token, port, *, timeout=3):
         TokenAuth(token)
         if not 1 <= port <= 65535:
             raise ValueError("invalid C4 port")
         self._token, self.port = token, port
+        self.timeout = timeout
 
     def read(self):
-        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=3)
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=self.timeout)
         try:
             conn.request("GET", "/recovery/state", headers={"Authorization": "Bearer " + self._token})
             response = conn.getresponse()
@@ -153,22 +155,26 @@ class ObservationHistory:
 
 
 class Observer:
-    def __init__(self, settings, baseline, read_state, read_history, *, verification=None):
+    def __init__(self, settings, baseline, read_state, read_history, *, verification=None, guarded=False):
         self.settings, self.read_state, self.read_history = settings, read_state, read_history
         self.detector = Detector(baseline, "live", settings.max_sample_age)
         self.history = ObservationHistory(settings)
         # An independent pre-operation evidence provider is exercised by controlled fixtures.
         # The live CLI has no provider for a same-revision positive control or tenant-isolation proof.
         self.verification = verification
+        self.guarded = guarded
 
     def decide(self):
         current = None
         try:
             raw = self.read_state()
-            current = Readback.parse(raw, time.monotonic_ns(), self.history.max_age_ns)
+            current = Readback.parse(raw, time.monotonic_ns(), self.history.max_age_ns, guarded=self.guarded)
             if current.safety:
                 self.history.reset()
                 return self.record(current.safety, current)
+            if self.guarded and not raw["admission_enabled"]:
+                self.history.reset()
+                return self.record("recovery_disabled", current)
             report = self.read_history()
             if type(report) is not dict:
                 raise HistoryError("invalid_history")
@@ -239,14 +245,24 @@ class Observer:
         if data.tcp_up == 1:
             return record("service_up", latest=last.sequence)
         try:
-            count = len(failure_tail(data, now, self.settings))
+            failures = failure_tail(data, now, self.settings)
+            count = len(failures)
         except ValueError:
             return record("invalid_history", latest=last.sequence)
         if count < self.settings.failed_checks:
-            return record("insufficient_eligible_failures", count, last.sequence)
+            waiting = record("insufficient_eligible_failures", count, last.sequence)
+            waiting["latest_tcp_completed_unix_ns"] = tcp4["completed_unix_ns"]
+            return waiting
         state = self.verification(current, latest) if self.verification else None
         if state is None or state.policy != self.detector.expected_missing or state.revision != current.observed:
-            return record("verification_evidence_unavailable", count, last.sequence)
+            candidate = record("verification_evidence_unavailable", count, last.sequence)
+            required = failures[-self.settings.failed_checks]
+            first = next(row for row in rows.values() if row["probe"] == RECOVERY_PROBE
+                         and row["probe_sequence"] == required.sequence)
+            candidate.update(first_required_failure_unix_ns=first["completed_unix_ns"],
+                             first_required_failure_monotonic_ns=first["completed_monotonic_ns"],
+                             threshold_failure_unix_ns=tcp4["completed_unix_ns"])
+            return candidate
         decision = self.detector.inspect(data, state, now, IDENTITY, "protected_readback")
         return record("hypothetically_eligible" if decision.changes else decision.reason, count, last.sequence)
 
