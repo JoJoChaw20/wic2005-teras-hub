@@ -17,6 +17,12 @@ Phase 1 exposes the latest probe result and its completion timestamp. Prometheus
 
 ## Run the tests and simulated recovery
 
+The Phase 2C `ProtectedC4` adapter supports coherent readback, a single bounded
+submission and lookup by correlation ID after an unknown transport outcome.
+The simulator still uses its own adapter and journal. The scheduler does not
+call the protected live API. See the [protected contract](../automation/PHASE_2BC.md)
+for the revision, traffic evidence and deadline requirements.
+
 From the repository root with Python 3.12 or later:
 
 ```sh

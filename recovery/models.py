@@ -126,6 +126,22 @@ class Verification:
 
 
 @dataclass(frozen=True)
+class RecoveryTrafficProof:
+    """Independent, revision-bound observations for a protected operation."""
+
+    lab_generation: str
+    observed_fingerprint: str
+    started_monotonic_ns: int
+    completed_monotonic_ns: int
+    ipv4_8080_a2: bool
+    ipv4_8081_pre_handshake_timeout: bool
+    ipv4_8081_a2_positive_control: bool
+    ipv6_connectivity: bool
+    ipv6_8080_a2: bool
+    tenant_isolation: bool
+
+
+@dataclass(frozen=True)
 class Modes:
     maintenance: bool = False
     experiment: bool = False

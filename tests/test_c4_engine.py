@@ -86,12 +86,12 @@ class FakeDriver(LabDriver):
     def veth_get(self, device, name):
         return copy.deepcopy(self.dev[device]["veth"].get(name))
 
-    def _desired_lines(self, entries):
+    def _desired_lines(self, entries, *, omit_rule=None):
         names = sorted({e.ingress for e in entries} | {e.egress for e in entries})
-        return set(self.render(entries, {n: n for n in names}))
+        return set(self.render(entries, {n: n for n in names}, omit_rule=omit_rule))
 
-    def flows_get(self, device, bridge, entries):
-        want = self._desired_lines(entries)
+    def flows_get(self, device, bridge, entries, *, omit_rule=None):
+        want = self._desired_lines(entries, omit_rule=omit_rule)
         if bridge not in self.dev[device]["bridges"]:
             return {"missing": sorted(want), "extra": [], "table": []}
         have = self.dev[device]["flows"].get(bridge, set())
@@ -335,28 +335,14 @@ class EngineTests(unittest.TestCase):
             engine.apply(second["id"])
         self.assertEqual(ctx.exception.code, "stale_plan")
 
-    def test_c5_limits(self):
-        with tempfile.TemporaryDirectory() as d:
-            modes = Path(d) / "modes.json"
-            modes.write_text('{"maintenance": false, "experiment": true}')
-            engine, driver = make_engine(modes=modes)
-            engine.apply(engine.plan("baseline")["id"])
-            flows = driver.dev["l1"]["flows"]["br-policy"]
-            driver.dev["l1"]["flows"]["br-policy"] = {x for x in flows if "0xc300000a0000" not in x}
-            plan = engine.plan("baseline")
-            with self.assertRaises(Rejected) as ctx:
-                engine.apply(plan["id"], origin="c5")
-            self.assertEqual(ctx.exception.code, "recovery_blocked")
-            modes.write_text('{"maintenance": false, "experiment": false}')
-            driver.dev["s2"]["ospf"]["interface eth1"].append("ip ospf cost 40")
-            wide = engine.plan("baseline")
-            with self.assertRaises(Rejected) as ctx:
-                engine.apply(wide["id"], origin="c5")
-            self.assertEqual(ctx.exception.code, "recovery_scope")
-            driver.dev["s2"]["ospf"]["interface eth1"].remove("ip ospf cost 40")
-            plan = engine.plan("baseline")
-            self.assertEqual([c["id"] for c in plan["changes"]], ["l1/flows/br-policy"])
-            self.assertEqual(engine.apply(plan["id"], origin="c5")["status"], "succeeded")
+    def test_general_apply_denies_recovery_origin_with_zero_writes(self):
+        engine, driver = make_engine()
+        plan = engine.plan("baseline")
+        with self.assertRaises(Rejected) as ctx:
+            engine.apply(plan["id"], origin="c5")
+        self.assertEqual(ctx.exception.code, "authorization_failed")
+        self.assertEqual(plan["status"], "planned")
+        self.assertEqual(driver.writes, [])
 
     def test_intent_change_touches_policy_only_and_reverts(self):
         engine, _ = make_engine()

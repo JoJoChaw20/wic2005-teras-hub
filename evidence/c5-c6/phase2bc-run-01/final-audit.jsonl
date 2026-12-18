@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-18T06:07:23.123788+00:00", "event": "c4_service_started"}
+{"timestamp": "2026-12-18T06:07:29.952084+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/state"}
+{"timestamp": "2026-12-18T06:07:30.432676+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:07:31.603949+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/operations/{id}"}
+{"timestamp": "2026-12-18T06:07:31.605504+00:00", "event": "c4_authorization_failed", "principal": "operator"}
+{"timestamp": "2026-12-18T06:08:02.974863+00:00", "event": "c4_service_stopped"}

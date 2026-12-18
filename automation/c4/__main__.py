@@ -128,6 +128,8 @@ def serve_runtime(args, runtime, auth, audit, server_type):
                 monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation, args.monitor_share))
                 print(f"C5 monitoring status: {monitor.path}", flush=True)
             server = lifecycle.enter_context(server_type(args.bind, args.port, auth, runtime.engine, audit))
+            if args.monitor:
+                server.recovery.monitor = monitor
             audit.record("c4_service_started")
             print(f"C4 listening on [{args.bind}]:{server.server_port}"
                   f"{' (TEST FAULT ' + args.inject_failure + ')' if args.inject_failure else ''}",

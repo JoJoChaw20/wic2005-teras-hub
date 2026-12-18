@@ -1,0 +1,11 @@
+﻿teras-phase2bc-35c104-monitor
+Untagged: teras-c3:phase2bc-35c104
+Deleted: sha256:5d00e85f99add439d05767824305ffb1cf5f5c08be9ebbdcde7c09a74c31b77a
+Untagged: teras-c2:phase2bc-35c104
+Deleted: sha256:103948d631fb6cf7e11c330d8dd4abd5cc954982e5d39281e7bdefb0469cd82d
+Dedicated containers and volume absent.
+Compared container names/images/status classes, named image tags and IDs, networks, and volumes.
+containers preflight=9 final=9 unchanged
+images preflight=28 final=28 unchanged
+networks preflight=4 final=4 unchanged
+volumes preflight=38 final=38 unchanged

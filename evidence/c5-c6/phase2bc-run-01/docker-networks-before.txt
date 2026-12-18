@@ -1,0 +1,4 @@
+﻿bridge
+host
+none
+snipeit_default

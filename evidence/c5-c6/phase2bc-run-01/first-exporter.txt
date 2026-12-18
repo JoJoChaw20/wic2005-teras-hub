@@ -1,0 +1,9 @@
+﻿{"uid": 65534, "gid": 65534, "interfaces": ["lo"], "c4_port": "connection refused in exporter namespace", "credential_path_exposed": false, "mount_read_only": true, "history_valid": true}
+teras_live_collector_up{environment="live"} 1.0
+teras_live_history_valid{environment="live"} 1.0
+teras_probe_link_up{address="10.3.1.20",environment="live",family="ipv4",source="a1",target="a2",tenant="startup"} 1.0
+teras_probe_link_up{address="fd00:4903:1::20",environment="live",family="ipv6",source="a1",target="a2",tenant="startup"} 1.0
+teras_live_service_up{address="10.3.1.20",environment="live",family="ipv4",port="8080",source="a1",target="a2",tenant="startup"} 1.0
+teras_live_service_up{address="fd00:4903:1::20",environment="live",family="ipv6",port="8080",source="a1",target="a2",tenant="startup"} 1.0
+teras_live_policy_denial{address="10.3.1.20",environment="live",family="ipv4",port="8081",source="a1",target="a2",tenant="startup"} 1.0
+teras_live_policy_denial{address="fd00:4903:1::20",environment="live",family="ipv6",port="8081",source="a1",target="a2",tenant="startup"} 1.0

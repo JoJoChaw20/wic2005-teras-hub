@@ -1,0 +1,9 @@
+﻿wic2005-week8 python:3.12-trixie Exited (255) 10 days ago
+wic2005-week7-expiry python:3.12 Exited (255) 10 days ago
+wic2005-week7-api python:3.12 Exited (255) 10 days ago
+snipeit-snipeit-1 snipe/snipe-it:v8.3.6 Exited (0) 2 weeks ago
+snipeit-db-1 mariadb:11.4 Exited (0) 2 weeks ago
+netlab netlab:1.0 Exited (255) 15 hours ago
+competent_neumann hello-world Exited (0) 8 weeks ago
+kalibox kalilinux/kali-rolling Exited (137) 20 months ago
+kali-container kalilinux/kali-rolling Exited (0) 21 months ago

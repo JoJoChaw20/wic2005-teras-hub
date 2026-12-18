@@ -1,0 +1,4 @@
+﻿Network=none Pid= Ports={} Mounts=/lab(RW=false) /monitor(RW=true)
+LISTEN 0      5      127.0.0.1:8767 0.0.0.0:*
+/tmp/teras-phase2a/operator 0 0 600 1
+/tmp/teras-phase2a/recovery 0 0 600 1

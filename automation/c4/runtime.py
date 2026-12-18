@@ -42,7 +42,7 @@ class Runtime:
         self.lab.start_substrate(endpoint_macs(intent))
         driver = LabDriver(self.lab, fail_kind=self.fail_kind)
         self.engine = Engine(driver, self.catalog, layout, fabric_check=lab_fabric_check(self.lab),
-                             modes_file=self.modes_file, store=self.store)
+                             modes_file=self.modes_file, store=self.store, lab_generation=self.lab_generation)
         return self
 
     def build(self, name="baseline"):

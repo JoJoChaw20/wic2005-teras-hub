@@ -1,7 +1,19 @@
 """Verify the full policy and independent post-change network observations."""
 
 from .detector import fresh, monitoring_issue, state_issue
-from .models import Verification
+from .models import RecoveryTrafficProof, Verification
+
+
+def protected_traffic_verified(proof, revision, after, latest):
+    return (type(proof) is RecoveryTrafficProof
+            and proof.lab_generation == revision["lab_generation"]
+            and proof.observed_fingerprint == revision["observed_fingerprint"]
+            and type(proof.started_monotonic_ns) is int and type(proof.completed_monotonic_ns) is int
+            and after < proof.started_monotonic_ns <= proof.completed_monotonic_ns <= latest
+            and latest - proof.completed_monotonic_ns < 15_000_000_000
+            and all(flag is True for flag in (proof.ipv4_8080_a2,
+                    proof.ipv4_8081_pre_handshake_timeout, proof.ipv4_8081_a2_positive_control,
+                    proof.ipv6_connectivity, proof.ipv6_8080_a2, proof.tenant_isolation)))
 
 
 def verify(result, data, baseline, operation_id, identity, evidence_source, after, now, max_age):
