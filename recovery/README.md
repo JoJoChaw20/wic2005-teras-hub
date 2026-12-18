@@ -83,7 +83,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:9876/alerts -ContentType ap
 curl -i -H 'Content-Type: application/json' -d '{"status":"firing"}' http://127.0.0.1:9876/alerts
 ```
 
-The receiver accepts Grafana-style `firing` and `resolved` status payloads and appends an alert to the local log. It binds to host loopback for the standalone demonstration. Engine-generated alerts are logged directly, even when the webhook receiver is absent. Grafana alert provisioning and deployment connectivity to the receiver remain integration work. Email is pending.
+The receiver accepts Grafana-style `firing` and `resolved` status payloads and appends an alert to the local log. It binds to loopback for the standalone demonstration. Engine-generated alerts are logged directly, even when the webhook receiver is absent. Phase 5 verified provisioned Grafana alert rules and a synthetic resolved notification through the live local receiver. The receiver is notification-only. [Phase 5 monitoring evidence](../evidence/integration/phase5-run-01/grafana.txt)
 
 ## Live integration
 

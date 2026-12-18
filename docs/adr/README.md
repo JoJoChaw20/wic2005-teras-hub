@@ -12,7 +12,7 @@ Suggested ownership:
 
 Record decisions when made. Do not backdate ADRs. If a decision changes, update its status and create a new ADR or superseding note rather than silently rewriting history.
 
-**Evidence note:** These ADRs describe the agreed design. Items labelled "planned validation" are not claimed as completed tests. Add links to actual evidence as implementation progresses.
+The ADRs preserve the original design and record the implemented contracts where they differ. Use the [final Phase 5 acceptance matrix](../../evidence/integration/phase5-run-01/acceptance.md) for the verification scope and results.
 
 ## Design overview
 
