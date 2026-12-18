@@ -1,0 +1,77 @@
+{
+  "text": "Last 15 minutes\nRefresh\n5s\nTeras Hub / Network Operations\nStart-up tenant · A1 → A2 · IPv4 + IPv6\nLIVE MONITORING ONLY\nAutomatic recovery disabled\nIPv4 round-trip time\n1.25 ms\nIPv6 round-trip time\n1.25 ms\nTCP 8080 · service\nAvailable\nTCP 8081 · policy\nExpected denial\nICMP round-trip time\nipv4\nipv6\nConnectivity & policy\nCheck\nIPv4\nIPv6\nICMP echo\nUp\nUp\nTCP 8080 handshake\nUp\nUp\nTCP 8080 service\nUp\nUp\nTCP 8081 handshake\nNo handshake\nNo handshake\nTCP 8081 policy\nExpected denial\nExpected denial\nA2 identity\nVerified A2\nVerified A2\nObservation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp\nMonitoring pipeline\nMode\nLive\nCollector\nReady\nWorker\nReady\nListeners\nReady\nScrape\nReady\nProbe history\nHistory validity\nValid\nRetained capacity\n100%\nPowered by",
+  "height": 768,
+  "width": 1366,
+  "panels": [
+    {
+      "title": "Teras Hub / Network Operations\nStart-up tenant · A1 → A2 · IPv4 + IPv6\nLIVE MONITORING ONLY\nAutomatic recovery disabled",
+      "text": "Teras Hub / Network Operations\nStart-up tenant · A1 → A2 · IPv4 + IPv6\nLIVE MONITORING ONLY\nAutomatic recovery disabled",
+      "tables": [],
+      "top": 64,
+      "bottom": 132
+    },
+    {
+      "title": "IPv4 round-trip time\n1.25 ms",
+      "text": "IPv4 round-trip time\n1.25 ms",
+      "tables": [],
+      "top": 140,
+      "bottom": 246
+    },
+    {
+      "title": "IPv6 round-trip time\n1.25 ms",
+      "text": "IPv6 round-trip time\n1.25 ms",
+      "tables": [],
+      "top": 140,
+      "bottom": 246
+    },
+    {
+      "title": "TCP 8080 · service\nAvailable",
+      "text": "TCP 8080 · service\nAvailable",
+      "tables": [],
+      "top": 140,
+      "bottom": 246
+    },
+    {
+      "title": "TCP 8081 · policy\nExpected denial",
+      "text": "TCP 8081 · policy\nExpected denial",
+      "tables": [],
+      "top": 140,
+      "bottom": 246
+    },
+    {
+      "title": "ICMP round-trip time\nipv4\nipv6",
+      "text": "ICMP round-trip time\nipv4\nipv6",
+      "tables": [],
+      "top": 254,
+      "bottom": 550
+    },
+    {
+      "title": "Connectivity & policy\nCheck\nIPv4\nIPv6\nICMP echo\nUp\nUp\nTCP 8080 handshake\nUp\nUp\nTCP 8080 service\nUp\nUp\nTCP 8081 handshake\nNo handshake\nNo handshake\nTCP 8081 policy\nExpected denial\nExpected denial\nA2 identity\nVerified A2\nVerified A2",
+      "text": "Connectivity & policy\nCheck\nIPv4\nIPv6\nICMP echo\nUp\nUp\nTCP 8080 handshake\nUp\nUp\nTCP 8080 service\nUp\nUp\nTCP 8081 handshake\nNo handshake\nNo handshake\nTCP 8081 policy\nExpected denial\nExpected denial\nA2 identity\nVerified A2\nVerified A2",
+      "tables": [],
+      "top": 254,
+      "bottom": 550
+    },
+    {
+      "title": "Observation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp",
+      "text": "Observation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp",
+      "tables": [],
+      "top": 558,
+      "bottom": 740
+    },
+    {
+      "title": "Monitoring pipeline\nMode\nLive\nCollector\nReady\nWorker\nReady\nListeners\nReady\nScrape\nReady",
+      "text": "Monitoring pipeline\nMode\nLive\nCollector\nReady\nWorker\nReady\nListeners\nReady\nScrape\nReady",
+      "tables": [],
+      "top": 558,
+      "bottom": 740
+    },
+    {
+      "title": "Probe history\nHistory validity\nValid\nRetained capacity\n100%",
+      "text": "Probe history\nHistory validity\nValid\nRetained capacity\n100%",
+      "tables": [],
+      "top": 558,
+      "bottom": 740
+    }
+  ]
+}

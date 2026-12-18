@@ -1,0 +1,23 @@
+﻿## feature/c5-c6-integration...origin/feature/c5-c6-integration
+ M automation/c4/__main__.py
+ M monitoring/README.md
+ M monitoring/exporter/exporter.py
+ M monitoring/live_history.py
+ M monitoring/live_monitor.py
+?? evidence/c5/phase1c-dashboard-polish/
+?? evidence/c5/phase1c-live-run-01/
+?? evidence/c5/phase1c-live-run-02/
+?? monitoring/LIVE_PHASE_1C.md
+?? monitoring/docker-compose.live.yml
+?? monitoring/exporter/Dockerfile.live
+?? monitoring/exporter/live.py
+?? monitoring/grafana/live-alerting/
+?? monitoring/grafana/live-dashboards/
+?? monitoring/live_share.py
+?? monitoring/prometheus/live-rules.test.yml
+?? monitoring/prometheus/live-rules.yml
+?? monitoring/prometheus/live.yml
+?? monitoring/tests/check-live-stack.ps1
+?? monitoring/tests/test_live_config.py
+?? monitoring/tests/test_live_exporter.py
+a7af86184a35cab2f4a777df1eb688dc420908de

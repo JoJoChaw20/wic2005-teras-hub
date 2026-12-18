@@ -1,0 +1,6 @@
+﻿total 52
+drwxr-x--- 2 0 65534  4096 Dec 18 00:53 .
+drwxr-xr-x 1 0     0  4096 Dec 18 00:51 ..
+-rw------- 1 0     0     0 Dec 18 00:51 .writer
+-rw-r----- 1 0 65534   109 Dec 18 00:52 session.json
+-rw-r----- 1 0 65534 40083 Dec 18 00:53 status.json

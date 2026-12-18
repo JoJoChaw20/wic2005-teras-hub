@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "text": "History validation and utilization\nHistory validity\nValid\nRetained capacity\n25%",
+    "entries": [
+      {
+        "text": "History validation and utilization",
+        "color": "rgb(204, 204, 220)"
+      },
+      {
+        "text": "History validity",
+        "color": "rgb(204, 204, 220)"
+      },
+      {
+        "text": "Valid",
+        "color": "rgb(115, 191, 105)"
+      },
+      {
+        "text": "Retained capacity",
+        "color": "rgb(204, 204, 220)"
+      },
+      {
+        "text": "25",
+        "color": "rgb(128, 128, 128)"
+      },
+      {
+        "text": "%",
+        "color": "rgb(128, 128, 128)"
+      }
+    ]
+  },
+  "dashboard": {
+    "text": "Skip to main content\nGrafana\n\nBookmarks\n\nStarred\n\nDashboards\n\nExplore\n\nDrilldown\n\nAssistant\n\nAlerting\n\nConnections\n\nAdministration\n\nDashboards\nTeras Hub C5 Live Monitoring\nSearch...\nctrl+k\nLast 5 minutes\nRefresh\n5s\nMake editable\nLive monitoring and process health\nLive mode\nHealthy\nCollector data\nHealthy\nA1 worker\nHealthy\nA2/B2 listeners\nHealthy\nExporter scrape\nHealthy\nHistory validation and utilization\nHistory validity\nValid\nRetained capacity\n25%\nICMP reachability\nipv4\nHealthy\nipv6\nHealthy\nTCP 8080 service\nipv4\nHealthy\nipv6\nHealthy\nTCP 8081 policy behavior\nipv4\nExpected denial\nipv6\nExpected denial\nVerified endpoint identity\nipv4\nVerified A2\nipv6\nVerified A2\nObservation freshness\nipv4 icmp\nFresh\nipv4 tcp 8080\nFresh\nipv4 tcp 8081\nFresh\nipv6 icmp\nFresh\nipv6 tcp 8080\nFresh\nipv6 tcp 8081\nFresh\nICMP RTT\nipv4\nipv6\nObservation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp",
+    "headers": [
+      "Live monitoring and process health\nLive mode\nHealthy\nCollector data\nHealthy\nA1 worker\nHealthy\nA2/B2 listeners\nHealthy",
+      "Exporter scrape\nHealthy",
+      "History validation and utilization\nHistory validity\nValid\nRetained capacity\n25%",
+      "ICMP reachability\nipv4\nHealthy\nipv6\nHealthy",
+      "TCP 8080 service\nipv4\nHealthy\nipv6\nHealthy",
+      "TCP 8081 policy behavior\nipv4\nExpected denial\nipv6\nExpected denial",
+      "Verified endpoint identity\nipv4\nVerified A2\nipv6\nVerified A2",
+      "Observation freshness\nipv4 icmp\nFresh\nipv4 tcp 8080\nFresh\nipv4 tcp 8081\nFresh\nipv6 icmp\nFresh\nipv6 tcp 8080\nFresh\nipv6 tcp 8081\nFresh",
+      "ICMP RTT\nipv4\nipv6",
+      "Observation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp"
+    ]
+  }
+}

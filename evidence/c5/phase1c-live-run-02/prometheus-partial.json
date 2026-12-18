@@ -1,0 +1,126 @@
+{
+  "validity": [
+    {
+      "metric": {
+        "__name__": "teras_live_history_valid",
+        "environment": "live",
+        "instance": "exporter:9108",
+        "job": "teras-live"
+      },
+      "value": [
+        1797556738.576,
+        "1"
+      ]
+    }
+  ],
+  "utilization": [
+    {
+      "metric": {
+        "environment": "live",
+        "instance": "exporter:9108",
+        "job": "teras-live"
+      },
+      "value": [
+        1797556738.597,
+        "50"
+      ]
+    }
+  ],
+  "size": [
+    {
+      "metric": {
+        "__name__": "teras_live_history_size",
+        "environment": "live",
+        "instance": "exporter:9108",
+        "job": "teras-live"
+      },
+      "value": [
+        1797556738.606,
+        "48"
+      ]
+    }
+  ],
+  "evicted": [
+    {
+      "metric": {
+        "__name__": "teras_live_history_evicted",
+        "environment": "live",
+        "instance": "exporter:9108",
+        "job": "teras-live"
+      },
+      "value": [
+        1797556738.629,
+        "0"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "metric": {
+        "__name__": "teras:live_exporter_unavailable"
+      },
+      "value": [
+        1797556738.637,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_collector_unavailable"
+      },
+      "value": [
+        1797556738.637,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_history_invalid"
+      },
+      "value": [
+        1797556738.637,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_service_degraded"
+      },
+      "value": [
+        1797556738.637,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_policy_violation"
+      },
+      "value": [
+        1797556738.637,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_identity_mismatch"
+      },
+      "value": [
+        1797556738.637,
+        "0"
+      ]
+    }
+  ],
+  "up": [
+    {
+      "metric": {
+        "__name__": "up",
+        "instance": "exporter:9108",
+        "job": "teras-live"
+      },
+      "value": [
+        1797556738.669,
+        "1"
+      ]
+    }
+  ]
+}

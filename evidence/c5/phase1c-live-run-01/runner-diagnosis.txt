@@ -1,0 +1,1 @@
+﻿Pre-execution extraction initially matched the offline fenced block. Corrected the evidence harness to select blocks after the privileged acceptance heading. No Docker mutation occurred in the failed extraction.

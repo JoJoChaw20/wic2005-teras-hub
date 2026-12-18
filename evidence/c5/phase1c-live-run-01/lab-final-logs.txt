@@ -1,0 +1,16 @@
+﻿Phase 1A bootstrap inherited_umask=0022 restored_umask=0022 token_uid=0 token_gid=0 token_mode=0600
+*** Error setting resource limits. Mininet's performance may be affected.
+C5 monitoring status: /monitor/status.json
+C4 listening on [127.0.0.1]:8767
+Phase 1A bootstrap inherited_umask=0022 restored_umask=0022 token_uid=0 token_gid=0 token_mode=0600
+C5 monitoring status: /monitor/status.json
+C4 listening on [127.0.0.1]:8767
+Phase 1A bootstrap inherited_umask=0022 restored_umask=0022 token_uid=0 token_gid=0 token_mode=0600
+C5 monitoring status: /monitor/status.json
+C4 listening on [127.0.0.1]:8767
+Phase 1A bootstrap inherited_umask=0022 restored_umask=0022 token_uid=0 token_gid=0 token_mode=0600
+C5 monitoring status: /monitor/status.json
+C4 listening on [127.0.0.1]:8767
+*** Error setting resource limits. Mininet's performance may be affected.
+*** Error setting resource limits. Mininet's performance may be affected.
+*** Error setting resource limits. Mininet's performance may be affected.

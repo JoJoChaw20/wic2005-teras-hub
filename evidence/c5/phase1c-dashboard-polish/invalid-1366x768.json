@@ -1,0 +1,77 @@
+{
+  "text": "Last 15 minutes\nRefresh\n5s\nTeras Hub / Network Operations\nStart-up tenant · A1 → A2 · IPv4 + IPv6\nLIVE MONITORING ONLY\nAutomatic recovery disabled\nIPv4 round-trip time\nUnavailable\nIPv6 round-trip time\nUnavailable\nTCP 8080 · service\nUnavailable\nTCP 8081 · policy\nInconclusive\nICMP round-trip time\nipv4\nipv6\nConnectivity & policy\nCheck\nIPv4\nIPv6\nICMP echo\nStale / unavailable\nStale / unavailable\nTCP 8080 handshake\nStale / unavailable\nStale / unavailable\nTCP 8080 service\nStale / unavailable\nStale / unavailable\nTCP 8081 handshake\nStale / unavailable\nStale / unavailable\nTCP 8081 policy\nStale / unavailable\nStale / unavailable\nA2 identity\nStale / unavailable\nStale / unavailable\nObservation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp\nMonitoring pipeline\nMode\nLive\nCollector\nDown\nWorker\nUnknown\nListeners\nUnknown\nScrape\nReady\nProbe history\nHistory validity\nInvalid\nRetained capacity\nUnavailable\nPowered by",
+  "height": 768,
+  "width": 1366,
+  "panels": [
+    {
+      "title": "Teras Hub / Network Operations\nStart-up tenant · A1 → A2 · IPv4 + IPv6\nLIVE MONITORING ONLY\nAutomatic recovery disabled",
+      "text": "Teras Hub / Network Operations\nStart-up tenant · A1 → A2 · IPv4 + IPv6\nLIVE MONITORING ONLY\nAutomatic recovery disabled",
+      "tables": [],
+      "top": 64,
+      "bottom": 132
+    },
+    {
+      "title": "IPv4 round-trip time\nUnavailable",
+      "text": "IPv4 round-trip time\nUnavailable",
+      "tables": [],
+      "top": 140,
+      "bottom": 246
+    },
+    {
+      "title": "IPv6 round-trip time\nUnavailable",
+      "text": "IPv6 round-trip time\nUnavailable",
+      "tables": [],
+      "top": 140,
+      "bottom": 246
+    },
+    {
+      "title": "TCP 8080 · service\nUnavailable",
+      "text": "TCP 8080 · service\nUnavailable",
+      "tables": [],
+      "top": 140,
+      "bottom": 246
+    },
+    {
+      "title": "TCP 8081 · policy\nInconclusive",
+      "text": "TCP 8081 · policy\nInconclusive",
+      "tables": [],
+      "top": 140,
+      "bottom": 246
+    },
+    {
+      "title": "ICMP round-trip time\nipv4\nipv6",
+      "text": "ICMP round-trip time\nipv4\nipv6",
+      "tables": [],
+      "top": 254,
+      "bottom": 550
+    },
+    {
+      "title": "Connectivity & policy\nCheck\nIPv4\nIPv6\nICMP echo\nStale / unavailable\nStale / unavailable\nTCP 8080 handshake\nStale / unavailable\nStale / unavailable\nTCP 8080 service\nStale / unavailable\nStale / unavailable\nTCP 8081 handshake\nStale / unavailable\nStale / unavailable\nTCP 8081 policy\nStale / unavailable\nStale / unavailable\nA2 identity\nStale / unavailable\nStale / unavailable",
+      "text": "Connectivity & policy\nCheck\nIPv4\nIPv6\nICMP echo\nStale / unavailable\nStale / unavailable\nTCP 8080 handshake\nStale / unavailable\nStale / unavailable\nTCP 8080 service\nStale / unavailable\nStale / unavailable\nTCP 8081 handshake\nStale / unavailable\nStale / unavailable\nTCP 8081 policy\nStale / unavailable\nStale / unavailable\nA2 identity\nStale / unavailable\nStale / unavailable",
+      "tables": [],
+      "top": 254,
+      "bottom": 550
+    },
+    {
+      "title": "Observation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp",
+      "text": "Observation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp",
+      "tables": [],
+      "top": 558,
+      "bottom": 740
+    },
+    {
+      "title": "Monitoring pipeline\nMode\nLive\nCollector\nDown\nWorker\nUnknown\nListeners\nUnknown\nScrape\nReady",
+      "text": "Monitoring pipeline\nMode\nLive\nCollector\nDown\nWorker\nUnknown\nListeners\nUnknown\nScrape\nReady",
+      "tables": [],
+      "top": 558,
+      "bottom": 740
+    },
+    {
+      "title": "Probe history\nHistory validity\nInvalid\nRetained capacity\nUnavailable",
+      "text": "Probe history\nHistory validity\nInvalid\nRetained capacity\nUnavailable",
+      "tables": [],
+      "top": 558,
+      "bottom": 740
+    }
+  ]
+}

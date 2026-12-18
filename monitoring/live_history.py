@@ -31,6 +31,10 @@ class HistoryError(ValueError):
     """The snapshot cannot prove the requested live history."""
 
 
+class HistoryUnavailable(HistoryError):
+    """No current validated history is available."""
+
+
 @dataclass(frozen=True)
 class HistorySnapshot:
     lab_generation: str
@@ -43,7 +47,7 @@ class HistorySnapshot:
     observations: tuple[Mapping, ...]
 
 
-def publish_snapshot(path, report):
+def publish_snapshot(path, report, *, shared_gid=None):
     data = json.dumps(report, allow_nan=False, separators=(",", ":")).encode("ascii") + b"\n"
     if len(data) > MAX_SNAPSHOT_BYTES:
         raise ValueError("monitor snapshot exceeds its byte limit")
@@ -51,26 +55,32 @@ def publish_snapshot(path, report):
         temporary = Path(stream.name)
         try:
             stream.write(data)
+            if shared_gid is not None:
+                os.fchown(stream.fileno(), 0, shared_gid)
+                os.fchmod(stream.fileno(), 0o640)
             stream.close()
             temporary.replace(path)
         finally:
             temporary.unlink(missing_ok=True)
 
 
-def load_snapshot(path):
+def load_snapshot(path, *, shared_gid=None, max_bytes=MAX_SNAPSHOT_BYTES):
     flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     flags |= getattr(os, "O_BINARY", 0)
     try:
         with os.fdopen(os.open(path, flags), "rb") as stream:
             info = os.fstat(stream.fileno())
-            if not stat.S_ISREG(info.st_mode) or stat.S_IMODE(info.st_mode) & 0o077:
+            mode = stat.S_IMODE(info.st_mode)
+            permitted = (not mode & 0o077 if shared_gid is None else
+                         (info.st_uid, info.st_gid, mode) == (0, shared_gid, 0o640))
+            if not stat.S_ISREG(info.st_mode) or not permitted:
                 raise HistoryError("monitor snapshot must be a private regular file")
-            if info.st_size > MAX_SNAPSHOT_BYTES:
+            if info.st_size > max_bytes:
                 raise HistoryError("monitor snapshot exceeds its byte limit")
-            data = stream.read(MAX_SNAPSHOT_BYTES + 1)
+            data = stream.read(max_bytes + 1)
     except OSError as error:
-        raise HistoryError("monitor snapshot unavailable") from error
-    if len(data) > MAX_SNAPSHOT_BYTES:
+        raise HistoryUnavailable("monitor snapshot unavailable") from error
+    if len(data) > max_bytes:
         raise HistoryError("monitor snapshot exceeds its byte limit")
     try:
         return json.loads(data.decode("ascii"), object_pairs_hook=unique_fields)
@@ -84,10 +94,14 @@ def read_history(path, *, lab_generation, worker_generation, after_sequence=None
     A cursor is the last global sequence already processed in those generations.
     The result contains the entire retained suffix. Consumers can select newer rows.
     """
+    return validate_history(load_snapshot(path), lab_generation=lab_generation,
+                            worker_generation=worker_generation, after_sequence=after_sequence)
+
+
+def validate_history(report, *, lab_generation, worker_generation, after_sequence=None):
     if not all(type(value) is str and GENERATION.fullmatch(value)
                for value in (lab_generation, worker_generation)):
         raise HistoryError("expected live generations are required")
-    report = load_snapshot(path)
     if type(report) is not dict or report.keys() != SNAPSHOT_FIELDS or type(report["schema_version"]) is not int:
         raise HistoryError("invalid monitor snapshot schema")
     if report["schema_version"] != SCHEMA_VERSION:
@@ -145,8 +159,10 @@ def read_history(path, *, lab_generation, worker_generation, after_sequence=None
     if type(report["expires_monotonic_ns"]) is not int or report["expires_monotonic_ns"] != expires:
         raise HistoryError("invalid snapshot expiry")
     checked_at = clock_sample()
-    if checked_at[0] >= expires or not clocks_agree(now, checked_at):
-        raise HistoryError("monitor snapshot expired or clock changed")
+    if checked_at[0] >= expires:
+        raise HistoryUnavailable("monitor snapshot expired")
+    if not clocks_agree(now, checked_at):
+        raise HistoryError("monitor clock changed")
     return HistorySnapshot(
         lab_generation, worker_generation, first, last, evicted, expires,
         tuple(map(MappingProxyType, entries)), tuple(map(MappingProxyType, expected)),

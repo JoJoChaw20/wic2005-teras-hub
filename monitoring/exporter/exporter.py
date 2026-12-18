@@ -315,17 +315,25 @@ class Monitor:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--config", type=Path)
+    mode.add_argument("--live-directory", type=Path)
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=9108)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    try:
-        config = load_config(args.config)
-    except (OSError, ValueError, yaml.YAMLError) as error:
-        parser.error(f"{args.config}: {error}")
-
-    monitor = Monitor(config)
+    config = None
+    if args.live_directory is None:
+        try:
+            config = load_config(args.config)
+        except (OSError, ValueError, yaml.YAMLError) as error:
+            parser.error(f"{args.config}: {error}")
+        monitor = Monitor(config)
+        stop = monitor.stop
+    else:
+        from monitoring.exporter.live import LiveCollector
+        monitor = LiveCollector(args.live_directory)
+        stop = threading.Event()
     registry = CollectorRegistry()
     registry.register(monitor)
     try:
@@ -333,15 +341,16 @@ def main() -> None:
     except (OSError, OverflowError) as error:
         parser.error(str(error))
     for signal_number in (signal.SIGINT, signal.SIGTERM):
-        signal.signal(signal_number, lambda *_: monitor.stop.set())
-    for target in config.targets:
+        signal.signal(signal_number, lambda *_: stop.set())
+    for target in config.targets if config is not None else ():
         threading.Thread(target=monitor.run_probe, args=(target, monitor.poll_icmp), daemon=True).start()
         if target.tcp_port is not None:
             threading.Thread(target=monitor.run_probe, args=(target, monitor.poll_tcp), daemon=True).start()
 
     LOGGER.info("Exporter listening on %s port %s (%s, source %s)",
-                args.bind, server.server_port, config.environment, config.source)
-    monitor.stop.wait()
+                args.bind, server.server_port, config.environment if config else "live",
+                config.source if config else "a1")
+    stop.wait()
     server.shutdown()
     server.server_close()
 

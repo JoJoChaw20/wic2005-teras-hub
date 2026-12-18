@@ -1,0 +1,13 @@
+{
+  "failure_command_started": "2026-12-18T01:01:09.033959+00:00",
+  "failure_command_completed": "2026-12-18T01:01:09.551046+00:00",
+  "first_bad_prometheus_sample_seen": "2026-12-18T01:01:24.610621+00:00",
+  "pending_seen": "2026-12-18T01:01:40.686285+00:00",
+  "firing_seen": "2026-12-18T01:02:10.437550+00:00",
+  "firing_webhook_received": "2026-12-18T01:02:15.036194+00:00",
+  "restart_started": "2026-12-18T01:02:15.550153+00:00",
+  "restart_command_completed": "2026-12-18T01:02:15.762000+00:00",
+  "first_healthy_after_restart": "2026-12-18T01:02:39.462462+00:00",
+  "inactive_seen": "2026-12-18T01:02:51.053719+00:00",
+  "resolved_webhook_received": "2026-12-18T01:03:15.033364+00:00"
+}

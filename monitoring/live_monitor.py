@@ -13,6 +13,7 @@ from uuid import uuid4
 
 from comparison.probes import HTTP, listener_ready
 from monitoring.live_history import HISTORY_CAPACITY, SCHEMA_VERSION, publish_snapshot
+from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE
 from monitoring.live_probe import (
     ADDRESSES, MAX_AGE_NS, MAX_FRAME, PIPE_BACKPRESSURE_EXIT, PORTS, PROBES,
     clock_sample, completion, decode,
@@ -75,9 +76,10 @@ def wait_for_processes(processes):
 
 
 class LiveMonitor:
-    def __init__(self, lab, lab_generation):
+    def __init__(self, lab, lab_generation, share=None):
         self.lab = lab
         self.lab_generation = lab_generation
+        self.share = share
         self.worker_generation = uuid4().hex
         self.listeners = []
         self.worker = None
@@ -107,7 +109,11 @@ class LiveMonitor:
                 raise ValueError("live monitoring requires the approved overlapping addresses")
 
         directory = Path(tempfile.mkdtemp(prefix="monitoring-", dir=self.lab.temp))
-        self.path = directory / "status.json"
+        self.path = (self.share or directory) / STATUS_FILE
+        if self.share is not None:
+            publish_snapshot(self.share / SESSION_FILE, {
+                "lab_generation": self.lab_generation, "worker_generation": self.worker_generation,
+            }, shared_gid=READER_GID)
         self.namespace_pids = {name: self.lab.nodes[name].pid for name in ("a1", "a2", "b1", "b2")}
         self.start_listeners(directory)
         self.stream = ObservationStream(self.lab_generation, self.worker_generation, clock_sample())
@@ -157,7 +163,7 @@ class LiveMonitor:
             "observations": list(self.stream.latest.values()) if available else [],
             "history": self.stream.history(status),
         }
-        publish_snapshot(self.path, report)
+        publish_snapshot(self.path, report, shared_gid=READER_GID if self.share is not None else None)
 
     def collect(self):
         reason = "collector_error"

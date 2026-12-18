@@ -1,0 +1,72 @@
+rule_files: [live-rules.yml]
+evaluation_interval: 5s
+
+tests:
+  - name: healthy and normal eviction
+    interval: 5s
+    input_series:
+      - {series: 'up{job="teras-live"}', values: '1+0x3'}
+      - {series: 'teras_live_collector_up{job="teras-live"}', values: '1+0x3'}
+      - {series: 'teras_live_history_valid{job="teras-live"}', values: '1+0x3'}
+      - {series: 'teras_live_history_evicted{job="teras-live"}', values: '0+6x3'}
+      - {series: 'teras_live_service_up{job="teras-live",port="8080",family="ipv4"}', values: '1+0x3'}
+      - {series: 'teras_probe_tcp_up{job="teras-live",port="8081",family="ipv4"}', values: '0+0x3'}
+      - {series: 'teras_live_policy_denial{job="teras-live",port="8081",family="ipv4"}', values: '1+0x3'}
+      - {series: 'teras_live_endpoint_identity{job="teras-live",port="8080",family="ipv4"}', values: '1+0x3'}
+    promql_expr_test:
+      - expr: 'sum({__name__=~"teras:live_.*"})'
+        eval_time: 10s
+        exp_samples: [{labels: '{}', value: 0}]
+  - name: missing target and stale cached samples
+    interval: 5s
+    input_series:
+      - {series: 'up{job="teras-live"}', values: '0 0 stale'}
+      - {series: 'teras_live_collector_up{job="teras-live"}', values: '1+0x3'}
+      - {series: 'teras_live_history_valid{job="teras-live"}', values: '0+0x3'}
+      - {series: 'teras_live_service_up{job="teras-live",port="8080"}', values: '0+0x3'}
+      - {series: 'teras_live_policy_denial{job="teras-live",port="8081"}', values: '0+0x3'}
+      - {series: 'teras_live_endpoint_identity{job="teras-live",port="8080"}', values: '0+0x3'}
+    promql_expr_test:
+      - expr: 'teras:live_exporter_unavailable'
+        eval_time: 10s
+        exp_samples: [{labels: 'teras:live_exporter_unavailable', value: 1}]
+      - expr: 'sum({__name__=~"teras:live_.*",__name__!="teras:live_exporter_unavailable"})'
+        eval_time: 10s
+        exp_samples: [{labels: '{}', value: 0}]
+  - name: exporter available with stale or invalid history
+    interval: 5s
+    input_series:
+      - {series: 'up{job="teras-live"}', values: '1+0x4'}
+      - {series: 'teras_live_collector_up{job="teras-live"}', values: '1 0 0 0 1'}
+      - {series: 'teras_live_history_valid{job="teras-live"}', values: '1 -1 -1 0 1'}
+      - {series: 'teras_live_service_up{job="teras-live",port="8080"}', values: '1 -1 -1 -1 1'}
+    promql_expr_test:
+      - expr: 'teras:live_collector_unavailable'
+        eval_time: 10s
+        exp_samples: [{labels: 'teras:live_collector_unavailable', value: 1}]
+      - expr: 'teras:live_history_invalid'
+        eval_time: 15s
+        exp_samples: [{labels: 'teras:live_history_invalid', value: 1}]
+      - expr: 'sum({__name__=~"teras:live_.*"})'
+        eval_time: 20s
+        exp_samples: [{labels: '{}', value: 0}]
+  - name: distinct service and policy failures
+    interval: 5s
+    input_series:
+      - {series: 'up{job="teras-live"}', values: '1+0x3'}
+      - {series: 'teras_live_collector_up{job="teras-live"}', values: '1+0x3'}
+      - {series: 'teras_live_history_valid{job="teras-live"}', values: '1+0x3'}
+      - {series: 'teras_live_service_up{job="teras-live",port="8080",family="ipv4"}', values: '0+0x3'}
+      - {series: 'teras_live_service_up{job="teras-live",port="8080",family="ipv6"}', values: '-1+0x3'}
+      - {series: 'teras_live_policy_denial{job="teras-live",port="8081",family="ipv6"}', values: '0+0x3'}
+      - {series: 'teras_live_endpoint_identity{job="teras-live",port="8080",family="ipv6"}', values: '0+0x3'}
+    promql_expr_test:
+      - expr: 'teras:live_service_degraded'
+        eval_time: 10s
+        exp_samples: [{labels: 'teras:live_service_degraded', value: 1}]
+      - expr: 'teras:live_policy_violation'
+        eval_time: 10s
+        exp_samples: [{labels: 'teras:live_policy_violation', value: 1}]
+      - expr: 'teras:live_identity_mismatch'
+        eval_time: 10s
+        exp_samples: [{labels: 'teras:live_identity_mismatch', value: 1}]

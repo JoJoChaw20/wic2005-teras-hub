@@ -1,0 +1,56 @@
+[
+  {
+    "metric": {
+      "__name__": "teras:live_exporter_unavailable"
+    },
+    "value": [
+      1797558130.76,
+      "0"
+    ]
+  },
+  {
+    "metric": {
+      "__name__": "teras:live_collector_unavailable"
+    },
+    "value": [
+      1797558130.76,
+      "0"
+    ]
+  },
+  {
+    "metric": {
+      "__name__": "teras:live_history_invalid"
+    },
+    "value": [
+      1797558130.76,
+      "0"
+    ]
+  },
+  {
+    "metric": {
+      "__name__": "teras:live_service_degraded"
+    },
+    "value": [
+      1797558130.76,
+      "0"
+    ]
+  },
+  {
+    "metric": {
+      "__name__": "teras:live_policy_violation"
+    },
+    "value": [
+      1797558130.76,
+      "0"
+    ]
+  },
+  {
+    "metric": {
+      "__name__": "teras:live_identity_mismatch"
+    },
+    "value": [
+      1797558130.76,
+      "0"
+    ]
+  }
+]

@@ -1,0 +1,85 @@
+x-live-image: &live-image
+  image: "${C5_LIVE_IMAGE:-teras-c5-live:local}"
+  build:
+    context: ..
+    dockerfile: monitoring/exporter/Dockerfile.live
+
+services:
+  exporter:
+    <<: *live-image
+    cap_drop: [ALL]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - runtime:/monitor:ro
+    networks: [management]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./prometheus/live.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/live-rules.yml:/etc/prometheus/live-rules.yml:ro
+      - prometheus-data:/prometheus
+    networks: [management]
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        if [ "$$(wc -c < /run/secrets/grafana_password)" -lt 24 ]; then
+          echo 'Grafana requires a generated password of at least 24 bytes' >&2
+          exit 1
+        fi
+        exec /run.sh
+    ports:
+      - "127.0.0.1:${C5_LIVE_GRAFANA_PORT:-3300}:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_SECURITY_ADMIN_USER: "${C5_GRAFANA_ADMIN_USER:-teras-admin}"
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+    secrets: [grafana_password]
+    volumes:
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/live-alerting:/etc/grafana/provisioning/alerting:ro
+      - ./grafana/live-dashboards:/var/lib/grafana/dashboards:ro
+    networks: [management, dashboard]
+
+  notifications:
+    <<: *live-image
+    network_mode: service:grafana
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command:
+      - python
+      - -c
+      - |
+        from pathlib import Path
+        from recovery.audit import AuditLog, webhook_server
+        with webhook_server(AuditLog(Path('/tmp'), 'live'), 9876) as server:
+            server.serve_forever()
+
+networks:
+  management:
+    internal: true
+  dashboard:
+
+volumes:
+  runtime:
+    external: true
+    name: "${C5_LIVE_VOLUME:?Set a dedicated C5_LIVE_VOLUME}"
+  prometheus-data:
+
+secrets:
+  grafana_password:
+    file: "${C5_GRAFANA_PASSWORD_FILE:?Set C5_GRAFANA_PASSWORD_FILE}"

@@ -1,0 +1,6 @@
+{
+  "result": "Second writer rejected by flock",
+  "sequence_before": 252,
+  "sequence_after": 254,
+  "lab_generation": "fc00bcdb7852472a8a6e32988ee8b72a"
+}

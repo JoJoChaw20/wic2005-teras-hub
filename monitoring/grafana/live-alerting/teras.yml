@@ -1,0 +1,105 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: teras-local-webhook
+    receivers:
+      - uid: teras-live-webhook
+        type: webhook
+        disableResolveMessage: false
+        settings:
+          url: http://127.0.0.1:9876/alerts
+          httpMethod: POST
+
+policies:
+  - orgId: 1
+    receiver: teras-local-webhook
+    group_by: [category]
+    group_wait: 5s
+    group_interval: 30s
+    repeat_interval: 4h
+
+groups:
+  - orgId: 1
+    name: Teras live monitoring
+    folder: Teras Hub
+    interval: 10s
+    rules:
+      - uid: teras-live-exporter
+        title: Live exporter unavailable
+        condition: B
+        for: 30s
+        noDataState: Alerting
+        execErrState: Alerting
+        labels: {category: infrastructure}
+        annotations: {summary: Live exporter scrape or Prometheus query unavailable.}
+        data:
+          - &prom-query
+            refId: A
+            datasourceUid: teras-prometheus
+            relativeTimeRange: {from: 60, to: 0}
+            model:
+              <<: &prom-model
+                datasource: {type: prometheus, uid: teras-prometheus}
+                instant: true
+                range: false
+                refId: A
+              expr: teras:live_exporter_unavailable
+          - &condition
+            refId: B
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 0, to: 0}
+            model:
+              datasource: {type: __expr__, uid: __expr__}
+              type: math
+              expression: "$A > 0"
+              refId: B
+      - <<: &dependent-rule
+          condition: B
+          for: 30s
+          noDataState: OK
+          execErrState: OK
+        uid: teras-live-collector
+        title: Live collector unavailable or stale
+        labels: {category: infrastructure}
+        annotations: {summary: The exporter can be scraped but current collector data is unavailable.}
+        data:
+          - <<: *prom-query
+            model: {<<: *prom-model, expr: "teras:live_collector_unavailable"}
+          - *condition
+      - <<: *dependent-rule
+        uid: teras-live-history
+        title: Live history invalid
+        labels: {category: infrastructure}
+        annotations: {summary: The validated history has a continuity or integrity failure.}
+        data:
+          - <<: *prom-query
+            model: {<<: *prom-model, expr: "teras:live_history_invalid"}
+          - *condition
+      - <<: *dependent-rule
+        uid: teras-live-service
+        title: Live TCP 8080 service degraded
+        labels: {category: service}
+        annotations: {summary: A1 observed a failed application probe on TCP 8080.}
+        data:
+          - <<: *prom-query
+            model: {<<: *prom-model, expr: "teras:live_service_degraded"}
+          - *condition
+      - <<: *dependent-rule
+        uid: teras-live-policy
+        title: Live TCP 8081 unexpectedly open
+        labels: {category: policy}
+        annotations: {summary: A1 completed a handshake on the policy-denied TCP 8081 port.}
+        data:
+          - <<: *prom-query
+            model: {<<: *prom-model, expr: "teras:live_policy_violation"}
+          - *condition
+      - <<: *dependent-rule
+        uid: teras-live-identity
+        title: Live endpoint identity mismatch
+        labels: {category: policy}
+        annotations: {summary: A1 received a response that did not identify the expected endpoint.}
+        data:
+          - <<: *prom-query
+            model: {<<: *prom-model, expr: "teras:live_identity_mismatch"}
+          - *condition

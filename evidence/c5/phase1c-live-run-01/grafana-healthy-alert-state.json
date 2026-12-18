@@ -1,0 +1,285 @@
+[
+  {
+    "name": "Teras live monitoring",
+    "file": "Teras Hub",
+    "folderUid": "cg7lj43c4e0w0f",
+    "rules": [
+      {
+        "state": "inactive",
+        "name": "Live exporter unavailable",
+        "query": "teras:live_exporter_unavailable",
+        "queriedDatasourceUIDs": [
+          "teras-prometheus"
+        ],
+        "duration": 30,
+        "annotations": {
+          "summary": "Live exporter scrape or Prometheus query unavailable."
+        },
+        "alerts": [
+          {
+            "labels": {
+              "__name__": "teras:live_exporter_unavailable",
+              "alertname": "Live exporter unavailable",
+              "category": "infrastructure",
+              "grafana_folder": "Teras Hub"
+            },
+            "annotations": {
+              "summary": "Live exporter scrape or Prometheus query unavailable."
+            },
+            "state": "Normal",
+            "activeAt": "2026-12-18T00:52:30Z",
+            "value": ""
+          }
+        ],
+        "totals": {
+          "normal": 1
+        },
+        "totalsFiltered": {
+          "normal": 1
+        },
+        "uid": "teras-live-exporter",
+        "folderUid": "cg7lj43c4e0w0f",
+        "labels": {
+          "category": "infrastructure"
+        },
+        "health": "ok",
+        "type": "alerting",
+        "lastEvaluation": "2026-12-18T00:54:50Z",
+        "evaluationTime": 0.009676024,
+        "isPaused": false,
+        "provenance": "file"
+      },
+      {
+        "state": "inactive",
+        "name": "Live collector unavailable or stale",
+        "query": "teras:live_collector_unavailable",
+        "queriedDatasourceUIDs": [
+          "teras-prometheus"
+        ],
+        "duration": 30,
+        "annotations": {
+          "summary": "The exporter can be scraped but current collector data is unavailable."
+        },
+        "alerts": [
+          {
+            "labels": {
+              "__name__": "teras:live_collector_unavailable",
+              "alertname": "Live collector unavailable or stale",
+              "category": "infrastructure",
+              "grafana_folder": "Teras Hub"
+            },
+            "annotations": {
+              "summary": "The exporter can be scraped but current collector data is unavailable."
+            },
+            "state": "Normal",
+            "activeAt": "2026-12-18T00:52:30Z",
+            "value": ""
+          }
+        ],
+        "totals": {
+          "normal": 1
+        },
+        "totalsFiltered": {
+          "normal": 1
+        },
+        "uid": "teras-live-collector",
+        "folderUid": "cg7lj43c4e0w0f",
+        "labels": {
+          "category": "infrastructure"
+        },
+        "health": "ok",
+        "type": "alerting",
+        "lastEvaluation": "2026-12-18T00:54:50Z",
+        "evaluationTime": 0.005405712,
+        "isPaused": false,
+        "provenance": "file"
+      },
+      {
+        "state": "inactive",
+        "name": "Live history invalid",
+        "query": "teras:live_history_invalid",
+        "queriedDatasourceUIDs": [
+          "teras-prometheus"
+        ],
+        "duration": 30,
+        "annotations": {
+          "summary": "The validated history has a continuity or integrity failure."
+        },
+        "alerts": [
+          {
+            "labels": {
+              "__name__": "teras:live_history_invalid",
+              "alertname": "Live history invalid",
+              "category": "infrastructure",
+              "grafana_folder": "Teras Hub"
+            },
+            "annotations": {
+              "summary": "The validated history has a continuity or integrity failure."
+            },
+            "state": "Normal",
+            "activeAt": "2026-12-18T00:52:30Z",
+            "value": ""
+          }
+        ],
+        "totals": {
+          "normal": 1
+        },
+        "totalsFiltered": {
+          "normal": 1
+        },
+        "uid": "teras-live-history",
+        "folderUid": "cg7lj43c4e0w0f",
+        "labels": {
+          "category": "infrastructure"
+        },
+        "health": "ok",
+        "type": "alerting",
+        "lastEvaluation": "2026-12-18T00:54:50Z",
+        "evaluationTime": 0.003395586,
+        "isPaused": false,
+        "provenance": "file"
+      },
+      {
+        "state": "inactive",
+        "name": "Live TCP 8080 service degraded",
+        "query": "teras:live_service_degraded",
+        "queriedDatasourceUIDs": [
+          "teras-prometheus"
+        ],
+        "duration": 30,
+        "annotations": {
+          "summary": "A1 observed a failed application probe on TCP 8080."
+        },
+        "alerts": [
+          {
+            "labels": {
+              "__name__": "teras:live_service_degraded",
+              "alertname": "Live TCP 8080 service degraded",
+              "category": "service",
+              "grafana_folder": "Teras Hub"
+            },
+            "annotations": {
+              "summary": "A1 observed a failed application probe on TCP 8080."
+            },
+            "state": "Normal",
+            "activeAt": "2026-12-18T00:52:30Z",
+            "value": ""
+          }
+        ],
+        "totals": {
+          "normal": 1
+        },
+        "totalsFiltered": {
+          "normal": 1
+        },
+        "uid": "teras-live-service",
+        "folderUid": "cg7lj43c4e0w0f",
+        "labels": {
+          "category": "service"
+        },
+        "health": "ok",
+        "type": "alerting",
+        "lastEvaluation": "2026-12-18T00:54:40Z",
+        "evaluationTime": 0.004596933,
+        "isPaused": false,
+        "provenance": "file"
+      },
+      {
+        "state": "inactive",
+        "name": "Live TCP 8081 unexpectedly open",
+        "query": "teras:live_policy_violation",
+        "queriedDatasourceUIDs": [
+          "teras-prometheus"
+        ],
+        "duration": 30,
+        "annotations": {
+          "summary": "A1 completed a handshake on the policy-denied TCP 8081 port."
+        },
+        "alerts": [
+          {
+            "labels": {
+              "__name__": "teras:live_policy_violation",
+              "alertname": "Live TCP 8081 unexpectedly open",
+              "category": "policy",
+              "grafana_folder": "Teras Hub"
+            },
+            "annotations": {
+              "summary": "A1 completed a handshake on the policy-denied TCP 8081 port."
+            },
+            "state": "Normal",
+            "activeAt": "2026-12-18T00:52:30Z",
+            "value": ""
+          }
+        ],
+        "totals": {
+          "normal": 1
+        },
+        "totalsFiltered": {
+          "normal": 1
+        },
+        "uid": "teras-live-policy",
+        "folderUid": "cg7lj43c4e0w0f",
+        "labels": {
+          "category": "policy"
+        },
+        "health": "ok",
+        "type": "alerting",
+        "lastEvaluation": "2026-12-18T00:54:40Z",
+        "evaluationTime": 0.005894988,
+        "isPaused": false,
+        "provenance": "file"
+      },
+      {
+        "state": "inactive",
+        "name": "Live endpoint identity mismatch",
+        "query": "teras:live_identity_mismatch",
+        "queriedDatasourceUIDs": [
+          "teras-prometheus"
+        ],
+        "duration": 30,
+        "annotations": {
+          "summary": "A1 received a response that did not identify the expected endpoint."
+        },
+        "alerts": [
+          {
+            "labels": {
+              "__name__": "teras:live_identity_mismatch",
+              "alertname": "Live endpoint identity mismatch",
+              "category": "policy",
+              "grafana_folder": "Teras Hub"
+            },
+            "annotations": {
+              "summary": "A1 received a response that did not identify the expected endpoint."
+            },
+            "state": "Normal",
+            "activeAt": "2026-12-18T00:52:30Z",
+            "value": ""
+          }
+        ],
+        "totals": {
+          "normal": 1
+        },
+        "totalsFiltered": {
+          "normal": 1
+        },
+        "uid": "teras-live-identity",
+        "folderUid": "cg7lj43c4e0w0f",
+        "labels": {
+          "category": "policy"
+        },
+        "health": "ok",
+        "type": "alerting",
+        "lastEvaluation": "2026-12-18T00:54:50Z",
+        "evaluationTime": 0.00748778,
+        "isPaused": false,
+        "provenance": "file"
+      }
+    ],
+    "totals": {
+      "inactive": 6
+    },
+    "interval": 10,
+    "lastEvaluation": "2026-12-18T00:54:50Z",
+    "evaluationTime": 0.00748778
+  }
+]

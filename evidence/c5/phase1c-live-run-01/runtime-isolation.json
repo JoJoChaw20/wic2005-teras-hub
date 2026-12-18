@@ -1,0 +1,127 @@
+{
+  "containers": {
+    "c4": {
+      "privileged": true,
+      "pid_mode": "",
+      "network_mode": "none",
+      "namespace": "net:[4026532490]",
+      "networks": [
+        "none"
+      ],
+      "ports": {},
+      "cap_drop": null,
+      "mounts": [
+        {
+          "destination": "/lab",
+          "read_write": false
+        },
+        {
+          "destination": "/monitor",
+          "read_write": true
+        }
+      ]
+    },
+    "exporter": {
+      "privileged": false,
+      "pid_mode": "",
+      "network_mode": "teras-phase1c-accept01-6e3c97_management",
+      "namespace": "net:[4026534051]",
+      "networks": [
+        "teras-phase1c-accept01-6e3c97_management"
+      ],
+      "ports": {},
+      "cap_drop": [
+        "ALL"
+      ],
+      "mounts": [
+        {
+          "destination": "/monitor",
+          "read_write": false
+        }
+      ]
+    },
+    "prometheus": {
+      "privileged": false,
+      "pid_mode": "",
+      "network_mode": "teras-phase1c-accept01-6e3c97_management",
+      "namespace": "net:[4026533940]",
+      "networks": [
+        "teras-phase1c-accept01-6e3c97_management"
+      ],
+      "ports": {},
+      "cap_drop": [
+        "ALL"
+      ],
+      "mounts": [
+        {
+          "destination": "/etc/prometheus/prometheus.yml",
+          "read_write": false
+        },
+        {
+          "destination": "/etc/prometheus/live-rules.yml",
+          "read_write": false
+        },
+        {
+          "destination": "/prometheus",
+          "read_write": true
+        }
+      ]
+    },
+    "grafana": {
+      "privileged": false,
+      "pid_mode": "",
+      "network_mode": "teras-phase1c-accept01-6e3c97_dashboard",
+      "namespace": "net:[4026534166]",
+      "networks": [
+        "teras-phase1c-accept01-6e3c97_dashboard",
+        "teras-phase1c-accept01-6e3c97_management"
+      ],
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "3300"
+          }
+        ]
+      },
+      "cap_drop": [
+        "ALL"
+      ],
+      "mounts": [
+        {
+          "destination": "/etc/grafana/provisioning/alerting",
+          "read_write": false
+        },
+        {
+          "destination": "/var/lib/grafana/dashboards",
+          "read_write": false
+        },
+        {
+          "destination": "/etc/grafana/provisioning/datasources",
+          "read_write": false
+        },
+        {
+          "destination": "/etc/grafana/provisioning/dashboards",
+          "read_write": false
+        },
+        {
+          "destination": "/run/secrets/grafana_password",
+          "read_write": false
+        }
+      ]
+    },
+    "notifications": {
+      "privileged": false,
+      "pid_mode": "",
+      "network_mode": "container:2d9972e631898f78092f06d1e33289df60f2fcc98a2679e36ea9d61d865c6f42",
+      "namespace": "net:[4026534166]",
+      "networks": [],
+      "ports": {},
+      "cap_drop": [
+        "ALL"
+      ],
+      "mounts": []
+    }
+  },
+  "webhook_tcp_sockets": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     \n   0: 0100007F:2694 00000000:0000 0A 00000000:00000000 00:00000000 00000000 65534        0 381661 1 00000000f6823ef6 100 0 0 10 0                    \n   1: 0B00007F:94C9 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 364418 1 00000000a9e0b811 100 0 0 10 0                    \n   2: 040013AC:C0B8 030013AC:2382 01 00000000:00000000 02:00000268 00000000   472        0 376813 2 00000000cbc7e935 21 4 21 10 -1                   \n   3: 040013AC:C0E8 030013AC:2382 01 00000000:00000000 02:00000268 00000000   472        0 402539 2 00000000fd378dcd 21 4 28 10 -1                   \n   4: 040013AC:C0BA 030013AC:2382 01 00000000:00000000 02:0000024C 00000000   472        0 411975 2 000000000f01a486 21 4 30 10 -1                   \n   5: 040013AC:C0DC 030013AC:2382 01 00000000:00000000 02:00000268 00000000   472        0 401666 2 000000004b3e561c 21 4 30 10 -1                   \n   6: 040013AC:C0D6 030013AC:2382 01 00000000:00000000 02:00000268 00000000   472        0 408656 2 0000000050f5e994 21 4 30 10 -1                   \n   7: 040013AC:C0CA 030013AC:2382 01 00000000:00000000 02:0000024C 00000000   472        0 400274 2 000000002cbe37b6 21 4 30 10 -1                   \n   8: 040013AC:B33A 030013AC:2382 01 00000000:00000000 02:00000609 00000000   472        0 389829 2 000000003abb52f1 21 4 30 10 -1                   \n   9: 040013AC:C0D2 030013AC:2382 01 00000000:00000000 02:00000268 00000000   472        0 374382 2 00000000935496db 21 4 24 10 -1                   \n  10: 040013AC:C0C0 030013AC:2382 01 00000000:00000000 02:0000024C 00000000   472        0 409950 2 00000000ae97fe71 21 4 30 10 -1                   \n  11: 040013AC:8C6C 030013AC:2382 01 00000000:00000000 02:000004A8 00000000   472        0 393628 2 00000000a2a5d7ea 21 4 24 10 -1"
+}

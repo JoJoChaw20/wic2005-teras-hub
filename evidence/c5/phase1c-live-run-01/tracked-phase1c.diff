@@ -1,0 +1,295 @@
+﻿diff --git a/automation/c4/__main__.py b/automation/c4/__main__.py
+index 55bfa9c..c068af4 100644
+--- a/automation/c4/__main__.py
++++ b/automation/c4/__main__.py
+@@ -13,7 +13,7 @@ import secrets
+ import signal
+ import sys
+ import time
+-from contextlib import ExitStack
++from contextlib import ExitStack, nullcontext
+ from pathlib import Path
+ 
+ from automation.c4.runtime import CATALOG, Runtime, save, versions
+@@ -84,10 +84,25 @@ def serve(args, parser):
+         extra[name] = Path(path).resolve()
+     if args.monitor and (not args.build or "baseline" in extra or args.inject_failure):
+         parser.error("--monitor requires --build with the built-in baseline and no test fault")
++    share = nullcontext()
++    if args.monitor_share is not None:
++        if not args.monitor:
++            parser.error("--monitor-share requires --monitor")
++        from monitoring.live_share import snapshot_share
++        share = snapshot_share(args.monitor_share)
+     args.audit_log.parent.mkdir(parents=True, exist_ok=True)
+     audit = Audit(args.audit_log)
+     runtime = Runtime(extra, fail_kind=args.inject_failure, store=args.store)
+     signal.signal(signal.SIGTERM, terminate)
++    try:
++        with share:
++            serve_runtime(args, runtime, auth, audit, ChangeServer)
++    except KeyboardInterrupt:
++        pass
++    return 0
++
++
++def serve_runtime(args, runtime, auth, audit, server_type):
+     try:
+         runtime.start()
+         if args.build:
+@@ -95,9 +110,9 @@ def serve(args, parser):
+         with ExitStack() as lifecycle:
+             if args.monitor:
+                 from monitoring.live_monitor import LiveMonitor
+-                monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation))
++                monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation, args.monitor_share))
+                 print(f"C5 monitoring status: {monitor.path}", flush=True)
+-            server = lifecycle.enter_context(ChangeServer(args.bind, args.port, auth, runtime.engine, audit))
++            server = lifecycle.enter_context(server_type(args.bind, args.port, auth, runtime.engine, audit))
+             audit.record("c4_service_started")
+             print(f"C4 listening on [{args.bind}]:{server.server_port}"
+                   f"{' (TEST FAULT ' + args.inject_failure + ')' if args.inject_failure else ''}",
+@@ -108,11 +123,8 @@ def serve(args, parser):
+                 pass
+             finally:
+                 audit.record("c4_service_stopped")
+-    except KeyboardInterrupt:
+-        pass
+     finally:
+         runtime.close()
+-    return 0
+ 
+ 
+ def main():
+@@ -127,6 +139,7 @@ def main():
+     p.add_argument("--port", type=int, default=8767)
+     p.add_argument("--build", action="store_true", help="apply the baseline before serving")
+     p.add_argument("--monitor", action="store_true", help="start namespace monitoring after --build")
++    p.add_argument("--monitor-share", type=Path, help="dedicated shared snapshot directory for the live exporter")
+     p.add_argument("--intent", action="append", default=[], metavar="NAME=PATH",
+                    help=f"extra catalog entry (built in: {', '.join(CATALOG)})")
+     p.add_argument("--inject-failure", metavar="KIND[:N]",
+diff --git a/monitoring/README.md b/monitoring/README.md
+index 3f3cb95..b03251c 100644
+--- a/monitoring/README.md
++++ b/monitoring/README.md
+@@ -1,7 +1,7 @@
+ # C5 monitoring
+ 
+ For the opt-in C4 namespace probes and manual live checks, see [Phase 1A](LIVE_PHASE_1A.md).
+-For the local collector's bounded history, continuity and freshness checks, and the proposed live acceptance procedure, see [Phase 1B](LIVE_PHASE_1B.md). The collector publishes history through its private status file. Prometheus and Grafana integration with this history is deferred to Phase 1C.
++For the local collector's bounded history and freshness checks, see [Phase 1B](LIVE_PHASE_1B.md). For the opt-in C4 live exporter, Grafana dashboard and local alert delivery, see [Phase 1C](LIVE_PHASE_1C.md). The standalone Compose demo remains available below.
+ 
+ The Python exporter sends ICMP echo requests and opens TCP connections from its own network namespace. It exposes the latest observations at `/metrics`. Prometheus scrapes the exporter and stores a timestamped history in the `prometheus-data` Docker volume. Grafana provisions a Prometheus data source and a dashboard for RTT, packet loss, link reachability, TCP reachability, probe freshness and scrape status. The design follows [ADR-005](../docs/adr/ADR-005.md).
+ 
+@@ -62,6 +62,8 @@ ICMP and TCP run on independent schedules for each target. A probe error such as
+ 
+ ## Configure and integrate
+ 
++The settings in this section apply to the standalone active-probe exporter. C4-managed monitoring uses the snapshot reader and deployment in the [Phase 1C guide](LIVE_PHASE_1C.md).
++
+ Copy [config/targets.yml](config/targets.yml) for each probe source. Set `source` to the actual probe location, and set a unique `name`, `tenant` and reachable IP address or DNS `address` for each target. Set `tcp_port: 8080` on the A2 entry in A1's configuration. Omit `tcp_port` for ICMP-only targets. Use an explicit IPv4 address from C2 for the ADR-005 A1-to-A2 service test. Set `environment: live` after confirming the target addresses and probe placement. Target metrics carry the environment, source, tenant, name and address as labels. TCP adds the port.
+ 
+ Tune `interval_seconds`, `ping_count`, `timeout_seconds` and `stale_after_seconds` in the target file. Unknown keys, malformed addresses and invalid intervals or ports fail at startup. The demo schedules each probe every five seconds with a 30-second freshness window and a one-second ping reply wait. TCP shares one `timeout_seconds` budget across hostname resolution and connection attempts. If resolution exceeds the budget, the exporter stops the resolver process and reports **Unknown**. A connection timeout reports **Down**. Numeric addresses skip DNS and identify the exact endpoint. The ICMP batch can take longer than the configured interval.
+@@ -102,4 +104,4 @@ The tests use ICMP command fixtures, Prometheus metric exposition and disposable
+ 
+ ## Limitations
+ 
+-ICMP is an end-to-end reachability signal. Filtering or rate limiting can look like loss and a working alternate route can hide an individual interface failure. TCP confirms a handshake only. Overlapping tenants require separate probe vantage points. The non-root exporter needs permission to send ICMP echo requests in its deployed namespace. Resolver process startup and cleanup can add operating-system overhead to the TCP deadline. Grafana alert delivery and live recovery integration remain pending.
++ICMP is an end-to-end reachability signal. Filtering or rate limiting can look like loss and a working alternate route can hide an individual interface failure. Standalone TCP confirms a handshake. Overlapping tenants require separate probe vantage points. The standalone non-root exporter needs permission to send ICMP echo requests in its deployed namespace. Resolver process startup and cleanup can add operating-system overhead to its TCP deadline. Phase 1C provides a separate local alert delivery path. Live recovery integration remains pending.
+diff --git a/monitoring/exporter/exporter.py b/monitoring/exporter/exporter.py
+index 7379926..32b7d03 100644
+--- a/monitoring/exporter/exporter.py
++++ b/monitoring/exporter/exporter.py
+@@ -315,17 +315,25 @@ class Monitor:
+ 
+ def main() -> None:
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--config", type=Path, required=True)
++    mode = parser.add_mutually_exclusive_group(required=True)
++    mode.add_argument("--config", type=Path)
++    mode.add_argument("--live-directory", type=Path)
+     parser.add_argument("--bind", default="127.0.0.1")
+     parser.add_argument("--port", type=int, default=9108)
+     args = parser.parse_args()
+     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+-    try:
+-        config = load_config(args.config)
+-    except (OSError, ValueError, yaml.YAMLError) as error:
+-        parser.error(f"{args.config}: {error}")
+-
+-    monitor = Monitor(config)
++    config = None
++    if args.live_directory is None:
++        try:
++            config = load_config(args.config)
++        except (OSError, ValueError, yaml.YAMLError) as error:
++            parser.error(f"{args.config}: {error}")
++        monitor = Monitor(config)
++        stop = monitor.stop
++    else:
++        from monitoring.exporter.live import LiveCollector
++        monitor = LiveCollector(args.live_directory)
++        stop = threading.Event()
+     registry = CollectorRegistry()
+     registry.register(monitor)
+     try:
+@@ -333,15 +341,16 @@ def main() -> None:
+     except (OSError, OverflowError) as error:
+         parser.error(str(error))
+     for signal_number in (signal.SIGINT, signal.SIGTERM):
+-        signal.signal(signal_number, lambda *_: monitor.stop.set())
+-    for target in config.targets:
++        signal.signal(signal_number, lambda *_: stop.set())
++    for target in config.targets if config is not None else ():
+         threading.Thread(target=monitor.run_probe, args=(target, monitor.poll_icmp), daemon=True).start()
+         if target.tcp_port is not None:
+             threading.Thread(target=monitor.run_probe, args=(target, monitor.poll_tcp), daemon=True).start()
+ 
+     LOGGER.info("Exporter listening on %s port %s (%s, source %s)",
+-                args.bind, server.server_port, config.environment, config.source)
+-    monitor.stop.wait()
++                args.bind, server.server_port, config.environment if config else "live",
++                config.source if config else "a1")
++    stop.wait()
+     server.shutdown()
+     server.server_close()
+ 
+diff --git a/monitoring/live_history.py b/monitoring/live_history.py
+index 0f79714..e2c5a93 100644
+--- a/monitoring/live_history.py
++++ b/monitoring/live_history.py
+@@ -31,6 +31,10 @@ class HistoryError(ValueError):
+     """The snapshot cannot prove the requested live history."""
+ 
+ 
++class HistoryUnavailable(HistoryError):
++    """No current validated history is available."""
++
++
+ @dataclass(frozen=True)
+ class HistorySnapshot:
+     lab_generation: str
+@@ -43,7 +47,7 @@ class HistorySnapshot:
+     observations: tuple[Mapping, ...]
+ 
+ 
+-def publish_snapshot(path, report):
++def publish_snapshot(path, report, *, shared_gid=None):
+     data = json.dumps(report, allow_nan=False, separators=(",", ":")).encode("ascii") + b"\n"
+     if len(data) > MAX_SNAPSHOT_BYTES:
+         raise ValueError("monitor snapshot exceeds its byte limit")
+@@ -51,26 +55,32 @@ def publish_snapshot(path, report):
+         temporary = Path(stream.name)
+         try:
+             stream.write(data)
++            if shared_gid is not None:
++                os.fchown(stream.fileno(), 0, shared_gid)
++                os.fchmod(stream.fileno(), 0o640)
+             stream.close()
+             temporary.replace(path)
+         finally:
+             temporary.unlink(missing_ok=True)
+ 
+ 
+-def load_snapshot(path):
++def load_snapshot(path, *, shared_gid=None, max_bytes=MAX_SNAPSHOT_BYTES):
+     flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+     flags |= getattr(os, "O_BINARY", 0)
+     try:
+         with os.fdopen(os.open(path, flags), "rb") as stream:
+             info = os.fstat(stream.fileno())
+-            if not stat.S_ISREG(info.st_mode) or stat.S_IMODE(info.st_mode) & 0o077:
++            mode = stat.S_IMODE(info.st_mode)
++            permitted = (not mode & 0o077 if shared_gid is None else
++                         (info.st_uid, info.st_gid, mode) == (0, shared_gid, 0o640))
++            if not stat.S_ISREG(info.st_mode) or not permitted:
+                 raise HistoryError("monitor snapshot must be a private regular file")
+-            if info.st_size > MAX_SNAPSHOT_BYTES:
++            if info.st_size > max_bytes:
+                 raise HistoryError("monitor snapshot exceeds its byte limit")
+-            data = stream.read(MAX_SNAPSHOT_BYTES + 1)
++            data = stream.read(max_bytes + 1)
+     except OSError as error:
+-        raise HistoryError("monitor snapshot unavailable") from error
+-    if len(data) > MAX_SNAPSHOT_BYTES:
++        raise HistoryUnavailable("monitor snapshot unavailable") from error
++    if len(data) > max_bytes:
+         raise HistoryError("monitor snapshot exceeds its byte limit")
+     try:
+         return json.loads(data.decode("ascii"), object_pairs_hook=unique_fields)
+@@ -84,10 +94,14 @@ def read_history(path, *, lab_generation, worker_generation, after_sequence=None
+     A cursor is the last global sequence already processed in those generations.
+     The result contains the entire retained suffix. Consumers can select newer rows.
+     """
++    return validate_history(load_snapshot(path), lab_generation=lab_generation,
++                            worker_generation=worker_generation, after_sequence=after_sequence)
++
++
++def validate_history(report, *, lab_generation, worker_generation, after_sequence=None):
+     if not all(type(value) is str and GENERATION.fullmatch(value)
+                for value in (lab_generation, worker_generation)):
+         raise HistoryError("expected live generations are required")
+-    report = load_snapshot(path)
+     if type(report) is not dict or report.keys() != SNAPSHOT_FIELDS or type(report["schema_version"]) is not int:
+         raise HistoryError("invalid monitor snapshot schema")
+     if report["schema_version"] != SCHEMA_VERSION:
+@@ -145,8 +159,10 @@ def read_history(path, *, lab_generation, worker_generation, after_sequence=None
+     if type(report["expires_monotonic_ns"]) is not int or report["expires_monotonic_ns"] != expires:
+         raise HistoryError("invalid snapshot expiry")
+     checked_at = clock_sample()
+-    if checked_at[0] >= expires or not clocks_agree(now, checked_at):
+-        raise HistoryError("monitor snapshot expired or clock changed")
++    if checked_at[0] >= expires:
++        raise HistoryUnavailable("monitor snapshot expired")
++    if not clocks_agree(now, checked_at):
++        raise HistoryError("monitor clock changed")
+     return HistorySnapshot(
+         lab_generation, worker_generation, first, last, evicted, expires,
+         tuple(map(MappingProxyType, entries)), tuple(map(MappingProxyType, expected)),
+diff --git a/monitoring/live_monitor.py b/monitoring/live_monitor.py
+index dfbce6c..c677a41 100644
+--- a/monitoring/live_monitor.py
++++ b/monitoring/live_monitor.py
+@@ -13,6 +13,7 @@ from uuid import uuid4
+ 
+ from comparison.probes import HTTP, listener_ready
+ from monitoring.live_history import HISTORY_CAPACITY, SCHEMA_VERSION, publish_snapshot
++from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE
+ from monitoring.live_probe import (
+     ADDRESSES, MAX_AGE_NS, MAX_FRAME, PIPE_BACKPRESSURE_EXIT, PORTS, PROBES,
+     clock_sample, completion, decode,
+@@ -75,9 +76,10 @@ def wait_for_processes(processes):
+ 
+ 
+ class LiveMonitor:
+-    def __init__(self, lab, lab_generation):
++    def __init__(self, lab, lab_generation, share=None):
+         self.lab = lab
+         self.lab_generation = lab_generation
++        self.share = share
+         self.worker_generation = uuid4().hex
+         self.listeners = []
+         self.worker = None
+@@ -107,7 +109,11 @@ class LiveMonitor:
+                 raise ValueError("live monitoring requires the approved overlapping addresses")
+ 
+         directory = Path(tempfile.mkdtemp(prefix="monitoring-", dir=self.lab.temp))
+-        self.path = directory / "status.json"
++        self.path = (self.share or directory) / STATUS_FILE
++        if self.share is not None:
++            publish_snapshot(self.share / SESSION_FILE, {
++                "lab_generation": self.lab_generation, "worker_generation": self.worker_generation,
++            }, shared_gid=READER_GID)
+         self.namespace_pids = {name: self.lab.nodes[name].pid for name in ("a1", "a2", "b1", "b2")}
+         self.start_listeners(directory)
+         self.stream = ObservationStream(self.lab_generation, self.worker_generation, clock_sample())
+@@ -157,7 +163,7 @@ class LiveMonitor:
+             "observations": list(self.stream.latest.values()) if available else [],
+             "history": self.stream.history(status),
+         }
+-        publish_snapshot(self.path, report)
++        publish_snapshot(self.path, report, shared_gid=READER_GID if self.share is not None else None)
+ 
+     def collect(self):
+         reason = "collector_error"

@@ -1,0 +1,435 @@
+{
+  "": [],
+  "IPv4 round-trip time": [
+    [
+      {
+        "metric": {
+          "__name__": "teras_probe_rtt_milliseconds",
+          "address": "10.3.1.20",
+          "environment": "live",
+          "family": "ipv4",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.082,
+          "1.25"
+        ]
+      }
+    ]
+  ],
+  "IPv6 round-trip time": [
+    [
+      {
+        "metric": {
+          "__name__": "teras_probe_rtt_milliseconds",
+          "address": "fd00:4903:1::20",
+          "environment": "live",
+          "family": "ipv6",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.094,
+          "1.25"
+        ]
+      }
+    ]
+  ],
+  "TCP 8080 · service": [
+    [
+      {
+        "metric": {},
+        "value": [
+          1797558121.105,
+          "1"
+        ]
+      }
+    ]
+  ],
+  "TCP 8081 · policy": [
+    [
+      {
+        "metric": {},
+        "value": [
+          1797558121.116,
+          "1"
+        ]
+      }
+    ]
+  ],
+  "ICMP round-trip time": [
+    [
+      {
+        "metric": {
+          "__name__": "teras_probe_rtt_milliseconds",
+          "address": "10.3.1.20",
+          "environment": "live",
+          "family": "ipv4",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.127,
+          "1.25"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras_probe_rtt_milliseconds",
+          "address": "fd00:4903:1::20",
+          "environment": "live",
+          "family": "ipv6",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.127,
+          "1.25"
+        ]
+      }
+    ]
+  ],
+  "Connectivity & policy": [
+    [
+      {
+        "metric": {
+          "check": "ICMP echo"
+        },
+        "value": [
+          1797558121.138,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "check": "TCP 8080 handshake"
+        },
+        "value": [
+          1797558121.138,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "check": "TCP 8080 service"
+        },
+        "value": [
+          1797558121.138,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "check": "TCP 8081 handshake"
+        },
+        "value": [
+          1797558121.138,
+          "40"
+        ]
+      },
+      {
+        "metric": {
+          "check": "TCP 8081 policy"
+        },
+        "value": [
+          1797558121.138,
+          "11"
+        ]
+      },
+      {
+        "metric": {
+          "check": "A2 identity"
+        },
+        "value": [
+          1797558121.138,
+          "21"
+        ]
+      }
+    ],
+    [
+      {
+        "metric": {
+          "check": "ICMP echo"
+        },
+        "value": [
+          1797558121.15,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "check": "TCP 8080 handshake"
+        },
+        "value": [
+          1797558121.15,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "check": "TCP 8080 service"
+        },
+        "value": [
+          1797558121.15,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "check": "TCP 8081 handshake"
+        },
+        "value": [
+          1797558121.15,
+          "40"
+        ]
+      },
+      {
+        "metric": {
+          "check": "TCP 8081 policy"
+        },
+        "value": [
+          1797558121.15,
+          "11"
+        ]
+      },
+      {
+        "metric": {
+          "check": "A2 identity"
+        },
+        "value": [
+          1797558121.15,
+          "21"
+        ]
+      }
+    ]
+  ],
+  "Observation age": [
+    [
+      {
+        "metric": {
+          "__name__": "teras_live_observation_age_seconds",
+          "address": "10.3.1.20",
+          "environment": "live",
+          "family": "ipv4",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "probe": "icmp",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.161,
+          "2.610977119"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras_live_observation_age_seconds",
+          "address": "10.3.1.20",
+          "environment": "live",
+          "family": "ipv4",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "port": "8080",
+          "probe": "tcp",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.161,
+          "2.600977119"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras_live_observation_age_seconds",
+          "address": "10.3.1.20",
+          "environment": "live",
+          "family": "ipv4",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "port": "8081",
+          "probe": "tcp",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.161,
+          "2.590977119"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras_live_observation_age_seconds",
+          "address": "fd00:4903:1::20",
+          "environment": "live",
+          "family": "ipv6",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "probe": "icmp",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.161,
+          "2.580977119"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras_live_observation_age_seconds",
+          "address": "fd00:4903:1::20",
+          "environment": "live",
+          "family": "ipv6",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "port": "8080",
+          "probe": "tcp",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.161,
+          "2.570977119"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras_live_observation_age_seconds",
+          "address": "fd00:4903:1::20",
+          "environment": "live",
+          "family": "ipv6",
+          "instance": "exporter:9108",
+          "job": "teras-live",
+          "port": "8081",
+          "probe": "tcp",
+          "source": "a1",
+          "target": "a2",
+          "tenant": "startup"
+        },
+        "value": [
+          1797558121.161,
+          "2.560977119"
+        ]
+      }
+    ]
+  ],
+  "Monitoring pipeline": [
+    [
+      {
+        "metric": {
+          "__name__": "teras_live_mode",
+          "environment": "live",
+          "instance": "exporter:9108",
+          "job": "teras-live"
+        },
+        "value": [
+          1797558121.171,
+          "1"
+        ]
+      }
+    ],
+    [
+      {
+        "metric": {
+          "__name__": "teras_live_collector_up",
+          "environment": "live",
+          "instance": "exporter:9108",
+          "job": "teras-live"
+        },
+        "value": [
+          1797558121.182,
+          "1"
+        ]
+      }
+    ],
+    [
+      {
+        "metric": {
+          "__name__": "teras_live_worker_up",
+          "environment": "live",
+          "instance": "exporter:9108",
+          "job": "teras-live"
+        },
+        "value": [
+          1797558121.192,
+          "1"
+        ]
+      }
+    ],
+    [
+      {
+        "metric": {
+          "__name__": "teras_live_listeners_up",
+          "environment": "live",
+          "instance": "exporter:9108",
+          "job": "teras-live"
+        },
+        "value": [
+          1797558121.203,
+          "1"
+        ]
+      }
+    ],
+    [
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "exporter:9108",
+          "job": "teras-live"
+        },
+        "value": [
+          1797558121.213,
+          "1"
+        ]
+      }
+    ]
+  ],
+  "Probe history": [
+    [
+      {
+        "metric": {
+          "__name__": "teras_live_history_valid",
+          "environment": "live",
+          "instance": "exporter:9108",
+          "job": "teras-live"
+        },
+        "value": [
+          1797558121.223,
+          "1"
+        ]
+      }
+    ],
+    [
+      {
+        "metric": {
+          "environment": "live",
+          "instance": "exporter:9108",
+          "job": "teras-live"
+        },
+        "value": [
+          1797558121.232,
+          "50"
+        ]
+      }
+    ]
+  ]
+}

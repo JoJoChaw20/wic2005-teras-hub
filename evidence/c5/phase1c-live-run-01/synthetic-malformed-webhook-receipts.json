@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-12-18T00:59:58.389933+00:00",
+    "environment": "live",
+    "operation_id": "43c5c6f39aae4b00a1e3128ea749a83b",
+    "event": "alert",
+    "reason": "webhook_firing"
+  },
+  {
+    "timestamp": "2026-12-18T01:00:28.381370+00:00",
+    "environment": "live",
+    "operation_id": "94d6c67c42d94ed2addfd86d7d91444e",
+    "event": "alert",
+    "reason": "webhook_resolved"
+  }
+]

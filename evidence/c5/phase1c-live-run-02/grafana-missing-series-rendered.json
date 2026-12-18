@@ -1,0 +1,30 @@
+{
+  "panel": {
+    "text": "History validation and utilization\nUnavailable",
+    "entries": [
+      {
+        "text": "History validation and utilization",
+        "color": "rgb(204, 204, 220)"
+      },
+      {
+        "text": "Unavailable",
+        "color": "rgb(128, 128, 128)"
+      }
+    ]
+  },
+  "dashboard": {
+    "text": "Skip to main content\nGrafana\n\nBookmarks\n\nStarred\n\nDashboards\n\nExplore\n\nDrilldown\n\nAssistant\n\nAlerting\n\nConnections\n\nAdministration\n\nDashboards\nTeras Hub C5 Live Monitoring\nSearch...\nctrl+k\nLast 5 minutes\nRefresh\n5s\nMake editable\nLive monitoring and process health\nNo data\nExporter scrape\nDegraded\nHistory validation and utilization\nUnavailable\nICMP reachability\nNo data\nTCP 8080 service\nNo data\nTCP 8081 policy behavior\nNo data\nVerified endpoint identity\nNo data\nObservation freshness\nNo data\nICMP RTT\nipv4\nipv6\nObservation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp",
+    "headers": [
+      "Live monitoring and process health\nNo data",
+      "Exporter scrape\nDegraded",
+      "History validation and utilization\nUnavailable",
+      "ICMP reachability\nNo data",
+      "TCP 8080 service\nNo data",
+      "TCP 8081 policy behavior\nNo data",
+      "Verified endpoint identity\nNo data",
+      "Observation freshness\nNo data",
+      "ICMP RTT\nipv4\nipv6",
+      "Observation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp"
+    ]
+  }
+}

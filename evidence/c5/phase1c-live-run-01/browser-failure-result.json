@@ -1,0 +1,4 @@
+{
+  "returncode": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Downloads\\wic2005-teras-hub-git\\evidence\\c5\\phase1c-live-run-01\\browser.py\", line 113, in <module>\n    capture(sys.argv[1])\n    ~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Downloads\\wic2005-teras-hub-git\\evidence\\c5\\phase1c-live-run-01\\browser.py\", line 80, in capture\n    wait_js(\"document.querySelectorAll('canvas, [data-testid^=Panel]').length >= 3\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Downloads\\wic2005-teras-hub-git\\evidence\\c5\\phase1c-live-run-01\\browser.py\", line 64, in wait_js\n    raise AssertionError(\"Browser page did not reach expected state\")\nAssertionError: Browser page did not reach expected state\n"
+}

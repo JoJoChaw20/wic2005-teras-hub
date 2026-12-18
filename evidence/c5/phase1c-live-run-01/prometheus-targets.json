@@ -1,0 +1,34 @@
+{
+  "status": "success",
+  "data": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "exporter:9108",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "3s",
+          "job": "teras-live"
+        },
+        "labels": {
+          "instance": "exporter:9108",
+          "job": "teras-live"
+        },
+        "scrapePool": "teras-live",
+        "scrapeUrl": "http://exporter:9108/metrics",
+        "globalUrl": "http://exporter:9108/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-18T00:54:54.324171694Z",
+        "lastScrapeDuration": 0.013382204,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "3s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "teras-live": 0
+    }
+  }
+}

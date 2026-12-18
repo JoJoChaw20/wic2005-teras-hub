@@ -1,0 +1,42 @@
+{
+  "panel": {
+    "text": "History validation and utilization\nHistory validity\nInvalid\nRetained capacity\nUnavailable",
+    "entries": [
+      {
+        "text": "History validation and utilization",
+        "color": "rgb(204, 204, 220)"
+      },
+      {
+        "text": "History validity",
+        "color": "rgb(204, 204, 220)"
+      },
+      {
+        "text": "Invalid",
+        "color": "rgb(242, 73, 92)"
+      },
+      {
+        "text": "Retained capacity",
+        "color": "rgb(204, 204, 220)"
+      },
+      {
+        "text": "Unavailable",
+        "color": "rgb(128, 128, 128)"
+      }
+    ]
+  },
+  "dashboard": {
+    "text": "Skip to main content\nGrafana\n\nBookmarks\n\nStarred\n\nDashboards\n\nExplore\n\nDrilldown\n\nAssistant\n\nAlerting\n\nConnections\n\nAdministration\n\nDashboards\nTeras Hub C5 Live Monitoring\nSearch...\nctrl+k\nLast 5 minutes\nRefresh\n5s\nMake editable\nLive monitoring and process health\nLive mode\nHealthy\nCollector data\nDegraded\nA1 worker\nUnknown\nA2/B2 listeners\nUnknown\nExporter scrape\nHealthy\nHistory validation and utilization\nHistory validity\nInvalid\nRetained capacity\nUnavailable\nICMP reachability\nipv4\nUnknown\nipv6\nUnknown\nTCP 8080 service\nipv4\nUnknown\nipv6\nUnknown\nTCP 8081 policy behavior\nipv4\nInconclusive\nipv6\nInconclusive\nVerified endpoint identity\nipv4\nUnknown\nipv6\nUnknown\nObservation freshness\nipv4 icmp\nStale / unavailable\nipv4 tcp 8080\nStale / unavailable\nipv4 tcp 8081\nStale / unavailable\nipv6 icmp\nStale / unavailable\nipv6 tcp 8080\nStale / unavailable\nipv6 tcp 8081\nStale / unavailable\nICMP RTT\nipv4\nipv6\nObservation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp",
+    "headers": [
+      "Live monitoring and process health\nLive mode\nHealthy\nCollector data\nDegraded\nA1 worker\nUnknown\nA2/B2 listeners\nUnknown",
+      "Exporter scrape\nHealthy",
+      "History validation and utilization\nHistory validity\nInvalid\nRetained capacity\nUnavailable",
+      "ICMP reachability\nipv4\nUnknown\nipv6\nUnknown",
+      "TCP 8080 service\nipv4\nUnknown\nipv6\nUnknown",
+      "TCP 8081 policy behavior\nipv4\nInconclusive\nipv6\nInconclusive",
+      "Verified endpoint identity\nipv4\nUnknown\nipv6\nUnknown",
+      "Observation freshness\nipv4 icmp\nStale / unavailable\nipv4 tcp 8080\nStale / unavailable\nipv4 tcp 8081\nStale / unavailable\nipv6 icmp\nStale / unavailable\nipv6 tcp 8080\nStale / unavailable\nipv6 tcp 8081\nStale / unavailable",
+      "ICMP RTT\nipv4\nipv6",
+      "Observation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp"
+    ]
+  }
+}

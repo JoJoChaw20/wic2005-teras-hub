@@ -1,0 +1,3065 @@
+{
+  "matching_pairs": [
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555159.334,
+        "1797555158.3941724"
+      ],
+      "second_scrape": [
+        1797555164.332,
+        "1797555158.3941724"
+      ],
+      "scrape_delta_seconds": 4.997999906539917
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555189.332,
+        "1797555188.5156038"
+      ],
+      "second_scrape": [
+        1797555194.33,
+        "1797555188.5156038"
+      ],
+      "scrape_delta_seconds": 4.997999906539917
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555219.33,
+        "1797555218.6397407"
+      ],
+      "second_scrape": [
+        1797555224.327,
+        "1797555218.6397407"
+      ],
+      "scrape_delta_seconds": 4.996999979019165
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555249.328,
+        "1797555248.7718356"
+      ],
+      "second_scrape": [
+        1797555254.325,
+        "1797555248.7718356"
+      ],
+      "scrape_delta_seconds": 4.996999979019165
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555279.325,
+        "1797555278.8997514"
+      ],
+      "second_scrape": [
+        1797555284.323,
+        "1797555278.8997514"
+      ],
+      "scrape_delta_seconds": 4.997999906539917
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555309.323,
+        "1797555309.0462868"
+      ],
+      "second_scrape": [
+        1797555314.321,
+        "1797555309.0462868"
+      ],
+      "scrape_delta_seconds": 4.998000144958496
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555339.321,
+        "1797555339.1907926"
+      ],
+      "second_scrape": [
+        1797555344.319,
+        "1797555339.1907926"
+      ],
+      "scrape_delta_seconds": 4.997999906539917
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555364.319,
+        "1797555363.3128393"
+      ],
+      "second_scrape": [
+        1797555369.319,
+        "1797555363.3128393"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555489.309,
+        "1797555489.1567008"
+      ],
+      "second_scrape": [
+        1797555494.306,
+        "1797555489.1567008"
+      ],
+      "scrape_delta_seconds": 4.996999979019165
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555149.336,
+        "1797555148.3533356"
+      ],
+      "second_scrape": [
+        1797555154.334,
+        "1797555148.3533356"
+      ],
+      "scrape_delta_seconds": 4.998000144958496
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555179.332,
+        "1797555178.4752138"
+      ],
+      "second_scrape": [
+        1797555184.332,
+        "1797555178.4752138"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555209.33,
+        "1797555208.5977504"
+      ],
+      "second_scrape": [
+        1797555214.33,
+        "1797555208.5977504"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555239.327,
+        "1797555238.7261379"
+      ],
+      "second_scrape": [
+        1797555244.327,
+        "1797555238.7261379"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555269.326,
+        "1797555268.8420932"
+      ],
+      "second_scrape": [
+        1797555274.326,
+        "1797555268.8420932"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555299.323,
+        "1797555298.990351"
+      ],
+      "second_scrape": [
+        1797555304.324,
+        "1797555298.990351"
+      ],
+      "scrape_delta_seconds": 5.000999927520752
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555329.321,
+        "1797555329.1369722"
+      ],
+      "second_scrape": [
+        1797555334.321,
+        "1797555329.1369722"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555359.319,
+        "1797555359.2857275"
+      ],
+      "second_scrape": [
+        1797555364.319,
+        "1797555359.2857275"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555159.334,
+        "1797555158.3921552"
+      ],
+      "second_scrape": [
+        1797555164.332,
+        "1797555158.3921552"
+      ],
+      "scrape_delta_seconds": 4.997999906539917
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555189.332,
+        "1797555188.5134504"
+      ],
+      "second_scrape": [
+        1797555194.33,
+        "1797555188.5134504"
+      ],
+      "scrape_delta_seconds": 4.997999906539917
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555219.33,
+        "1797555218.6369295"
+      ],
+      "second_scrape": [
+        1797555224.327,
+        "1797555218.6369295"
+      ],
+      "scrape_delta_seconds": 4.996999979019165
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555249.328,
+        "1797555248.770202"
+      ],
+      "second_scrape": [
+        1797555254.325,
+        "1797555248.770202"
+      ],
+      "scrape_delta_seconds": 4.996999979019165
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555279.325,
+        "1797555278.896221"
+      ],
+      "second_scrape": [
+        1797555284.323,
+        "1797555278.896221"
+      ],
+      "scrape_delta_seconds": 4.997999906539917
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555309.323,
+        "1797555309.0409439"
+      ],
+      "second_scrape": [
+        1797555314.321,
+        "1797555309.0409439"
+      ],
+      "scrape_delta_seconds": 4.998000144958496
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555339.321,
+        "1797555339.186465"
+      ],
+      "second_scrape": [
+        1797555344.319,
+        "1797555339.186465"
+      ],
+      "scrape_delta_seconds": 4.997999906539917
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555364.319,
+        "1797555363.3094075"
+      ],
+      "second_scrape": [
+        1797555369.319,
+        "1797555363.3094075"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555489.309,
+        "1797555489.1536207"
+      ],
+      "second_scrape": [
+        1797555494.306,
+        "1797555489.1536207"
+      ],
+      "scrape_delta_seconds": 4.996999979019165
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555149.336,
+        "1797555148.365445"
+      ],
+      "second_scrape": [
+        1797555154.334,
+        "1797555148.365445"
+      ],
+      "scrape_delta_seconds": 4.998000144958496
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555179.332,
+        "1797555178.4827733"
+      ],
+      "second_scrape": [
+        1797555184.332,
+        "1797555178.4827733"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555209.33,
+        "1797555208.6038492"
+      ],
+      "second_scrape": [
+        1797555214.33,
+        "1797555208.6038492"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555239.327,
+        "1797555238.7365024"
+      ],
+      "second_scrape": [
+        1797555244.327,
+        "1797555238.7365024"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555269.326,
+        "1797555268.8574734"
+      ],
+      "second_scrape": [
+        1797555274.326,
+        "1797555268.8574734"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555299.323,
+        "1797555298.9977539"
+      ],
+      "second_scrape": [
+        1797555304.324,
+        "1797555298.9977539"
+      ],
+      "scrape_delta_seconds": 5.000999927520752
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555329.321,
+        "1797555329.1428792"
+      ],
+      "second_scrape": [
+        1797555334.321,
+        "1797555329.1428792"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555359.319,
+        "1797555359.295847"
+      ],
+      "second_scrape": [
+        1797555364.319,
+        "1797555359.295847"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555139.334,
+        "1797555138.3207786"
+      ],
+      "second_scrape": [
+        1797555144.336,
+        "1797555138.3207786"
+      ],
+      "scrape_delta_seconds": 5.001999855041504
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555169.332,
+        "1797555168.4354315"
+      ],
+      "second_scrape": [
+        1797555174.332,
+        "1797555168.4354315"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555199.33,
+        "1797555198.5573726"
+      ],
+      "second_scrape": [
+        1797555204.33,
+        "1797555198.5573726"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555229.327,
+        "1797555228.6809726"
+      ],
+      "second_scrape": [
+        1797555234.327,
+        "1797555228.6809726"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555259.326,
+        "1797555258.8087745"
+      ],
+      "second_scrape": [
+        1797555264.325,
+        "1797555258.8087745"
+      ],
+      "scrape_delta_seconds": 4.999000072479248
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555289.323,
+        "1797555288.943606"
+      ],
+      "second_scrape": [
+        1797555294.324,
+        "1797555288.943606"
+      ],
+      "scrape_delta_seconds": 5.000999927520752
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555319.321,
+        "1797555319.1013672"
+      ],
+      "second_scrape": [
+        1797555324.321,
+        "1797555319.1013672"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555349.319,
+        "1797555349.2360797"
+      ],
+      "second_scrape": [
+        1797555354.319,
+        "1797555349.2360797"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555374.317,
+        "1797555373.3508036"
+      ],
+      "second_scrape": [
+        1797555379.317,
+        "1797555373.3508036"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555149.336,
+        "1797555148.362983"
+      ],
+      "second_scrape": [
+        1797555154.334,
+        "1797555148.362983"
+      ],
+      "scrape_delta_seconds": 4.998000144958496
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555179.332,
+        "1797555178.478907"
+      ],
+      "second_scrape": [
+        1797555184.332,
+        "1797555178.478907"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555209.33,
+        "1797555208.602011"
+      ],
+      "second_scrape": [
+        1797555214.33,
+        "1797555208.602011"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555239.327,
+        "1797555238.7331533"
+      ],
+      "second_scrape": [
+        1797555244.327,
+        "1797555238.7331533"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555269.326,
+        "1797555268.8534439"
+      ],
+      "second_scrape": [
+        1797555274.326,
+        "1797555268.8534439"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555299.323,
+        "1797555298.9948943"
+      ],
+      "second_scrape": [
+        1797555304.324,
+        "1797555298.9948943"
+      ],
+      "scrape_delta_seconds": 5.000999927520752
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555329.321,
+        "1797555329.1407423"
+      ],
+      "second_scrape": [
+        1797555334.321,
+        "1797555329.1407423"
+      ],
+      "scrape_delta_seconds": 5.0
+    },
+    {
+      "labels": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "first_scrape": [
+        1797555359.319,
+        "1797555359.2925832"
+      ],
+      "second_scrape": [
+        1797555364.319,
+        "1797555359.2925832"
+      ],
+      "scrape_delta_seconds": 5.0
+    }
+  ],
+  "raw_prometheus_series": [
+    {
+      "metric": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "values": [
+        [
+          1797555139.334,
+          "1797555134.3112273"
+        ],
+        [
+          1797555144.336,
+          "1797555140.3253403"
+        ],
+        [
+          1797555149.336,
+          "1797555146.3503835"
+        ],
+        [
+          1797555154.334,
+          "1797555152.3768537"
+        ],
+        [
+          1797555159.334,
+          "1797555158.3941724"
+        ],
+        [
+          1797555164.332,
+          "1797555158.3941724"
+        ],
+        [
+          1797555169.332,
+          "1797555164.4165561"
+        ],
+        [
+          1797555174.332,
+          "1797555170.4467585"
+        ],
+        [
+          1797555179.332,
+          "1797555176.4720469"
+        ],
+        [
+          1797555184.332,
+          "1797555182.494856"
+        ],
+        [
+          1797555189.332,
+          "1797555188.5156038"
+        ],
+        [
+          1797555194.33,
+          "1797555188.5156038"
+        ],
+        [
+          1797555199.33,
+          "1797555194.5403574"
+        ],
+        [
+          1797555204.33,
+          "1797555200.5711856"
+        ],
+        [
+          1797555209.33,
+          "1797555206.5950687"
+        ],
+        [
+          1797555214.33,
+          "1797555212.613101"
+        ],
+        [
+          1797555219.33,
+          "1797555218.6397407"
+        ],
+        [
+          1797555224.327,
+          "1797555218.6397407"
+        ],
+        [
+          1797555229.327,
+          "1797555224.6636631"
+        ],
+        [
+          1797555234.327,
+          "1797555230.693394"
+        ],
+        [
+          1797555239.327,
+          "1797555236.723228"
+        ],
+        [
+          1797555244.327,
+          "1797555242.7513072"
+        ],
+        [
+          1797555249.328,
+          "1797555248.7718356"
+        ],
+        [
+          1797555254.325,
+          "1797555248.7718356"
+        ],
+        [
+          1797555259.326,
+          "1797555254.795934"
+        ],
+        [
+          1797555264.325,
+          "1797555260.8152049"
+        ],
+        [
+          1797555269.326,
+          "1797555266.8392415"
+        ],
+        [
+          1797555274.326,
+          "1797555272.8724477"
+        ],
+        [
+          1797555279.325,
+          "1797555278.8997514"
+        ],
+        [
+          1797555284.323,
+          "1797555278.8997514"
+        ],
+        [
+          1797555289.323,
+          "1797555284.9255111"
+        ],
+        [
+          1797555294.324,
+          "1797555290.9550962"
+        ],
+        [
+          1797555299.323,
+          "1797555296.987675"
+        ],
+        [
+          1797555304.324,
+          "1797555303.0075002"
+        ],
+        [
+          1797555309.323,
+          "1797555309.0462868"
+        ],
+        [
+          1797555314.321,
+          "1797555309.0462868"
+        ],
+        [
+          1797555319.321,
+          "1797555315.0868795"
+        ],
+        [
+          1797555324.321,
+          "1797555321.1095686"
+        ],
+        [
+          1797555329.321,
+          "1797555327.1342618"
+        ],
+        [
+          1797555334.321,
+          "1797555333.1582873"
+        ],
+        [
+          1797555339.321,
+          "1797555339.1907926"
+        ],
+        [
+          1797555344.319,
+          "1797555339.1907926"
+        ],
+        [
+          1797555349.319,
+          "1797555345.2155435"
+        ],
+        [
+          1797555354.319,
+          "1797555351.2525768"
+        ],
+        [
+          1797555359.319,
+          "1797555357.2831824"
+        ],
+        [
+          1797555364.319,
+          "1797555363.3128393"
+        ],
+        [
+          1797555369.319,
+          "1797555363.3128393"
+        ],
+        [
+          1797555374.317,
+          "1797555369.334777"
+        ],
+        [
+          1797555379.317,
+          "1797555375.36196"
+        ],
+        [
+          1797555384.317,
+          "NaN"
+        ],
+        [
+          1797555389.317,
+          "NaN"
+        ],
+        [
+          1797555394.316,
+          "NaN"
+        ],
+        [
+          1797555399.317,
+          "NaN"
+        ],
+        [
+          1797555404.313,
+          "NaN"
+        ],
+        [
+          1797555409.313,
+          "NaN"
+        ],
+        [
+          1797555414.313,
+          "NaN"
+        ],
+        [
+          1797555419.313,
+          "NaN"
+        ],
+        [
+          1797555424.313,
+          "NaN"
+        ],
+        [
+          1797555429.313,
+          "NaN"
+        ],
+        [
+          1797555434.312,
+          "NaN"
+        ],
+        [
+          1797555439.312,
+          "NaN"
+        ],
+        [
+          1797555444.312,
+          "NaN"
+        ],
+        [
+          1797555449.312,
+          "NaN"
+        ],
+        [
+          1797555454.312,
+          "NaN"
+        ],
+        [
+          1797555459.312,
+          "NaN"
+        ],
+        [
+          1797555464.309,
+          "NaN"
+        ],
+        [
+          1797555469.309,
+          "NaN"
+        ],
+        [
+          1797555474.309,
+          "NaN"
+        ],
+        [
+          1797555479.309,
+          "NaN"
+        ],
+        [
+          1797555484.309,
+          "NaN"
+        ],
+        [
+          1797555489.309,
+          "1797555489.1567008"
+        ],
+        [
+          1797555494.306,
+          "1797555489.1567008"
+        ],
+        [
+          1797555499.306,
+          "1797555495.1734169"
+        ]
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "values": [
+        [
+          1797555139.334,
+          "1797555136.3136127"
+        ],
+        [
+          1797555144.336,
+          "1797555142.327968"
+        ],
+        [
+          1797555149.336,
+          "1797555148.3533356"
+        ],
+        [
+          1797555154.334,
+          "1797555148.3533356"
+        ],
+        [
+          1797555159.334,
+          "1797555154.3796792"
+        ],
+        [
+          1797555164.332,
+          "1797555160.3967998"
+        ],
+        [
+          1797555169.332,
+          "1797555166.4190993"
+        ],
+        [
+          1797555174.332,
+          "1797555172.4493358"
+        ],
+        [
+          1797555179.332,
+          "1797555178.4752138"
+        ],
+        [
+          1797555184.332,
+          "1797555178.4752138"
+        ],
+        [
+          1797555189.332,
+          "1797555184.4975019"
+        ],
+        [
+          1797555194.33,
+          "1797555190.5179608"
+        ],
+        [
+          1797555199.33,
+          "1797555196.5439317"
+        ],
+        [
+          1797555204.33,
+          "1797555202.573754"
+        ],
+        [
+          1797555209.33,
+          "1797555208.5977504"
+        ],
+        [
+          1797555214.33,
+          "1797555208.5977504"
+        ],
+        [
+          1797555219.33,
+          "1797555214.615489"
+        ],
+        [
+          1797555224.327,
+          "1797555220.6423244"
+        ],
+        [
+          1797555229.327,
+          "1797555226.6663847"
+        ],
+        [
+          1797555234.327,
+          "1797555232.696284"
+        ],
+        [
+          1797555239.327,
+          "1797555238.7261379"
+        ],
+        [
+          1797555244.327,
+          "1797555238.7261379"
+        ],
+        [
+          1797555249.328,
+          "1797555244.7538416"
+        ],
+        [
+          1797555254.325,
+          "1797555250.7747717"
+        ],
+        [
+          1797555259.326,
+          "1797555256.798681"
+        ],
+        [
+          1797555264.325,
+          "1797555262.8175466"
+        ],
+        [
+          1797555269.326,
+          "1797555268.8420932"
+        ],
+        [
+          1797555274.326,
+          "1797555268.8420932"
+        ],
+        [
+          1797555279.325,
+          "1797555274.8749952"
+        ],
+        [
+          1797555284.323,
+          "1797555280.9026086"
+        ],
+        [
+          1797555289.323,
+          "1797555286.9286199"
+        ],
+        [
+          1797555294.324,
+          "1797555292.9579065"
+        ],
+        [
+          1797555299.323,
+          "1797555298.990351"
+        ],
+        [
+          1797555304.324,
+          "1797555298.990351"
+        ],
+        [
+          1797555309.323,
+          "1797555305.0099454"
+        ],
+        [
+          1797555314.321,
+          "1797555311.048942"
+        ],
+        [
+          1797555319.321,
+          "1797555317.089362"
+        ],
+        [
+          1797555324.321,
+          "1797555323.1118011"
+        ],
+        [
+          1797555329.321,
+          "1797555329.1369722"
+        ],
+        [
+          1797555334.321,
+          "1797555329.1369722"
+        ],
+        [
+          1797555339.321,
+          "1797555335.1611042"
+        ],
+        [
+          1797555344.319,
+          "1797555341.1936893"
+        ],
+        [
+          1797555349.319,
+          "1797555347.2190988"
+        ],
+        [
+          1797555354.319,
+          "1797555353.255682"
+        ],
+        [
+          1797555359.319,
+          "1797555359.2857275"
+        ],
+        [
+          1797555364.319,
+          "1797555359.2857275"
+        ],
+        [
+          1797555369.319,
+          "1797555365.3156645"
+        ],
+        [
+          1797555374.317,
+          "1797555371.3373137"
+        ],
+        [
+          1797555379.317,
+          "1797555377.3650427"
+        ],
+        [
+          1797555384.317,
+          "NaN"
+        ],
+        [
+          1797555389.317,
+          "NaN"
+        ],
+        [
+          1797555394.316,
+          "NaN"
+        ],
+        [
+          1797555399.317,
+          "NaN"
+        ],
+        [
+          1797555404.313,
+          "NaN"
+        ],
+        [
+          1797555409.313,
+          "NaN"
+        ],
+        [
+          1797555414.313,
+          "NaN"
+        ],
+        [
+          1797555419.313,
+          "NaN"
+        ],
+        [
+          1797555424.313,
+          "NaN"
+        ],
+        [
+          1797555429.313,
+          "NaN"
+        ],
+        [
+          1797555434.312,
+          "NaN"
+        ],
+        [
+          1797555439.312,
+          "NaN"
+        ],
+        [
+          1797555444.312,
+          "NaN"
+        ],
+        [
+          1797555449.312,
+          "NaN"
+        ],
+        [
+          1797555454.312,
+          "NaN"
+        ],
+        [
+          1797555459.312,
+          "NaN"
+        ],
+        [
+          1797555464.309,
+          "NaN"
+        ],
+        [
+          1797555469.309,
+          "NaN"
+        ],
+        [
+          1797555474.309,
+          "NaN"
+        ],
+        [
+          1797555479.309,
+          "NaN"
+        ],
+        [
+          1797555484.309,
+          "NaN"
+        ],
+        [
+          1797555489.309,
+          "1797555485.139836"
+        ],
+        [
+          1797555494.306,
+          "1797555491.1593795"
+        ],
+        [
+          1797555499.306,
+          "1797555497.1761765"
+        ]
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "values": [
+        [
+          1797555139.334,
+          "1797555134.3099291"
+        ],
+        [
+          1797555144.336,
+          "1797555140.3242064"
+        ],
+        [
+          1797555149.336,
+          "1797555146.348319"
+        ],
+        [
+          1797555154.334,
+          "1797555152.373311"
+        ],
+        [
+          1797555159.334,
+          "1797555158.3921552"
+        ],
+        [
+          1797555164.332,
+          "1797555158.3921552"
+        ],
+        [
+          1797555169.332,
+          "1797555164.4143877"
+        ],
+        [
+          1797555174.332,
+          "1797555170.441848"
+        ],
+        [
+          1797555179.332,
+          "1797555176.4672794"
+        ],
+        [
+          1797555184.332,
+          "1797555182.4918792"
+        ],
+        [
+          1797555189.332,
+          "1797555188.5134504"
+        ],
+        [
+          1797555194.33,
+          "1797555188.5134504"
+        ],
+        [
+          1797555199.33,
+          "1797555194.5349305"
+        ],
+        [
+          1797555204.33,
+          "1797555200.5662823"
+        ],
+        [
+          1797555209.33,
+          "1797555206.5931382"
+        ],
+        [
+          1797555214.33,
+          "1797555212.6112623"
+        ],
+        [
+          1797555219.33,
+          "1797555218.6369295"
+        ],
+        [
+          1797555224.327,
+          "1797555218.6369295"
+        ],
+        [
+          1797555229.327,
+          "1797555224.6603107"
+        ],
+        [
+          1797555234.327,
+          "1797555230.690232"
+        ],
+        [
+          1797555239.327,
+          "1797555236.7189837"
+        ],
+        [
+          1797555244.327,
+          "1797555242.7478385"
+        ],
+        [
+          1797555249.328,
+          "1797555248.770202"
+        ],
+        [
+          1797555254.325,
+          "1797555248.770202"
+        ],
+        [
+          1797555259.326,
+          "1797555254.793698"
+        ],
+        [
+          1797555264.325,
+          "1797555260.8135478"
+        ],
+        [
+          1797555269.326,
+          "1797555266.8356683"
+        ],
+        [
+          1797555274.326,
+          "1797555272.8686574"
+        ],
+        [
+          1797555279.325,
+          "1797555278.896221"
+        ],
+        [
+          1797555284.323,
+          "1797555278.896221"
+        ],
+        [
+          1797555289.323,
+          "1797555284.9225664"
+        ],
+        [
+          1797555294.324,
+          "1797555290.951824"
+        ],
+        [
+          1797555299.323,
+          "1797555296.9842055"
+        ],
+        [
+          1797555304.324,
+          "1797555303.005423"
+        ],
+        [
+          1797555309.323,
+          "1797555309.0409439"
+        ],
+        [
+          1797555314.321,
+          "1797555309.0409439"
+        ],
+        [
+          1797555319.321,
+          "1797555315.0807676"
+        ],
+        [
+          1797555324.321,
+          "1797555321.107552"
+        ],
+        [
+          1797555329.321,
+          "1797555327.130491"
+        ],
+        [
+          1797555334.321,
+          "1797555333.1540172"
+        ],
+        [
+          1797555339.321,
+          "1797555339.186465"
+        ],
+        [
+          1797555344.319,
+          "1797555339.186465"
+        ],
+        [
+          1797555349.319,
+          "1797555345.2105203"
+        ],
+        [
+          1797555354.319,
+          "1797555351.24522"
+        ],
+        [
+          1797555359.319,
+          "1797555357.2793953"
+        ],
+        [
+          1797555364.319,
+          "1797555363.3094075"
+        ],
+        [
+          1797555369.319,
+          "1797555363.3094075"
+        ],
+        [
+          1797555374.317,
+          "1797555369.3335352"
+        ],
+        [
+          1797555379.317,
+          "1797555375.3564994"
+        ],
+        [
+          1797555384.317,
+          "NaN"
+        ],
+        [
+          1797555389.317,
+          "NaN"
+        ],
+        [
+          1797555394.316,
+          "NaN"
+        ],
+        [
+          1797555399.317,
+          "NaN"
+        ],
+        [
+          1797555404.313,
+          "NaN"
+        ],
+        [
+          1797555409.313,
+          "NaN"
+        ],
+        [
+          1797555414.313,
+          "NaN"
+        ],
+        [
+          1797555419.313,
+          "NaN"
+        ],
+        [
+          1797555424.313,
+          "NaN"
+        ],
+        [
+          1797555429.313,
+          "NaN"
+        ],
+        [
+          1797555434.312,
+          "NaN"
+        ],
+        [
+          1797555439.312,
+          "NaN"
+        ],
+        [
+          1797555444.312,
+          "NaN"
+        ],
+        [
+          1797555449.312,
+          "NaN"
+        ],
+        [
+          1797555454.312,
+          "NaN"
+        ],
+        [
+          1797555459.312,
+          "NaN"
+        ],
+        [
+          1797555464.309,
+          "NaN"
+        ],
+        [
+          1797555469.309,
+          "NaN"
+        ],
+        [
+          1797555474.309,
+          "NaN"
+        ],
+        [
+          1797555479.309,
+          "NaN"
+        ],
+        [
+          1797555484.309,
+          "NaN"
+        ],
+        [
+          1797555489.309,
+          "1797555489.1536207"
+        ],
+        [
+          1797555494.306,
+          "1797555489.1536207"
+        ],
+        [
+          1797555499.306,
+          "1797555495.169433"
+        ]
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "values": [
+        [
+          1797555139.334,
+          "1797555136.3186133"
+        ],
+        [
+          1797555144.336,
+          "1797555142.3401542"
+        ],
+        [
+          1797555149.336,
+          "1797555148.365445"
+        ],
+        [
+          1797555154.334,
+          "1797555148.365445"
+        ],
+        [
+          1797555159.334,
+          "1797555154.3856628"
+        ],
+        [
+          1797555164.332,
+          "1797555160.4059906"
+        ],
+        [
+          1797555169.332,
+          "1797555166.4329784"
+        ],
+        [
+          1797555174.332,
+          "1797555172.456261"
+        ],
+        [
+          1797555179.332,
+          "1797555178.4827733"
+        ],
+        [
+          1797555184.332,
+          "1797555178.4827733"
+        ],
+        [
+          1797555189.332,
+          "1797555184.506594"
+        ],
+        [
+          1797555194.33,
+          "1797555190.5259018"
+        ],
+        [
+          1797555199.33,
+          "1797555196.554774"
+        ],
+        [
+          1797555204.33,
+          "1797555202.5858133"
+        ],
+        [
+          1797555209.33,
+          "1797555208.6038492"
+        ],
+        [
+          1797555214.33,
+          "1797555208.6038492"
+        ],
+        [
+          1797555219.33,
+          "1797555214.6278203"
+        ],
+        [
+          1797555224.327,
+          "1797555220.6539216"
+        ],
+        [
+          1797555229.327,
+          "1797555226.6771514"
+        ],
+        [
+          1797555234.327,
+          "1797555232.7089596"
+        ],
+        [
+          1797555239.327,
+          "1797555238.7365024"
+        ],
+        [
+          1797555244.327,
+          "1797555238.7365024"
+        ],
+        [
+          1797555249.328,
+          "1797555244.7615948"
+        ],
+        [
+          1797555254.325,
+          "1797555250.7860327"
+        ],
+        [
+          1797555259.326,
+          "1797555256.806378"
+        ],
+        [
+          1797555264.325,
+          "1797555262.8235173"
+        ],
+        [
+          1797555269.326,
+          "1797555268.8574734"
+        ],
+        [
+          1797555274.326,
+          "1797555268.8574734"
+        ],
+        [
+          1797555279.325,
+          "1797555274.8868403"
+        ],
+        [
+          1797555284.323,
+          "1797555280.9154992"
+        ],
+        [
+          1797555289.323,
+          "1797555286.9408138"
+        ],
+        [
+          1797555294.324,
+          "1797555292.971174"
+        ],
+        [
+          1797555299.323,
+          "1797555298.9977539"
+        ],
+        [
+          1797555304.324,
+          "1797555298.9977539"
+        ],
+        [
+          1797555309.323,
+          "1797555305.025186"
+        ],
+        [
+          1797555314.321,
+          "1797555311.0627346"
+        ],
+        [
+          1797555319.321,
+          "1797555317.0986269"
+        ],
+        [
+          1797555324.321,
+          "1797555323.119723"
+        ],
+        [
+          1797555329.321,
+          "1797555329.1428792"
+        ],
+        [
+          1797555334.321,
+          "1797555329.1428792"
+        ],
+        [
+          1797555339.321,
+          "1797555335.1721141"
+        ],
+        [
+          1797555344.319,
+          "1797555341.202367"
+        ],
+        [
+          1797555349.319,
+          "1797555347.2325234"
+        ],
+        [
+          1797555354.319,
+          "1797555353.2694042"
+        ],
+        [
+          1797555359.319,
+          "1797555359.295847"
+        ],
+        [
+          1797555364.319,
+          "1797555359.295847"
+        ],
+        [
+          1797555369.319,
+          "1797555365.3268132"
+        ],
+        [
+          1797555374.317,
+          "1797555371.3498237"
+        ],
+        [
+          1797555379.317,
+          "1797555377.382727"
+        ],
+        [
+          1797555384.317,
+          "NaN"
+        ],
+        [
+          1797555389.317,
+          "NaN"
+        ],
+        [
+          1797555394.316,
+          "NaN"
+        ],
+        [
+          1797555399.317,
+          "NaN"
+        ],
+        [
+          1797555404.313,
+          "NaN"
+        ],
+        [
+          1797555409.313,
+          "NaN"
+        ],
+        [
+          1797555414.313,
+          "NaN"
+        ],
+        [
+          1797555419.313,
+          "NaN"
+        ],
+        [
+          1797555424.313,
+          "NaN"
+        ],
+        [
+          1797555429.313,
+          "NaN"
+        ],
+        [
+          1797555434.312,
+          "NaN"
+        ],
+        [
+          1797555439.312,
+          "NaN"
+        ],
+        [
+          1797555444.312,
+          "NaN"
+        ],
+        [
+          1797555449.312,
+          "NaN"
+        ],
+        [
+          1797555454.312,
+          "NaN"
+        ],
+        [
+          1797555459.312,
+          "NaN"
+        ],
+        [
+          1797555464.309,
+          "NaN"
+        ],
+        [
+          1797555469.309,
+          "NaN"
+        ],
+        [
+          1797555474.309,
+          "NaN"
+        ],
+        [
+          1797555479.309,
+          "NaN"
+        ],
+        [
+          1797555484.309,
+          "NaN"
+        ],
+        [
+          1797555489.309,
+          "1797555485.1486092"
+        ],
+        [
+          1797555494.306,
+          "1797555491.1659017"
+        ],
+        [
+          1797555499.306,
+          "1797555497.1835482"
+        ]
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8081",
+        "probe": "tcp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "values": [
+        [
+          1797555139.334,
+          "1797555138.3207786"
+        ],
+        [
+          1797555144.336,
+          "1797555138.3207786"
+        ],
+        [
+          1797555149.336,
+          "1797555144.3423734"
+        ],
+        [
+          1797555154.334,
+          "1797555150.3678913"
+        ],
+        [
+          1797555159.334,
+          "1797555156.3873386"
+        ],
+        [
+          1797555164.332,
+          "1797555162.4085143"
+        ],
+        [
+          1797555169.332,
+          "1797555168.4354315"
+        ],
+        [
+          1797555174.332,
+          "1797555168.4354315"
+        ],
+        [
+          1797555179.332,
+          "1797555174.4587572"
+        ],
+        [
+          1797555184.332,
+          "1797555180.485113"
+        ],
+        [
+          1797555189.332,
+          "1797555186.5092652"
+        ],
+        [
+          1797555194.33,
+          "1797555192.5284653"
+        ],
+        [
+          1797555199.33,
+          "1797555198.5573726"
+        ],
+        [
+          1797555204.33,
+          "1797555198.5573726"
+        ],
+        [
+          1797555209.33,
+          "1797555204.5880883"
+        ],
+        [
+          1797555214.33,
+          "1797555210.6065018"
+        ],
+        [
+          1797555219.33,
+          "1797555216.6307013"
+        ],
+        [
+          1797555224.327,
+          "1797555222.6561792"
+        ],
+        [
+          1797555229.327,
+          "1797555228.6809726"
+        ],
+        [
+          1797555234.327,
+          "1797555228.6809726"
+        ],
+        [
+          1797555239.327,
+          "1797555234.7115798"
+        ],
+        [
+          1797555244.327,
+          "1797555240.7393043"
+        ],
+        [
+          1797555249.328,
+          "1797555246.7645447"
+        ],
+        [
+          1797555254.325,
+          "1797555252.7867634"
+        ],
+        [
+          1797555259.326,
+          "1797555258.8087745"
+        ],
+        [
+          1797555264.325,
+          "1797555258.8087745"
+        ],
+        [
+          1797555269.326,
+          "1797555264.826153"
+        ],
+        [
+          1797555274.326,
+          "1797555270.8599486"
+        ],
+        [
+          1797555279.325,
+          "1797555276.8896492"
+        ],
+        [
+          1797555284.323,
+          "1797555282.9149203"
+        ],
+        [
+          1797555289.323,
+          "1797555288.943606"
+        ],
+        [
+          1797555294.324,
+          "1797555288.943606"
+        ],
+        [
+          1797555299.323,
+          "1797555294.9737337"
+        ],
+        [
+          1797555304.324,
+          "1797555301.0003498"
+        ],
+        [
+          1797555309.323,
+          "1797555307.028932"
+        ],
+        [
+          1797555314.321,
+          "1797555313.0635056"
+        ],
+        [
+          1797555319.321,
+          "1797555319.1013672"
+        ],
+        [
+          1797555324.321,
+          "1797555319.1013672"
+        ],
+        [
+          1797555329.321,
+          "1797555325.1223173"
+        ],
+        [
+          1797555334.321,
+          "1797555331.1455238"
+        ],
+        [
+          1797555339.321,
+          "1797555337.1748247"
+        ],
+        [
+          1797555344.319,
+          "1797555343.2023628"
+        ],
+        [
+          1797555349.319,
+          "1797555349.2360797"
+        ],
+        [
+          1797555354.319,
+          "1797555349.2360797"
+        ],
+        [
+          1797555359.319,
+          "1797555355.2719522"
+        ],
+        [
+          1797555364.319,
+          "1797555361.2981844"
+        ],
+        [
+          1797555369.319,
+          "1797555367.32939"
+        ],
+        [
+          1797555374.317,
+          "1797555373.3508036"
+        ],
+        [
+          1797555379.317,
+          "1797555373.3508036"
+        ],
+        [
+          1797555384.317,
+          "NaN"
+        ],
+        [
+          1797555389.317,
+          "NaN"
+        ],
+        [
+          1797555394.316,
+          "NaN"
+        ],
+        [
+          1797555399.317,
+          "NaN"
+        ],
+        [
+          1797555404.313,
+          "NaN"
+        ],
+        [
+          1797555409.313,
+          "NaN"
+        ],
+        [
+          1797555414.313,
+          "NaN"
+        ],
+        [
+          1797555419.313,
+          "NaN"
+        ],
+        [
+          1797555424.313,
+          "NaN"
+        ],
+        [
+          1797555429.313,
+          "NaN"
+        ],
+        [
+          1797555434.312,
+          "NaN"
+        ],
+        [
+          1797555439.312,
+          "NaN"
+        ],
+        [
+          1797555444.312,
+          "NaN"
+        ],
+        [
+          1797555449.312,
+          "NaN"
+        ],
+        [
+          1797555454.312,
+          "NaN"
+        ],
+        [
+          1797555459.312,
+          "NaN"
+        ],
+        [
+          1797555464.309,
+          "NaN"
+        ],
+        [
+          1797555469.309,
+          "NaN"
+        ],
+        [
+          1797555474.309,
+          "NaN"
+        ],
+        [
+          1797555479.309,
+          "NaN"
+        ],
+        [
+          1797555484.309,
+          "NaN"
+        ],
+        [
+          1797555489.309,
+          "1797555487.1509702"
+        ],
+        [
+          1797555494.306,
+          "1797555493.1654942"
+        ],
+        [
+          1797555499.306,
+          "1797555499.186093"
+        ]
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras_probe_result_timestamp_seconds",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "probe": "icmp",
+        "source": "a1",
+        "target": "a2",
+        "tenant": "startup"
+      },
+      "values": [
+        [
+          1797555139.334,
+          "1797555136.3174715"
+        ],
+        [
+          1797555144.336,
+          "1797555142.335639"
+        ],
+        [
+          1797555149.336,
+          "1797555148.362983"
+        ],
+        [
+          1797555154.334,
+          "1797555148.362983"
+        ],
+        [
+          1797555159.334,
+          "1797555154.383712"
+        ],
+        [
+          1797555164.332,
+          "1797555160.402884"
+        ],
+        [
+          1797555169.332,
+          "1797555166.4292629"
+        ],
+        [
+          1797555174.332,
+          "1797555172.4543188"
+        ],
+        [
+          1797555179.332,
+          "1797555178.478907"
+        ],
+        [
+          1797555184.332,
+          "1797555178.478907"
+        ],
+        [
+          1797555189.332,
+          "1797555184.503093"
+        ],
+        [
+          1797555194.33,
+          "1797555190.523082"
+        ],
+        [
+          1797555199.33,
+          "1797555196.5495667"
+        ],
+        [
+          1797555204.33,
+          "1797555202.581803"
+        ],
+        [
+          1797555209.33,
+          "1797555208.602011"
+        ],
+        [
+          1797555214.33,
+          "1797555208.602011"
+        ],
+        [
+          1797555219.33,
+          "1797555214.6239343"
+        ],
+        [
+          1797555224.327,
+          "1797555220.6511893"
+        ],
+        [
+          1797555229.327,
+          "1797555226.6729739"
+        ],
+        [
+          1797555234.327,
+          "1797555232.7043633"
+        ],
+        [
+          1797555239.327,
+          "1797555238.7331533"
+        ],
+        [
+          1797555244.327,
+          "1797555238.7331533"
+        ],
+        [
+          1797555249.328,
+          "1797555244.7583866"
+        ],
+        [
+          1797555254.325,
+          "1797555250.782123"
+        ],
+        [
+          1797555259.326,
+          "1797555256.8038883"
+        ],
+        [
+          1797555264.325,
+          "1797555262.8217347"
+        ],
+        [
+          1797555269.326,
+          "1797555268.8534439"
+        ],
+        [
+          1797555274.326,
+          "1797555268.8534439"
+        ],
+        [
+          1797555279.325,
+          "1797555274.881453"
+        ],
+        [
+          1797555284.323,
+          "1797555280.9114306"
+        ],
+        [
+          1797555289.323,
+          "1797555286.9375856"
+        ],
+        [
+          1797555294.324,
+          "1797555292.9665895"
+        ],
+        [
+          1797555299.323,
+          "1797555298.9948943"
+        ],
+        [
+          1797555304.324,
+          "1797555298.9948943"
+        ],
+        [
+          1797555309.323,
+          "1797555305.020581"
+        ],
+        [
+          1797555314.321,
+          "1797555311.0574374"
+        ],
+        [
+          1797555319.321,
+          "1797555317.0951996"
+        ],
+        [
+          1797555324.321,
+          "1797555323.116627"
+        ],
+        [
+          1797555329.321,
+          "1797555329.1407423"
+        ],
+        [
+          1797555334.321,
+          "1797555329.1407423"
+        ],
+        [
+          1797555339.321,
+          "1797555335.1683848"
+        ],
+        [
+          1797555344.319,
+          "1797555341.1989453"
+        ],
+        [
+          1797555349.319,
+          "1797555347.2273088"
+        ],
+        [
+          1797555354.319,
+          "1797555353.2636273"
+        ],
+        [
+          1797555359.319,
+          "1797555359.2925832"
+        ],
+        [
+          1797555364.319,
+          "1797555359.2925832"
+        ],
+        [
+          1797555369.319,
+          "1797555365.323046"
+        ],
+        [
+          1797555374.317,
+          "1797555371.34479"
+        ],
+        [
+          1797555379.317,
+          "1797555377.3736873"
+        ],
+        [
+          1797555384.317,
+          "NaN"
+        ],
+        [
+          1797555389.317,
+          "NaN"
+        ],
+        [
+          1797555394.316,
+          "NaN"
+        ],
+        [
+          1797555399.317,
+          "NaN"
+        ],
+        [
+          1797555404.313,
+          "NaN"
+        ],
+        [
+          1797555409.313,
+          "NaN"
+        ],
+        [
+          1797555414.313,
+          "NaN"
+        ],
+        [
+          1797555419.313,
+          "NaN"
+        ],
+        [
+          1797555424.313,
+          "NaN"
+        ],
+        [
+          1797555429.313,
+          "NaN"
+        ],
+        [
+          1797555434.312,
+          "NaN"
+        ],
+        [
+          1797555439.312,
+          "NaN"
+        ],
+        [
+          1797555444.312,
+          "NaN"
+        ],
+        [
+          1797555449.312,
+          "NaN"
+        ],
+        [
+          1797555454.312,
+          "NaN"
+        ],
+        [
+          1797555459.312,
+          "NaN"
+        ],
+        [
+          1797555464.309,
+          "NaN"
+        ],
+        [
+          1797555469.309,
+          "NaN"
+        ],
+        [
+          1797555474.309,
+          "NaN"
+        ],
+        [
+          1797555479.309,
+          "NaN"
+        ],
+        [
+          1797555484.309,
+          "NaN"
+        ],
+        [
+          1797555489.309,
+          "1797555485.1456234"
+        ],
+        [
+          1797555494.306,
+          "1797555491.1639638"
+        ],
+        [
+          1797555499.306,
+          "1797555497.1813061"
+        ]
+      ]
+    }
+  ]
+}

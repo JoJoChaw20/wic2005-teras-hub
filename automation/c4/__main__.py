@@ -13,7 +13,7 @@ import secrets
 import signal
 import sys
 import time
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 from pathlib import Path
 
 from automation.c4.runtime import CATALOG, Runtime, save, versions
@@ -84,10 +84,25 @@ def serve(args, parser):
         extra[name] = Path(path).resolve()
     if args.monitor and (not args.build or "baseline" in extra or args.inject_failure):
         parser.error("--monitor requires --build with the built-in baseline and no test fault")
+    share = nullcontext()
+    if args.monitor_share is not None:
+        if not args.monitor:
+            parser.error("--monitor-share requires --monitor")
+        from monitoring.live_share import snapshot_share
+        share = snapshot_share(args.monitor_share)
     args.audit_log.parent.mkdir(parents=True, exist_ok=True)
     audit = Audit(args.audit_log)
     runtime = Runtime(extra, fail_kind=args.inject_failure, store=args.store)
     signal.signal(signal.SIGTERM, terminate)
+    try:
+        with share:
+            serve_runtime(args, runtime, auth, audit, ChangeServer)
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+def serve_runtime(args, runtime, auth, audit, server_type):
     try:
         runtime.start()
         if args.build:
@@ -95,9 +110,9 @@ def serve(args, parser):
         with ExitStack() as lifecycle:
             if args.monitor:
                 from monitoring.live_monitor import LiveMonitor
-                monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation))
+                monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation, args.monitor_share))
                 print(f"C5 monitoring status: {monitor.path}", flush=True)
-            server = lifecycle.enter_context(ChangeServer(args.bind, args.port, auth, runtime.engine, audit))
+            server = lifecycle.enter_context(server_type(args.bind, args.port, auth, runtime.engine, audit))
             audit.record("c4_service_started")
             print(f"C4 listening on [{args.bind}]:{server.server_port}"
                   f"{' (TEST FAULT ' + args.inject_failure + ')' if args.inject_failure else ''}",
@@ -108,11 +123,8 @@ def serve(args, parser):
                 pass
             finally:
                 audit.record("c4_service_stopped")
-    except KeyboardInterrupt:
-        pass
     finally:
         runtime.close()
-    return 0
 
 
 def main():
@@ -127,6 +139,7 @@ def main():
     p.add_argument("--port", type=int, default=8767)
     p.add_argument("--build", action="store_true", help="apply the baseline before serving")
     p.add_argument("--monitor", action="store_true", help="start namespace monitoring after --build")
+    p.add_argument("--monitor-share", type=Path, help="dedicated shared snapshot directory for the live exporter")
     p.add_argument("--intent", action="append", default=[], metavar="NAME=PATH",
                    help=f"extra catalog entry (built in: {', '.join(CATALOG)})")
     p.add_argument("--inject-failure", metavar="KIND[:N]",
