@@ -1,0 +1,1 @@
+﻿Network=none PidMode= Ports={} Mounts=/lab(RW=false) /monitor(RW=true) 

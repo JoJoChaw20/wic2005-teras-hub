@@ -1,0 +1,5 @@
+﻿teras-phase4-2142705868-notifications-1 teras-c5-live:phase3-2142705868 Up 48 minutes
+teras-phase4-2142705868-prometheus-1 prom/prometheus:v3.5.0 Up 48 minutes
+teras-phase4-2142705868-grafana-1 grafana/grafana:13.4.0 Up 48 minutes 127.0.0.1:3300->3000/tcp
+teras-phase4-2142705868-exporter-1 teras-c5-live:phase3-2142705868 Up 28 minutes
+teras-phase4-2142705868-lab teras-c3:phase4-2142705868 Up 56 minutes

@@ -1,0 +1,2 @@
+Verified 1424 historical files against stored SHA-256 digests.
+1564 tracked historical evidence files unchanged from HEAD.

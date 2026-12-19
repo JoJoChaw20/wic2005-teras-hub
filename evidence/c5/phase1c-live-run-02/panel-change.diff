@@ -1,0 +1,56 @@
+﻿diff --git a/evidence/c5/phase1c-live-run-02/dashboard-before.json b/monitoring/grafana/live-dashboards/teras-c5-live.json
+index fd9a40a..9a02bc6 100644
+--- a/evidence/c5/phase1c-live-run-02/dashboard-before.json
++++ b/monitoring/grafana/live-dashboards/teras-c5-live.json
+@@ -227,9 +227,41 @@
+                 "id": "unit",
+                 "value": "percent"
+               },
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "gray"
++                }
++              },
++              {
++                "id": "noValue",
++                "value": "Unavailable"
++              },
+               {
+                 "id": "mappings",
+-                "value": []
++                "value": [
++                  {
++                    "type": "special",
++                    "options": {
++                      "match": "null",
++                      "result": {
++                        "text": "Unavailable",
++                        "color": "gray"
++                      }
++                    }
++                  },
++                  {
++                    "type": "special",
++                    "options": {
++                      "match": "nan",
++                      "result": {
++                        "text": "Unavailable",
++                        "color": "gray"
++                      }
++                    }
++                  }
++                ]
+               }
+             ]
+           }
+@@ -263,7 +295,7 @@
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "100 * (teras_live_history_size{job=\"teras-live\"} / teras_live_history_capacity{job=\"teras-live\"})",
++          "expr": "100 * (teras_live_history_size{job=\"teras-live\"} / teras_live_history_capacity{job=\"teras-live\"}) or on() vector(0 / 0)",
+           "legendFormat": "Retained capacity",
+           "instant": true,
+           "range": false

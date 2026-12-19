@@ -1,0 +1,25 @@
+﻿Original teras-phase4-2142705868 Compose services, project networks and volumes were removed after evidence capture. Original lab exit code 0.
+Cleaning isolated test project teras-monitor-reliability-2142705868.
+ Container teras-monitor-reliability-2142705868-exporter-1  Stopping
+ Container teras-monitor-reliability-2142705868-prometheus-1  Stopping
+ Container teras-monitor-reliability-2142705868-prometheus-1  Stopped
+ Container teras-monitor-reliability-2142705868-prometheus-1  Removing
+ Container teras-monitor-reliability-2142705868-prometheus-1  Removed
+ Container teras-monitor-reliability-2142705868-exporter-1  Stopped
+ Container teras-monitor-reliability-2142705868-exporter-1  Removing
+ Container teras-monitor-reliability-2142705868-exporter-1  Removed
+ Volume teras-monitor-reliability-2142705868_prometheus-data  Removing
+ Network teras-monitor-reliability-2142705868_management  Removing
+ Volume teras-monitor-reliability-2142705868_prometheus-data  Removed
+ Network teras-monitor-reliability-2142705868_management  Removed
+teras-monitor-reliability-2142705868-lab
+Test lab exit code 0.
+teras-monitor-reliability-2142705868-lab
+teras-monitor-reliability-2142705868-monitor
+Untagged: teras-c5-live:phase3-2142705868
+Deleted: sha256:8882fd471cda73c67c576a29e6bc7c5ad72251a3702ad36d3be56b7bb197d26a
+Untagged: teras-c3:phase4-2142705868
+Deleted: sha256:f37a55cbfb8cb15160762d88682533c2b1ea62dc326eca8859362b2d0283a6d0
+Untagged: teras-c2:phase4-2142705868
+Deleted: sha256:c257d30a5f790b390d86c5020031da531c2f84d8474753b19e6bc97942b347d8
+Both scoped container, network, volume, and image inventories are empty. Generated password file removed.

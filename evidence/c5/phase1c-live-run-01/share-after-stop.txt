@@ -1,0 +1,4 @@
+﻿total 8
+drwxr-x--- 2 root nogroup 4096 Dec 18 01:07 .
+drwxr-xr-x 1 root root    4096 Dec 18 01:07 ..
+-rw------- 1 root root       0 Dec 18 00:51 .writer

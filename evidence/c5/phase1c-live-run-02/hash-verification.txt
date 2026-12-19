@@ -1,0 +1,2 @@
+﻿Verified identical SHA-256 inventories for 90 Phase 1A/1B files and 162 previous Phase 1C files.
+Only implementation change: monitoring/grafana/live-dashboards/teras-c5-live.json

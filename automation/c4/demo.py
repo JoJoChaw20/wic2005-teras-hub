@@ -6,12 +6,13 @@ failure is a declared test hook and is labelled as such in the evidence.
 """
 import http.client
 import json
+import secrets
 import threading
 import time
 
 from automation.c4.runtime import Runtime, save
 from automation.c4.service import Audit, ChangeServer
-from security.service import TokenAuth
+from automation.c4.auth import PrincipalAuth
 
 RULE10 = "cookie=0xc300000a0000/0xffffffffffffffff"
 
@@ -53,7 +54,8 @@ def run(out, token, skip_traffic=False, traffic=None):
         runtime.start()
         engine, lab, driver = runtime.engine, runtime.lab, runtime.engine.driver
         audit = Audit(out / "audit.jsonl")
-        server = ChangeServer("127.0.0.1", 0, TokenAuth(token), engine, audit)
+        recovery_token = secrets.token_urlsafe(32)
+        server = ChangeServer("127.0.0.1", 0, PrincipalAuth(token, recovery_token), engine, audit)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         api = Client(server.server_port, token)
         writes = lambda: len(driver.writes)  # noqa: E731
@@ -171,27 +173,21 @@ def run(out, token, skip_traffic=False, traffic=None):
                   injected="admission:2 (TEST HOOK)", undone=op["rollback"]["undone"],
                   writes=op["write_count"])
 
-        # 10. C5 contract: recovery is refused in experiment mode and outside policy scope,
-        #     and allowed for the rule-10 repair otherwise.
-        save(out / "modes.json", {"maintenance": False, "experiment": True})
+        # 10. C5 is read-only in Phase 2A. An operator restores the earlier test drift.
         status, plan = api.call("POST", "/plan", {"intent": "baseline"})
-        blocked = api.call("POST", "/apply", {"plan_id": plan["id"], "origin": "c5"})
-        save(out / "modes.json", {"maintenance": False, "experiment": False})
-        lab.vty("s2", "-c", "configure terminal", "-c", "interface eth1", "-c", "ip ospf cost 40")
-        status, wide = api.call("POST", "/plan", {"intent": "baseline"})
-        scope = api.call("POST", "/apply", {"plan_id": wide["id"], "origin": "c5"})
-        lab.vty("s2", "-c", "configure terminal", "-c", "interface eth1", "-c", "ip ospf cost 10")
-        status, plan = api.call("POST", "/plan", {"intent": "baseline"})
-        status, op = api.call("POST", "/apply", {"plan_id": plan["id"], "origin": "c5"})
-        save(out / "steps/10-c5-rule10.json", op)
-        rec.check("c5-recovery", "C5 blocked in experiment mode and for non-policy changes; "
-                  "rule-10 repair allowed",
-                  blocked[1].get("error") == "recovery_blocked" and scope[1].get("error") ==
-                  "recovery_scope" and op["status"] == "succeeded"
-                  and [c["id"] for c in plan["changes"]] == ["l1/flows/br-policy"]
-                  and fp() == built_fp,
-                  experiment_mode=blocked[1].get("error"), wider_plan=scope[1].get("error"),
-                  repair_writes=op["write_count"])
+        prior = fp(), writes()
+        read, summary = api.call("GET", "/state", token=recovery_token)
+        denied = api.call("POST", "/apply", {"plan_id": plan["id"]}, token=recovery_token)[0]
+        spoof = api.call("POST", "/apply", {"plan_id": plan["id"], "origin": "c5"})[0]
+        rec.check("c5-read-only", "recovery can read fingerprints; recovery apply and origin spoofing are denied",
+                  read == 200 and summary.get("observed_fingerprint") == prior[0]
+                  and denied == spoof == 403 and (fp(), writes()) == prior,
+                  recovery_apply=denied, operator_spoof=spoof, rejected_writes=writes() - prior[1])
+        status, op = api.call("POST", "/apply", {"plan_id": plan["id"]})
+        save(out / "steps/10-operator-restore.json", op)
+        rec.check("operator-restore", "operator restores the baseline after the test drift",
+                  status == 200 and op["origin"] == "operator" and fp() == built_fp,
+                  restoration_writes=op["write_count"])
 
         # Bundle atomicity on the switch itself: one rejected flow -> nothing applied.
         intent, _, c2 = engine.check_intent("baseline")

@@ -1,0 +1,12 @@
+origin fefa765332776575df027e4abccd550153c9d708
+origin/c1/intent-schema 20b335c41d2a779616e14a40efbfb3bbef001b71
+origin/c4/change-service bfdfcd5861d3d595ae59263e4f1f121103c1f157
+origin/docs/adr-002-topology dc6f0df05a2e08a2054a480dc426a73ec6efcbc3
+origin/docs/adr-readme-diagram a80e2b09c1d730836665563d4de855c7add4b2af
+origin/docs/adr-update 8807ac5690819ee1c52ffe5c92625ec9014b5f84
+origin/feature/c2-topology ac84e09e2c9c32b0d4336a4ecbf5c8ac3763ef4d
+origin/feature/c3-access-control 3beaf159916f48755498b94daf92f0cf8fe56d88
+origin/feature/c5-c6-integration 126fabc684f6a8c02632fb1c0e17517c20affb80
+origin/feature/c5-monitoring a2aabdc9505514fdff3e8902d6b6fa64d235b43d
+origin/feature/c6-management f7248e32a8eb94feac434c05717ac537d9fc4abb
+origin/main fefa765332776575df027e4abccd550153c9d708

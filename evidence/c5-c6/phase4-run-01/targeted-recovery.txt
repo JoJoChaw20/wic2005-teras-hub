@@ -1,0 +1,42 @@
+Original Windows transcript SHA-256 AFCCFDD89747E4CF987F044427292F5F8228F65301364FF2BD4B611A9CA3C98D
+Excerpt from the Windows invocation. The repository recovery suites use Linux permissions and process controls.
+python : test_expiry_and_invalid_retained_sequence
+(test_live_observer.LiveObserverTests.test_expiry_and_invalid_retained_sequence) ... ok
+At line:5 char:1
++ python -B -m unittest discover -s recovery/tests -p 'test*.py' -v *>& ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_expiry_and...equence) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+test_healthy_dual_stack_with_expected_denial
+(test_live_observer.LiveObserverTests.test_healthy_dual_stack_with_expected_denial) ... ok
+test_http_client_exposes_only_authenticated_get
+(test_live_observer.LiveObserverTests.test_http_client_exposes_only_authenticated_get) ... ok
+test_inconclusive_tcp_and_unexpected_denial_allowance
+(test_live_observer.LiveObserverTests.test_inconclusive_tcp_and_unexpected_denial_allowance) ... ok
+test_managed_write_with_same_fingerprints_invalidates_old_evidence
+(test_live_observer.LiveObserverTests.test_managed_write_with_same_fingerprints_invalidates_old_evidence) ... ok
+test_modes_persistent_halt_cooldown_and_attempt_limit
+(test_live_observer.LiveObserverTests.test_modes_persistent_halt_cooldown_and_attempt_limit) ... ok
+test_outside_scope_and_missing_reply_are_ineligible
+(test_live_observer.LiveObserverTests.test_outside_scope_and_missing_reply_are_ineligible) ... ok
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmp2nuafn8o\\alerts.jsonl'
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmp2nuafn8o'
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmpgoeb56ko\\recovery.db'
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmpgoeb56ko'
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmpiz48j08i\\recovery.db'
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmpiz48j08i'
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmpr76ko151\\recovery.db'
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmpr76ko151'
+  File "C:\Python313\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\tempfile.py", line 275, in _dont_follow_symlinks
+    func(path, *args, follow_symlinks=False)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\User\\AppData\\Local\\Temp\\tmpvyy9e4fo'
+
+----------------------------------------------------------------------
+Ran 58 tests in 0.760s
+
+FAILED (errors=82)

@@ -1,0 +1,24 @@
+{
+    "id":  "d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759",
+    "image":  "teras-c3:phase4-2142705868",
+    "started":  "2026-12-19T06:13:12.775975555Z",
+    "network":  "none",
+    "pid_mode":  "",
+    "port_bindings":  {
+
+                      },
+    "mounts":  [
+                   {
+                       "Name":  null,
+                       "Source":  "C:\\Users\\User\\Downloads\\wic2005-teras-hub-git",
+                       "Destination":  "/lab",
+                       "RW":  false
+                   },
+                   {
+                       "Name":  "teras-phase4-2142705868-monitor",
+                       "Source":  "/var/lib/docker/volumes/teras-phase4-2142705868-monitor/_data",
+                       "Destination":  "/monitor",
+                       "RW":  true
+                   }
+               ]
+}

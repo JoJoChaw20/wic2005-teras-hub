@@ -1,0 +1,79 @@
+[
+    {
+        "run":  "initial",
+        "fault_writes":  0,
+        "startup_c4_writes":  125,
+        "final_c4_writes":  125,
+        "recovery_rows":  0,
+        "recovery_writes":  0,
+        "terminal_results":  [
+
+                             ]
+    },
+    {
+        "run":  "preflight",
+        "fault_writes":  1,
+        "startup_c4_writes":  125,
+        "final_c4_writes":  125,
+        "recovery_rows":  7,
+        "recovery_writes":  0,
+        "terminal_results":  [
+                                 "rejected/preflight_unavailable"
+                             ]
+    },
+    {
+        "run":  "freshness",
+        "fault_writes":  1,
+        "startup_c4_writes":  125,
+        "final_c4_writes":  125,
+        "recovery_rows":  1,
+        "recovery_writes":  0,
+        "terminal_results":  [
+                                 "rejected/eligible_history_unavailable"
+                             ]
+    },
+    {
+        "run":  "controls-freshness",
+        "fault_writes":  1,
+        "startup_c4_writes":  125,
+        "final_c4_writes":  125,
+        "recovery_rows":  1,
+        "recovery_writes":  0,
+        "terminal_results":  [
+                                 "rejected/pre_operation_controls_unverified"
+                             ]
+    },
+    {
+        "run":  "dispatch-freshness",
+        "fault_writes":  1,
+        "startup_c4_writes":  125,
+        "final_c4_writes":  125,
+        "recovery_rows":  1,
+        "recovery_writes":  0,
+        "terminal_results":  [
+                                 "rejected/eligible_history_unavailable"
+                             ]
+    },
+    {
+        "run":  "parallel",
+        "fault_writes":  1,
+        "startup_c4_writes":  125,
+        "final_c4_writes":  125,
+        "recovery_rows":  1,
+        "recovery_writes":  0,
+        "terminal_results":  [
+                                 "rejected/eligible_history_unavailable"
+                             ]
+    },
+    {
+        "run":  "verified",
+        "fault_writes":  1,
+        "startup_c4_writes":  125,
+        "final_c4_writes":  126,
+        "recovery_rows":  1,
+        "recovery_writes":  1,
+        "terminal_results":  [
+                                 "verified/"
+                             ]
+    }
+]

@@ -5,6 +5,8 @@ import uuid
 from contextlib import closing, contextmanager
 from pathlib import Path
 
+from .safeguards import attempt_issue
+
 
 class Journal:
     VERSION = 1
@@ -91,12 +93,10 @@ class Journal:
             if active:
                 return "writer_active"
             last, = db.execute("SELECT MAX(started) FROM attempts").fetchone()
-            if last is not None and now - last < settings.cooldown:
-                return "cooldown"
             count, = db.execute("SELECT COUNT(*) FROM attempts WHERE started > ?",
                                 (now - settings.attempt_window,)).fetchone()
-            if count >= settings.max_attempts:
-                return "attempt_limit"
+            if issue := attempt_issue(now, last, count, settings):
+                return issue
             db.execute("UPDATE recovery_state SET active = ? WHERE id = 1", (operation_id,))
         return None
 

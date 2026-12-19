@@ -1,0 +1,50 @@
+{
+  "operation_id": "a417105766cb4b14a68da2f01b9ed67e",
+  "timestamps_unix_ns": {
+    "fault_started": 1797607219727087123,
+    "fault_returned": 1797607219764718330,
+    "first_confirmed_failure": 1797607222090360020,
+    "threshold_probe_completed": 1797607238560157263,
+    "scheduler_threshold_observed": 1797607240536631539,
+    "received": 1797607240551483552,
+    "admitted": 1797607241205794111,
+    "first_managed_write_attempt": 1797607241948593152,
+    "last_managed_write_attempt": 1797607241948593152,
+    "post_verification_completed": 1797607246050005012
+  },
+  "elapsed_since_fault_start_ms": {
+    "fault_started": 0.0,
+    "fault_returned": 37.631,
+    "first_confirmed_failure": 2363.273,
+    "threshold_probe_completed": 18833.07,
+    "scheduler_threshold_observed": 20809.544,
+    "received": 20824.396,
+    "admitted": 21478.707,
+    "first_managed_write_attempt": 22221.506,
+    "last_managed_write_attempt": 22221.506,
+    "post_verification_completed": 26322.918
+  },
+  "protected_operation_ms": 5498.521,
+  "intentional_fault_writes": 1,
+  "recovery_operations": 1,
+  "c4_recovery_writes": 1,
+  "post_operation_controls": {
+    "a1_ipv4_a2": true,
+    "a1_ipv6_a2": true,
+    "a1_ipv6_icmp": true,
+    "a1_ipv4_8081_denied": true,
+    "a1_ipv6_8081_denied": true,
+    "a1_to_bms_ipv4_unroutable": true,
+    "a1_to_bms_ipv6_unroutable": true,
+    "a2_local_ipv4_8080": true,
+    "a2_local_ipv4_8081": true,
+    "a2_local_ipv6_8080": true,
+    "a2_local_ipv6_8081": true,
+    "b1_ipv4_b2": true,
+    "b1_ipv6_b2": true,
+    "b1_to_bms_ipv4_unroutable": true,
+    "b1_to_bms_ipv6_unroutable": true,
+    "bms_to_tenants_ipv4_unroutable": true,
+    "bms_to_tenants_ipv6_unroutable": true
+  }
+}

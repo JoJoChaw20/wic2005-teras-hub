@@ -1,0 +1,1 @@
+﻿{"status.json": "[Errno 13] Permission denied: '/monitor/status.json'", "session.json": "[Errno 13] Permission denied: '/monitor/session.json'"}

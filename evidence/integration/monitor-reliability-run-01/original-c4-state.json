@@ -1,0 +1,12 @@
+{
+  "scope": "in_sync",
+  "admission_enabled": false,
+  "admission_reason": "recovery_disabled",
+  "observation_safety": null,
+  "lab_generation": "af3037c4822f4e05b498bd8fff2683d2",
+  "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+  "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "monitoring": {
+    "status": "unavailable"
+  }
+}

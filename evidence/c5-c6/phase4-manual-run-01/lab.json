@@ -1,0 +1,25 @@
+﻿{
+    "name":  "/teras-phase4-3adc2ce75e-lab",
+    "started":  "2026-12-18T15:28:28.860801291Z",
+    "image":  "teras-c3:phase4-3adc2ce75e",
+    "network":  "none",
+    "pid_mode":  "",
+    "labels":  {
+                   "org.opencontainers.image.version":  "24.04",
+                   "org.teras-hub.acceptance":  "teras-phase4-3adc2ce75e-lab"
+               },
+    "mounts":  [
+                   {
+                       "Name":  null,
+                       "Source":  "C:\\Users\\User\\Downloads\\wic2005-teras-hub-git",
+                       "Destination":  "/lab",
+                       "RW":  false
+                   },
+                   {
+                       "Name":  "teras-phase4-3adc2ce75e-monitor",
+                       "Source":  "/var/lib/docker/volumes/teras-phase4-3adc2ce75e-monitor/_data",
+                       "Destination":  "/monitor",
+                       "RW":  true
+                   }
+               ]
+}

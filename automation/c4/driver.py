@@ -6,8 +6,10 @@ so C4 never touches a global FRR or OVS socket. Every write is recorded in
 """
 import json
 import re
+import tempfile
 import time
 from ipaddress import IPv6Address
+from pathlib import Path
 
 from comparison.backends import openflow
 from automation.c4.model import parse_stanzas
@@ -190,13 +192,13 @@ class LabDriver:
             result[name] = int(out)
         return result
 
-    def render(self, entries, ports):
-        lines = [openflow(e, ports, 30000 - i) for i, e in enumerate(entries)]
+    def render(self, entries, ports, *, omit_rule=None):
+        lines = [openflow(e, ports, 30000 - i) for i, e in enumerate(entries) if e.rule != omit_rule]
         return lines + ["cookie=0xc300000000000000,table=0,priority=0,actions=drop"]
 
-    def flows_get(self, device, bridge, entries):
+    def flows_get(self, device, bridge, entries, *, omit_rule=None):
         names = sorted({e.ingress for e in entries} | {e.egress for e in entries})
-        named = self.render(entries, {n: n for n in names})
+        named = self.render(entries, {n: n for n in names}, omit_rule=omit_rule)
         if bridge not in self.bridges_get(device):
             return {"missing": named, "extra": [], "table": []}
         table = sorted(line.strip() for line in self._ofctl(
@@ -205,9 +207,10 @@ class LabDriver:
         ports = self.ofports(device, names)
         if ports is None:
             return {"missing": named, "extra": table, "table": table}
-        path = self.lab.temp / f"c4-{device}-{bridge}.flows"
-        path.write_text("\n".join(self.render(entries, ports)) + "\n")
-        out = self._ofctl(device, "diff-flows", path, self._socket(device, bridge), check=False)
+        with tempfile.TemporaryDirectory(prefix="c4-flow-read-", dir=self.lab.temp) as directory:
+            path = Path(directory) / "expected.flows"
+            path.write_text("\n".join(self.render(entries, ports, omit_rule=omit_rule)) + "\n")
+            out = self._ofctl(device, "diff-flows", path, self._socket(device, bridge), check=False)
         missing, extra = [], []
         for line in out.splitlines():
             if line.startswith("-"):
@@ -333,6 +336,17 @@ class LabDriver:
         # --bundle: OVS applies the whole batch atomically or rejects all of it.
         self._write("flows", device, "ovs-ofctl", "-O", "OpenFlow13", "--timeout=10", "--bundle",
                     "replace-flows", self._socket(device, bridge), path)
+
+    def restore_ipv4_forward(self, desired, entry):
+        device, bridge = desired.stage_leaf, "br-policy"
+        if entry.rule != 10 or [item for item in desired.entries if item.rule == 10] != [entry]:
+            raise WriteError("expected exactly one compiled rule 10")
+        ports = self.ofports(device, [entry.ingress, entry.egress])
+        if ports is None:
+            raise WriteError("protected policy ports unavailable")
+        flow = openflow(entry, ports, 30000 - desired.entries.index(entry))
+        self._write("protected-rule-10", device, "ovs-ofctl", "-O", "OpenFlow13", "--timeout=3",
+                    "--bundle", "add-flow", self._socket(device, bridge), flow)
 
     def flows_restore(self, device, bridge, table):
         if bridge not in self.bridges_get(device):

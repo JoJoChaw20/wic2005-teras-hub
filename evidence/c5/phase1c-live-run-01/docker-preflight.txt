@@ -1,0 +1,110 @@
+﻿Client:
+ Version:           28.0.1
+ API version:       1.48
+ Go version:        go1.23.6
+ Git commit:        068a01e
+ Built:             Wed Feb 26 10:41:52 2025
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.39.0 (184744)
+ Engine:
+  Version:          28.0.1
+  API version:      1.48 (minimum version 1.24)
+  Go version:       go1.23.6
+  Git commit:       bbd0a17
+  Built:            Wed Feb 26 10:41:16 2025
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          1.7.25
+  GitCommit:        bcc810d6b9066471b0b6fa75f557a15a1cbf31bb
+ runc:
+  Version:          1.2.4
+  GitCommit:        v1.2.4-0-g6c52b3f
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+16 CPUs 6044340224 bytes
+wic2005-week8 python:3.12-trixie Exited (255) 10 days ago
+wic2005-week7-expiry python:3.12 Exited (255) 10 days ago
+wic2005-week7-api python:3.12 Exited (255) 10 days ago
+snipeit-snipeit-1 snipe/snipe-it:v8.3.6 Exited (0) 2 weeks ago
+snipeit-db-1 mariadb:11.4 Exited (0) 2 weeks ago
+netlab netlab:1.0 Exited (255) 10 hours ago
+competent_neumann hello-world Exited (0) 8 weeks ago
+kalibox kalilinux/kali-rolling Exited (137) 20 months ago
+kali-container kalilinux/kali-rolling Exited (0) 21 months ago
+teras-c5-live:phase1c-check c8b39e242aa9
+teras-c6-verification:latest 447ef5c3b73b
+teras-c5-fixes-exporter:latest 5d53310c0977
+teras-c5-recovery-smoke-exporter:latest 49f4f91c4ca2
+teras-c5-stage1-exporter:latest b190564e4e9a
+teras-c5-smoke-exporter:latest c547c0888baa
+monitoring-exporter:latest 71a592c941ca
+grafana/grafana:13.4.0 0dcf4655bb13
+mariadb:11.4 3142de550b6c
+python:3.12 9dd21fafb958
+python:3.12-trixie 9dd21fafb958
+eagleeye-network-agent:latest 6f54ff4bcba4
+netlab:1.0 a0a6f3084aa7
+postgres:17 2d2b8998d310
+umeagleeye20-backend:latest 24746b3cf0a5
+umeagleeye20-celery-worker:latest 91768d2d4e33
+umeagleeye20-celery-beat:latest 30fbcdb0f8dd
+umeagleeye20-telegram-bot:latest 2b84592037d7
+umeagleeye20-frontend:latest 02c3c9117646
+redis:7-alpine 6ab0b6e73817
+hello-world:latest 11a3eb1597e8
+pgvector/pgvector:pg15 7f5681e45237
+postgres:16-alpine 20edbde7749f
+<none>:<none> 8b81dd37ff02
+influxdb:2.7-alpine 5455e9b8bb42
+snipe/snipe-it:v8.3.6 6b74e904de6d
+grafana/grafana:12.1.1 a1701c218024
+prom/prometheus:v3.5.0 63805ebb8d2b
+kalilinux/kali-rolling:latest 434fc2be9018
+NETWORK ID     NAME              DRIVER    SCOPE
+db1b2bf924da   bridge            bridge    local
+05a5132edc51   host              host      local
+77e2ceb8e643   none              null      local
+0c3dc17c2458   snipeit_default   bridge    local
+DRIVER    VOLUME NAME
+local     00f25e93df15eaca7a2fdea6c4965624a818fe69a23d79c1efc3589a17191c2b
+local     1e829ebcf547af8a75488e0aca6054d9d33f9235e92bab673f64e79f281799e1
+local     04c74b81ba15feb6a35d0bc8a84cc6a0fbbc479b7e867c0e3042729f5040a21b
+local     6f51f869dba16c7365240bb0cb47f682c29211de1173ef44096d03fbf6d43cb5
+local     8f95c16ddaabd9b8e6ef13238b92e4365ccadaa62f15bfa63ad991161f86bbe7
+local     9ee56369e183e8c8714c7ab7a6184b5439657d9a69556c9693aaad553a933cdb
+local     64ac4dcdd682fa941d8053bf9812d556a12083a57ee3628ddc544ea56c948137
+local     72acd219faab7f7e99599487cb6619e7d767f6a82dbce5bdf630d89e19978c12
+local     77d0c584393c806e5cb866cae8b2e77174268509c058fb3b669a448ca5b345d5
+local     91e6ce345a0eb0a293a4c27cebbfc37d7bc86d3db86e0558f9459dce9ceb6363
+local     0300fd90b53f20b6920dc30b6213f718080dc0ab39deb61cc271487ce4562701
+local     589e433562ed57a2a0d4c592d9a81b15f2f0eb9834e4da2c3ec6536f4a44b300
+local     2481c7c969a52c6d8ead797e151e7afebf19b2e8f7037b627567468073621a60
+local     30053dc6b9fb0191ef0154acd1ae09e015fe767d1045434691fb6ab8b87cc62c
+local     a4d9e422fc8cbbf4969c1ea9f9913a7df519d8ea90d4d26fa5940d20c42bea10
+local     aa0618b5354a7f2ead8e3fcb1b262b434c67638c709adfe83af0ccea723c2bfe
+local     bc702d85a7eaad0cfb2e89a9cea8e943543193d6c433b7a03891f9cc9e7084ed
+local     bf6b0bb9d7cd263bffd75567884beffb00e75ee896fe0386eb670e4aa1906134
+local     c6e479b3eb373d57ea005a320312870e9fe4670ab20de4391e079aa63d3b429a
+local     c7c72f352fa8ef789159c2c02dcb3123962bfb8cd6d40e6a812872cc7a1e61eb
+local     c16c7920665a5f207c948500dc1528fc9349df8e1c1ce67f13528e146010c895
+local     ec5f8e35b16dc1e1fe3ed6201d812e2e7da2dc2517809de097c5d68d37d2da9d
+local     f6faf065d0abeaa811de4ef2cdb46c74ab57345450c7df3bc5af3c90b91f72b5
+local     f5678d221d5a87d59eb0d9152e1ef9d8eb63488e0e0b6aff1149f1cf3a2a2b61
+local     f98112bb95ff1567290f43d9de2bc5159d71a81dfc5718979c5a83760a3c2cbb
+local     fd98eff1d7e54cdc56880642a63f8389ed529ff4c195f19e1238c06c03bac69d
+local     fe07e7daf6bd4d86dc41752e5fa08c82894f6fbb369d46bad95dc87d2afb52e7
+local     monitoring_prometheus-data
+local     snipeit_snipe-data
+local     snipeit_snipe-db
+local     teras-c5-fixes_prometheus-data
+local     teras-c5-recovery-smoke_prometheus-data
+local     teras-c5-smoke_prometheus-data
+local     teras-c5-stage1_prometheus-data
+local     umeagleeye20_pgdata
+local     umeagleeye_influxdb_data
+local     umeagleeye_postgres_data
+local     umeagleeye_redis_data

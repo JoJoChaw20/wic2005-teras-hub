@@ -13,6 +13,7 @@ import secrets
 import signal
 import sys
 import time
+from contextlib import ExitStack, nullcontext
 from pathlib import Path
 
 from automation.c4.runtime import CATALOG, Runtime, save, versions
@@ -72,24 +73,69 @@ def rebuild(args, parser):
 
 
 def serve(args, parser):
-    from security.service import TOKEN_ENV, TokenAuth
+    from security.service import TOKEN_ENV, ConfigurationError
+    from automation.c4.auth import PrincipalAuth, read_token_file
     from automation.c4.service import Audit, ChangeServer
-    auth = TokenAuth(os.environ.pop(TOKEN_ENV, None))
+    if not 0 <= args.port <= 65535:
+        parser.error("invalid listener port")
+    operator = os.environ.pop(TOKEN_ENV, None)
+    try:
+        if args.operator_token_file is not None:
+            if operator is not None:
+                raise ConfigurationError("choose either the C4 operator token file or the legacy environment token")
+            operator = read_token_file(args.operator_token_file)
+        recovery = read_token_file(args.recovery_token_file) if args.recovery_token_file is not None else None
+        auth = PrincipalAuth(operator, recovery)
+    except ConfigurationError as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    finally:
+        operator = recovery = None
     extra = {}
     for item in args.intent:
         name, _, path = item.partition("=")
         if not name or not Path(path).is_file():
             parser.error("--intent needs NAME=PATH to an existing file")
         extra[name] = Path(path).resolve()
+    if args.monitor and (not args.build or "baseline" in extra or args.inject_failure):
+        parser.error("--monitor requires --build with the built-in baseline and no test fault")
+    if args.guarded_recovery_modes is not None and (not args.monitor or not args.recovery_token_file):
+        parser.error("--guarded-recovery-modes requires monitored baseline and a recovery credential")
+    share = nullcontext()
+    if args.monitor_share is not None:
+        if not args.monitor:
+            parser.error("--monitor-share requires --monitor")
+        from monitoring.live_share import snapshot_share
+        share = snapshot_share(args.monitor_share)
     args.audit_log.parent.mkdir(parents=True, exist_ok=True)
     audit = Audit(args.audit_log)
     runtime = Runtime(extra, fail_kind=args.inject_failure, store=args.store)
+    signal.signal(signal.SIGTERM, terminate)
+    try:
+        with share:
+            serve_runtime(args, runtime, auth, audit, ChangeServer)
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+def serve_runtime(args, runtime, auth, audit, server_type):
     try:
         runtime.start()
         if args.build:
             runtime.build()
-        with ChangeServer(args.bind, args.port, auth, runtime.engine, audit) as server:
-            signal.signal(signal.SIGTERM, terminate)
+        with ExitStack() as lifecycle:
+            if args.monitor:
+                from monitoring.live_monitor import LiveMonitor
+                monitor = lifecycle.enter_context(LiveMonitor(runtime.lab, runtime.lab_generation, args.monitor_share,
+                                                   guarded=args.guarded_recovery_modes is not None))
+                print(f"C5 monitoring status: {monitor.path}", flush=True)
+            server = lifecycle.enter_context(server_type(args.bind, args.port, auth, runtime.engine, audit))
+            if args.monitor:
+                server.recovery.monitor = monitor
+            if args.guarded_recovery_modes is not None:
+                from recovery.models import Policy
+                server.recovery.configure_guarded(args.guarded_recovery_modes, Policy.from_intent(CATALOG["baseline"]))
             audit.record("c4_service_started")
             print(f"C4 listening on [{args.bind}]:{server.server_port}"
                   f"{' (TEST FAULT ' + args.inject_failure + ')' if args.inject_failure else ''}",
@@ -102,7 +148,6 @@ def serve(args, parser):
                 audit.record("c4_service_stopped")
     finally:
         runtime.close()
-    return 0
 
 
 def main():
@@ -115,7 +160,13 @@ def main():
     p = sub.add_parser("serve")
     p.add_argument("--bind", choices=("127.0.0.1", "::1"), default="127.0.0.1")
     p.add_argument("--port", type=int, default=8767)
+    p.add_argument("--operator-token-file", type=Path, help="owner-only bearer credential for the operator")
+    p.add_argument("--recovery-token-file", type=Path, help="owner-only credential for the protected C5 role")
     p.add_argument("--build", action="store_true", help="apply the baseline before serving")
+    p.add_argument("--monitor", action="store_true", help="start namespace monitoring after --build")
+    p.add_argument("--monitor-share", type=Path, help="dedicated shared snapshot directory for the live exporter")
+    p.add_argument("--guarded-recovery-modes", type=Path,
+                   help="explicit opt-in to narrowly scoped recovery, controlled by this private mode file")
     p.add_argument("--intent", action="append", default=[], metavar="NAME=PATH",
                    help=f"extra catalog entry (built in: {', '.join(CATALOG)})")
     p.add_argument("--inject-failure", metavar="KIND[:N]",

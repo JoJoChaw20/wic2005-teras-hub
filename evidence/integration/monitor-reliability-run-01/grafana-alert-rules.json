@@ -1,0 +1,407 @@
+{
+    "value":  [
+                  {
+                      "id":  1,
+                      "uid":  "teras-live-exporter",
+                      "orgID":  1,
+                      "folderUID":  "cg7pwwk3dvdoga",
+                      "ruleGroup":  "Teras live monitoring",
+                      "title":  "Live exporter unavailable",
+                      "condition":  "B",
+                      "data":  [
+                                   {
+                                       "refId":  "A",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  60,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "teras-prometheus",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "prometheus",
+                                                                        "uid":  "teras-prometheus"
+                                                                    },
+                                                     "expr":  "teras:live_exporter_unavailable",
+                                                     "instant":  true,
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "range":  false,
+                                                     "refId":  "A"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "B",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  0,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "__expr__",
+                                                                        "uid":  "__expr__"
+                                                                    },
+                                                     "expression":  "$A \u003e 0",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "B",
+                                                     "type":  "math"
+                                                 }
+                                   }
+                               ],
+                      "updated":  "2026-12-19T06:21:17Z",
+                      "noDataState":  "Alerting",
+                      "execErrState":  "Alerting",
+                      "annotations":  {
+                                          "summary":  "Live exporter scrape or Prometheus query unavailable."
+                                      },
+                      "labels":  {
+                                     "category":  "infrastructure"
+                                 },
+                      "provenance":  "file",
+                      "isPaused":  false,
+                      "notification_settings":  null,
+                      "record":  null,
+                      "for":  "30s",
+                      "keep_firing_for":  "0s"
+                  },
+                  {
+                      "id":  2,
+                      "uid":  "teras-live-collector",
+                      "orgID":  1,
+                      "folderUID":  "cg7pwwk3dvdoga",
+                      "ruleGroup":  "Teras live monitoring",
+                      "title":  "Live collector unavailable or stale",
+                      "condition":  "B",
+                      "data":  [
+                                   {
+                                       "refId":  "A",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  60,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "teras-prometheus",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "prometheus",
+                                                                        "uid":  "teras-prometheus"
+                                                                    },
+                                                     "expr":  "teras:live_collector_unavailable",
+                                                     "instant":  true,
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "range":  false,
+                                                     "refId":  "A"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "B",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  0,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "__expr__",
+                                                                        "uid":  "__expr__"
+                                                                    },
+                                                     "expression":  "$A \u003e 0",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "B",
+                                                     "type":  "math"
+                                                 }
+                                   }
+                               ],
+                      "updated":  "2026-12-19T06:21:17Z",
+                      "noDataState":  "OK",
+                      "execErrState":  "OK",
+                      "annotations":  {
+                                          "summary":  "The exporter can be scraped but current collector data is unavailable."
+                                      },
+                      "labels":  {
+                                     "category":  "infrastructure"
+                                 },
+                      "provenance":  "file",
+                      "isPaused":  false,
+                      "notification_settings":  null,
+                      "record":  null,
+                      "for":  "30s",
+                      "keep_firing_for":  "0s"
+                  },
+                  {
+                      "id":  3,
+                      "uid":  "teras-live-history",
+                      "orgID":  1,
+                      "folderUID":  "cg7pwwk3dvdoga",
+                      "ruleGroup":  "Teras live monitoring",
+                      "title":  "Live history invalid",
+                      "condition":  "B",
+                      "data":  [
+                                   {
+                                       "refId":  "A",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  60,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "teras-prometheus",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "prometheus",
+                                                                        "uid":  "teras-prometheus"
+                                                                    },
+                                                     "expr":  "teras:live_history_invalid",
+                                                     "instant":  true,
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "range":  false,
+                                                     "refId":  "A"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "B",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  0,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "__expr__",
+                                                                        "uid":  "__expr__"
+                                                                    },
+                                                     "expression":  "$A \u003e 0",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "B",
+                                                     "type":  "math"
+                                                 }
+                                   }
+                               ],
+                      "updated":  "2026-12-19T06:21:17Z",
+                      "noDataState":  "OK",
+                      "execErrState":  "OK",
+                      "annotations":  {
+                                          "summary":  "The validated history has a continuity or integrity failure."
+                                      },
+                      "labels":  {
+                                     "category":  "infrastructure"
+                                 },
+                      "provenance":  "file",
+                      "isPaused":  false,
+                      "notification_settings":  null,
+                      "record":  null,
+                      "for":  "30s",
+                      "keep_firing_for":  "0s"
+                  },
+                  {
+                      "id":  4,
+                      "uid":  "teras-live-service",
+                      "orgID":  1,
+                      "folderUID":  "cg7pwwk3dvdoga",
+                      "ruleGroup":  "Teras live monitoring",
+                      "title":  "Live TCP 8080 service degraded",
+                      "condition":  "B",
+                      "data":  [
+                                   {
+                                       "refId":  "A",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  60,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "teras-prometheus",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "prometheus",
+                                                                        "uid":  "teras-prometheus"
+                                                                    },
+                                                     "expr":  "teras:live_service_degraded",
+                                                     "instant":  true,
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "range":  false,
+                                                     "refId":  "A"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "B",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  0,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "__expr__",
+                                                                        "uid":  "__expr__"
+                                                                    },
+                                                     "expression":  "$A \u003e 0",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "B",
+                                                     "type":  "math"
+                                                 }
+                                   }
+                               ],
+                      "updated":  "2026-12-19T06:21:17Z",
+                      "noDataState":  "OK",
+                      "execErrState":  "OK",
+                      "annotations":  {
+                                          "summary":  "A1 observed a failed application probe on TCP 8080."
+                                      },
+                      "labels":  {
+                                     "category":  "service"
+                                 },
+                      "provenance":  "file",
+                      "isPaused":  false,
+                      "notification_settings":  null,
+                      "record":  null,
+                      "for":  "30s",
+                      "keep_firing_for":  "0s"
+                  },
+                  {
+                      "id":  5,
+                      "uid":  "teras-live-policy",
+                      "orgID":  1,
+                      "folderUID":  "cg7pwwk3dvdoga",
+                      "ruleGroup":  "Teras live monitoring",
+                      "title":  "Live TCP 8081 unexpectedly open",
+                      "condition":  "B",
+                      "data":  [
+                                   {
+                                       "refId":  "A",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  60,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "teras-prometheus",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "prometheus",
+                                                                        "uid":  "teras-prometheus"
+                                                                    },
+                                                     "expr":  "teras:live_policy_violation",
+                                                     "instant":  true,
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "range":  false,
+                                                     "refId":  "A"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "B",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  0,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "__expr__",
+                                                                        "uid":  "__expr__"
+                                                                    },
+                                                     "expression":  "$A \u003e 0",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "B",
+                                                     "type":  "math"
+                                                 }
+                                   }
+                               ],
+                      "updated":  "2026-12-19T06:21:17Z",
+                      "noDataState":  "OK",
+                      "execErrState":  "OK",
+                      "annotations":  {
+                                          "summary":  "A1 completed a handshake on the policy-denied TCP 8081 port."
+                                      },
+                      "labels":  {
+                                     "category":  "policy"
+                                 },
+                      "provenance":  "file",
+                      "isPaused":  false,
+                      "notification_settings":  null,
+                      "record":  null,
+                      "for":  "30s",
+                      "keep_firing_for":  "0s"
+                  },
+                  {
+                      "id":  6,
+                      "uid":  "teras-live-identity",
+                      "orgID":  1,
+                      "folderUID":  "cg7pwwk3dvdoga",
+                      "ruleGroup":  "Teras live monitoring",
+                      "title":  "Live endpoint identity mismatch",
+                      "condition":  "B",
+                      "data":  [
+                                   {
+                                       "refId":  "A",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  60,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "teras-prometheus",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "prometheus",
+                                                                        "uid":  "teras-prometheus"
+                                                                    },
+                                                     "expr":  "teras:live_identity_mismatch",
+                                                     "instant":  true,
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "range":  false,
+                                                     "refId":  "A"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "B",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  0,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "datasource":  {
+                                                                        "type":  "__expr__",
+                                                                        "uid":  "__expr__"
+                                                                    },
+                                                     "expression":  "$A \u003e 0",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "B",
+                                                     "type":  "math"
+                                                 }
+                                   }
+                               ],
+                      "updated":  "2026-12-19T06:21:17Z",
+                      "noDataState":  "OK",
+                      "execErrState":  "OK",
+                      "annotations":  {
+                                          "summary":  "A1 received a response that did not identify the expected endpoint."
+                                      },
+                      "labels":  {
+                                     "category":  "policy"
+                                 },
+                      "provenance":  "file",
+                      "isPaused":  false,
+                      "notification_settings":  null,
+                      "record":  null,
+                      "for":  "30s",
+                      "keep_firing_for":  "0s"
+                  }
+              ],
+    "Count":  6
+}

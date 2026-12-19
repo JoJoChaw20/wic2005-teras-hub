@@ -1,0 +1,9 @@
+PASS authenticated dashboard and six provisioned alert rules
+PASS genuine Phase 1 snapshot scraped through Prometheus
+teras_probe_link_up IPv4=1 IPv6=1
+teras_live_service_up IPv4=1 IPv6=1
+teras_live_policy_denial IPv4=1 IPv6=1
+Exporter runs unprivileged with read-only snapshot access and no C4 credential path
+Provisioned contact point uses the loopback notification webhook.
+Synthetic resolved notification recorded by the live loopback receiver
+C4 managed-write counter 125 to 125 during notification check.

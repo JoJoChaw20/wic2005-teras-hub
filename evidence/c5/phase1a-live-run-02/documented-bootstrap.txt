@@ -1,0 +1,21 @@
+﻿import os, secrets, stat, sys, tempfile
+from pathlib import Path
+token = secrets.token_urlsafe(32)
+token_path = Path('/tmp/phase1a-token')
+inherited_umask = os.umask(0o077)
+try:
+    with tempfile.NamedTemporaryFile(dir=token_path.parent, prefix='.phase1a-token-', mode='w',
+                                     encoding='ascii', delete=False) as stream:
+        stream.write(token)
+    Path(stream.name).replace(token_path)
+finally:
+    os.umask(inherited_umask)
+info = token_path.stat()
+restored_umask = next(line.split()[1] for line in Path('/proc/self/status').read_text().splitlines()
+                      if line.startswith('Umask:'))
+print(f'Phase 1A bootstrap inherited_umask={inherited_umask:04o} restored_umask={restored_umask} '
+      f'token_uid={info.st_uid} token_gid={info.st_gid} token_mode={stat.S_IMODE(info.st_mode):04o}', flush=True)
+assert info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o600
+assert int(restored_umask, 8) == inherited_umask
+os.environ['TERAS_HUB_MANAGEMENT_TOKEN'] = token
+os.execv(sys.executable, [sys.executable, '-B', '-m', 'automation.c4', 'serve', '--build', '--monitor'])

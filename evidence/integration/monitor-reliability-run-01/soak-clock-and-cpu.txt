@@ -1,0 +1,11 @@
+﻿collector and worker clock namespaces
+1053 time:[4026531834]
+7 time:[4026531834]
+diagnostic process: time:[4026531834]
+/sys/devices/system/clocksource/clocksource0/current_clocksource
+tsc
+/sys/fs/cgroup/cpu/cpu.stat
+nr_periods 0
+nr_throttled 0
+throttled_time 0
+sample monotonic and realtime ns 4261268311141 1797664864873759491

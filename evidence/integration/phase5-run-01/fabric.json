@@ -1,0 +1,475 @@
+{
+  "baseline": {
+    "fabric": {
+      "full": {
+        "s1": [
+          "10.3.0.101",
+          "10.3.0.102",
+          "10.3.0.103"
+        ],
+        "s2": [
+          "10.3.0.101",
+          "10.3.0.102",
+          "10.3.0.103"
+        ],
+        "l1": [
+          "10.3.0.2",
+          "10.3.0.6"
+        ],
+        "l2": [
+          "10.3.0.2",
+          "10.3.0.6"
+        ],
+        "l3": [
+          "10.3.0.2",
+          "10.3.0.6"
+        ]
+      },
+      "paths": {
+        "l1-l2": [
+          [
+            "eth1",
+            "10.3.0.2",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.6",
+            1
+          ]
+        ],
+        "l1-l3": [
+          [
+            "eth1",
+            "10.3.0.2",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.6",
+            1
+          ]
+        ],
+        "l2-l1": [
+          [
+            "eth1",
+            "10.3.0.10",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.14",
+            1
+          ]
+        ],
+        "l2-l3": [
+          [
+            "eth1",
+            "10.3.0.10",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.14",
+            1
+          ]
+        ],
+        "l3-l1": [
+          [
+            "eth1",
+            "10.3.0.18",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.22",
+            1
+          ]
+        ],
+        "l3-l2": [
+          [
+            "eth1",
+            "10.3.0.18",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.22",
+            1
+          ]
+        ]
+      }
+    },
+    "same_tenant_pings": {
+      "a1->a2/IPv4": true,
+      "a1->a2/IPv6": true,
+      "b1->b2/IPv4": true,
+      "b1->b2/IPv6": true,
+      "sensor->cctv/IPv4": true,
+      "sensor->cctv/IPv6": true,
+      "sensor->door/IPv4": true,
+      "sensor->door/IPv6": true,
+      "a2->a1/IPv4": true,
+      "a2->a1/IPv6": true,
+      "b2->b1/IPv4": true,
+      "b2->b1/IPv6": true,
+      "cctv->sensor/IPv4": true,
+      "cctv->sensor/IPv6": true,
+      "cctv->door/IPv4": true,
+      "cctv->door/IPv6": true,
+      "door->sensor/IPv4": true,
+      "door->sensor/IPv6": true,
+      "door->cctv/IPv4": true,
+      "door->cctv/IPv6": true
+    },
+    "reached_expected_fabric_and_connectivity_s": 0.232
+  },
+  "spine_s1_down": {
+    "fabric": {
+      "full": {
+        "s1": [],
+        "s2": [
+          "10.3.0.101",
+          "10.3.0.102",
+          "10.3.0.103"
+        ],
+        "l1": [
+          "10.3.0.6"
+        ],
+        "l2": [
+          "10.3.0.6"
+        ],
+        "l3": [
+          "10.3.0.6"
+        ]
+      },
+      "paths": {
+        "l1-l2": [
+          [
+            "eth2",
+            "10.3.0.6",
+            1
+          ]
+        ],
+        "l1-l3": [
+          [
+            "eth2",
+            "10.3.0.6",
+            1
+          ]
+        ],
+        "l2-l1": [
+          [
+            "eth2",
+            "10.3.0.14",
+            1
+          ]
+        ],
+        "l2-l3": [
+          [
+            "eth2",
+            "10.3.0.14",
+            1
+          ]
+        ],
+        "l3-l1": [
+          [
+            "eth2",
+            "10.3.0.22",
+            1
+          ]
+        ],
+        "l3-l2": [
+          [
+            "eth2",
+            "10.3.0.22",
+            1
+          ]
+        ]
+      }
+    },
+    "same_tenant_pings": {
+      "a1->a2/IPv4": true,
+      "a1->a2/IPv6": true,
+      "b1->b2/IPv4": true,
+      "b1->b2/IPv6": true,
+      "sensor->cctv/IPv4": true,
+      "sensor->cctv/IPv6": true,
+      "sensor->door/IPv4": true,
+      "sensor->door/IPv6": true,
+      "a2->a1/IPv4": true,
+      "a2->a1/IPv6": true,
+      "b2->b1/IPv4": true,
+      "b2->b1/IPv6": true,
+      "cctv->sensor/IPv4": true,
+      "cctv->sensor/IPv6": true,
+      "cctv->door/IPv4": true,
+      "cctv->door/IPv6": true,
+      "door->sensor/IPv4": true,
+      "door->sensor/IPv6": true,
+      "door->cctv/IPv4": true,
+      "door->cctv/IPv6": true
+    },
+    "reached_expected_fabric_and_connectivity_s": 0.217
+  },
+  "restored": {
+    "fabric": {
+      "full": {
+        "s1": [
+          "10.3.0.101",
+          "10.3.0.102",
+          "10.3.0.103"
+        ],
+        "s2": [
+          "10.3.0.101",
+          "10.3.0.102",
+          "10.3.0.103"
+        ],
+        "l1": [
+          "10.3.0.2",
+          "10.3.0.6"
+        ],
+        "l2": [
+          "10.3.0.2",
+          "10.3.0.6"
+        ],
+        "l3": [
+          "10.3.0.2",
+          "10.3.0.6"
+        ]
+      },
+      "paths": {
+        "l1-l2": [
+          [
+            "eth1",
+            "10.3.0.2",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.6",
+            1
+          ]
+        ],
+        "l1-l3": [
+          [
+            "eth1",
+            "10.3.0.2",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.6",
+            1
+          ]
+        ],
+        "l2-l1": [
+          [
+            "eth1",
+            "10.3.0.10",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.14",
+            1
+          ]
+        ],
+        "l2-l3": [
+          [
+            "eth1",
+            "10.3.0.10",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.14",
+            1
+          ]
+        ],
+        "l3-l1": [
+          [
+            "eth1",
+            "10.3.0.18",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.22",
+            1
+          ]
+        ],
+        "l3-l2": [
+          [
+            "eth1",
+            "10.3.0.18",
+            1
+          ],
+          [
+            "eth2",
+            "10.3.0.22",
+            1
+          ]
+        ]
+      }
+    },
+    "same_tenant_pings": {
+      "a1->a2/IPv4": true,
+      "a1->a2/IPv6": true,
+      "b1->b2/IPv4": true,
+      "b1->b2/IPv6": true,
+      "sensor->cctv/IPv4": true,
+      "sensor->cctv/IPv6": true,
+      "sensor->door/IPv4": true,
+      "sensor->door/IPv6": true,
+      "a2->a1/IPv4": true,
+      "a2->a1/IPv6": true,
+      "b2->b1/IPv4": true,
+      "b2->b1/IPv6": true,
+      "cctv->sensor/IPv4": true,
+      "cctv->sensor/IPv6": true,
+      "cctv->door/IPv4": true,
+      "cctv->door/IPv6": true,
+      "door->sensor/IPv4": true,
+      "door->sensor/IPv6": true,
+      "door->cctv/IPv4": true,
+      "door->cctv/IPv6": true
+    },
+    "reached_expected_fabric_and_connectivity_s": 6.377
+  },
+  "startup_write_attempts": 125,
+  "harness_link_writes": 6,
+  "vlan_vxlan": {
+    "l1/ovs-port/eth4": {
+      "bridge": "br-tenant",
+      "tag": 20,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/eth5": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/fabric-in": {
+      "bridge": "br-tenant",
+      "tag": 10,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/vx100": {
+      "bridge": "br-tenant",
+      "tag": 10,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/vx200": {
+      "bridge": "br-tenant",
+      "tag": 20,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/vx300": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/vxlan/vx100": {
+      "vni": 100,
+      "local": "10.3.0.101",
+      "remote": "10.3.0.102",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l1/vxlan/vx200": {
+      "vni": 200,
+      "local": "10.3.0.101",
+      "remote": "10.3.0.102",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l1/vxlan/vx300": {
+      "vni": 300,
+      "local": "10.3.0.101",
+      "remote": "10.3.0.103",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l2/ovs-port/eth3": {
+      "bridge": "br-tenant",
+      "tag": 10,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l2/ovs-port/eth4": {
+      "bridge": "br-tenant",
+      "tag": 20,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l2/ovs-port/vx100": {
+      "bridge": "br-tenant",
+      "tag": 10,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l2/ovs-port/vx200": {
+      "bridge": "br-tenant",
+      "tag": 20,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l2/vxlan/vx100": {
+      "vni": 100,
+      "local": "10.3.0.102",
+      "remote": "10.3.0.101",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l2/vxlan/vx200": {
+      "vni": 200,
+      "local": "10.3.0.102",
+      "remote": "10.3.0.101",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l3/ovs-port/eth3": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l3/ovs-port/eth4": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l3/ovs-port/vx300": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l3/vxlan/vx300": {
+      "vni": 300,
+      "local": "10.3.0.103",
+      "remote": "10.3.0.101",
+      "dstport": 4789,
+      "learning": false
+    }
+  },
+  "fingerprint_before": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "fingerprint_restored": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "endpoint_pids": {
+    "a1": 28,
+    "b1": 31,
+    "sensor": 34,
+    "a2": 37,
+    "b2": 40,
+    "cctv": 43,
+    "door": 46
+  }
+}

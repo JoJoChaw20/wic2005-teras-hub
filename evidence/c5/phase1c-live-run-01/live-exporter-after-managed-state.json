@@ -1,0 +1,181 @@
+{
+  "check": "managed_state",
+  "fingerprints": {
+    "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+    "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+    "in_sync": true
+  },
+  "in_sync": true,
+  "operations": [
+    "op-83adaa84d70e.json",
+    "op-a3488073ae32.json",
+    "op-c8832ddd2459.json",
+    "op-f616641960cb.json"
+  ],
+  "endpoints": {
+    "a1": {
+      "links": [
+        "lo",
+        "eth0"
+      ],
+      "addresses": [
+        "127.0.0.1",
+        "::1",
+        "10.3.1.10",
+        "fd00:4903:1::10",
+        "fe80::ff:fe03:1"
+      ],
+      "routes_v4": [
+        {
+          "dst": "10.3.1.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.3.1.10",
+          "flags": []
+        }
+      ],
+      "routes_v6": [
+        {
+          "dst": "fd00:4903:1::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "a2": {
+      "links": [
+        "lo",
+        "eth0"
+      ],
+      "addresses": [
+        "127.0.0.1",
+        "::1",
+        "10.3.1.20",
+        "fd00:4903:1::20",
+        "fe80::ff:fe03:2"
+      ],
+      "routes_v4": [
+        {
+          "dst": "10.3.1.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.3.1.20",
+          "flags": []
+        }
+      ],
+      "routes_v6": [
+        {
+          "dst": "fd00:4903:1::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "b1": {
+      "links": [
+        "lo",
+        "eth0"
+      ],
+      "addresses": [
+        "127.0.0.1",
+        "::1",
+        "10.3.1.10",
+        "fd00:4903:1::10",
+        "fe80::ff:fe03:3"
+      ],
+      "routes_v4": [
+        {
+          "dst": "10.3.1.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.3.1.10",
+          "flags": []
+        }
+      ],
+      "routes_v6": [
+        {
+          "dst": "fd00:4903:1::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "b2": {
+      "links": [
+        "lo",
+        "eth0"
+      ],
+      "addresses": [
+        "127.0.0.1",
+        "::1",
+        "10.3.1.20",
+        "fd00:4903:1::20",
+        "fe80::ff:fe03:4"
+      ],
+      "routes_v4": [
+        {
+          "dst": "10.3.1.0/24",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "10.3.1.20",
+          "flags": []
+        }
+      ],
+      "routes_v6": [
+        {
+          "dst": "fd00:4903:1::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "eth0",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    }
+  }
+}

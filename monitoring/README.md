@@ -1,5 +1,13 @@
 # C5 monitoring
 
+For the opt-in C4 namespace probes and manual live checks, see [Phase 1A](LIVE_PHASE_1A.md).
+For the local collector's bounded history and freshness checks, see [Phase 1B](LIVE_PHASE_1B.md). For the opt-in C4 live exporter, Grafana dashboard and local alert delivery, see [Phase 1C](LIVE_PHASE_1C.md). The standalone Compose demo remains available below.
+
+The [Phase 3 observer](../recovery/PHASE_3.md) reads the same schema-v2 history
+and brackets the original probe timestamps with C4 managed-state readbacks.
+The [Phase 4 lab](../recovery/PHASE_4.md) adds independent endpoint controls
+for the exact guarded repair and preserves the existing Grafana notification path.
+
 The Python exporter sends ICMP echo requests and opens TCP connections from its own network namespace. It exposes the latest observations at `/metrics`. Prometheus scrapes the exporter and stores a timestamped history in the `prometheus-data` Docker volume. Grafana provisions a Prometheus data source and a dashboard for RTT, packet loss, link reachability, TCP reachability, probe freshness and scrape status. The design follows [ADR-005](../docs/adr/ADR-005.md).
 
 ```text
@@ -59,6 +67,8 @@ ICMP and TCP run on independent schedules for each target. A probe error such as
 
 ## Configure and integrate
 
+The settings in this section apply to the standalone active-probe exporter. C4-managed monitoring uses the snapshot reader and deployment in the [Phase 1C guide](LIVE_PHASE_1C.md).
+
 Copy [config/targets.yml](config/targets.yml) for each probe source. Set `source` to the actual probe location, and set a unique `name`, `tenant` and reachable IP address or DNS `address` for each target. Set `tcp_port: 8080` on the A2 entry in A1's configuration. Omit `tcp_port` for ICMP-only targets. Use an explicit IPv4 address from C2 for the ADR-005 A1-to-A2 service test. Set `environment: live` after confirming the target addresses and probe placement. Target metrics carry the environment, source, tenant, name and address as labels. TCP adds the port.
 
 Tune `interval_seconds`, `ping_count`, `timeout_seconds` and `stale_after_seconds` in the target file. Unknown keys, malformed addresses and invalid intervals or ports fail at startup. The demo schedules each probe every five seconds with a 30-second freshness window and a one-second ping reply wait. TCP shares one `timeout_seconds` budget across hostname resolution and connection attempts. If resolution exceeds the budget, the exporter stops the resolver process and reports **Unknown**. A connection timeout reports **Down**. Numeric addresses skip DNS and identify the exact endpoint. The ICMP batch can take longer than the configured interval.
@@ -99,4 +109,4 @@ The tests use ICMP command fixtures, Prometheus metric exposition and disposable
 
 ## Limitations
 
-ICMP is an end-to-end reachability signal. Filtering or rate limiting can look like loss and a working alternate route can hide an individual interface failure. TCP confirms a handshake only. Overlapping tenants require separate probe vantage points. The non-root exporter needs permission to send ICMP echo requests in its deployed namespace. Resolver process startup and cleanup can add operating-system overhead to the TCP deadline. Grafana alert delivery and live recovery integration remain pending.
+ICMP is an end-to-end reachability signal. Filtering or rate limiting can look like loss and a working alternate route can hide an individual interface failure. Standalone TCP confirms a handshake. Overlapping tenants require separate probe vantage points. The standalone non-root exporter needs permission to send ICMP echo requests in its deployed namespace. Resolver process startup and cleanup can add operating-system overhead to its TCP deadline. Phase 1C provides a separate local alert delivery path. Live recovery mutation remains disabled.

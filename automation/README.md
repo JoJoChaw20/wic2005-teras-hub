@@ -47,25 +47,27 @@ to change is refused with `needs_physical_change`; rebuild instead.
 
 ## API
 
-Loopback only (`127.0.0.1` or `::1`, default port 8767). Every request needs
-`Authorization: Bearer <token>` with the same `TERAS_HUB_MANAGEMENT_TOKEN` and the
-same token checks as the C6 service (ADR-006). The audit log holds fixed event
-names and server-made IDs only.
+Loopback only (`127.0.0.1` or `::1`, default port 8767). Every request uses
+`Authorization: Bearer <token>` with C6 token validation. C4 derives the role from
+the credential. An enrolled C5 recovery credential can read a three-field state
+summary. The operator uses the routes below. See [Phase 2A](PHASE_2A.md) for the
+permission matrix, ownership, credential options, and evidence procedure.
 
 | Method and path | Body | Result |
 |---|---|---|
 | `GET /state` | – | Managed readback, both fingerprints, `in_sync` |
 | `POST /plan` | `{"intent": "baseline"}` | Plan ID, ordered changes, fingerprints, `drift` flag |
-| `POST /apply` | `{"plan_id": "plan-…"}` (optional `"origin": "c5"`) | Operation: steps, writes, verification, rollback |
+| `POST /apply` | `{"plan_id": "plan-…"}` | Operation: steps, writes, verification, rollback |
 | `GET /plans/{id}`, `GET /operations/{id}` | – | Stored plan or operation |
 
 Built-in intent names: `baseline`, `invalid-example`, `no-ipv6-service`
 (baseline without rules 20/21, used to show a real change and its revert).
 
-**C5 rule-10 repair.** C5 calls `POST /plan` with `baseline` and `POST /apply` with
-`"origin": "c5"`. Under the writer lock C4 then refuses if
-`recovery/config/modes.json` has maintenance or experiment on, and refuses any
-plan that does more than re-add missing baseline rule 10 (ADR-005).
+**C5 recovery.** The general plan and apply routes remain operator-only.
+See [Phase 2B and 2C](PHASE_2BC.md) for the separate rule-10 API, authorization,
+durable operation records and live refusal behavior.
+The [Phase 4 lab contract](../recovery/PHASE_4.md) describes the separate live
+opt-in, protected deadline and pre- and post-operation checks.
 
 ## Run it
 

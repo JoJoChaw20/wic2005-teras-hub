@@ -1,0 +1,11 @@
+﻿teras-phase4-3adc2ce75e-lab
+Lab exit: false 0 0
+teras-phase4-3adc2ce75e-lab
+teras-phase4-3adc2ce75e-monitor
+Untagged: teras-c5-live:phase3-3adc2ce75e
+Deleted: sha256:ea2fc6a0af1684a190fbf8e4eeb5a4b4324ee4ae8da1b7c9484d7c1a6193e890
+Untagged: teras-c3:phase4-3adc2ce75e
+Deleted: sha256:ddae5e098ece13da4c8d2b825d8214ce847e124cca8b8f0f32c3025c2adb6fb9
+Untagged: teras-c2:phase4-3adc2ce75e
+Deleted: sha256:1c9d270df6e5e6d61d50201b6bb9906c7ca5b3bc04a077e07ce0d1225378a35e
+Verified that the dedicated containers, volumes, networks, image tags and Grafana password file are absent.

@@ -1,0 +1,24 @@
+﻿## feature/c5-c6-integration
+ M automation/c4/__main__.py
+ M automation/c4/runtime.py
+ M comparison/probes.py
+ M monitoring/README.md
+?? evidence/c5/phase1a-live-run-01/
+?? monitoring/LIVE_PHASE_1A.md
+?? monitoring/live_monitor.py
+?? monitoring/live_probe.py
+?? monitoring/tests/test_live_monitor.py
+fefa765332776575df027e4abccd550153c9d708
+ automation/c4/__main__.py | 15 +++++++++++++--
+ automation/c4/runtime.py  |  2 ++
+ comparison/probes.py      | 20 +++++++++++++++-----
+ monitoring/README.md      |  2 ++
+ 4 files changed, 32 insertions(+), 7 deletions(-)
+D02EAB6252F6A0E01C6030521B4868E2D61E05FE2BF149B7926ABD06CE19FA94 automation\c4\__main__.py
+859CBF95B724C57B6C37AD1168FDD855E4C4E2AC0919E6E341E150B0148E420D automation\c4\runtime.py
+109819210D2F36F276040B48D4A0C26D8C756A55E63060E93461CD492C04B198 comparison\probes.py
+19EC188955D3DAE55AF1C8F513DA11E77E531B886F8AF77501742DF33BAD1487 monitoring\README.md
+C61CB3A2861D417542EBBBC900381C12DE6FDFCECD39350FA59E18B3DADAD6A4 monitoring\LIVE_PHASE_1A.md
+AA4564E7FBC1E66B6E4B8FDDA3DF088BF3AD81B23DA683A3DD1F9D65D53CCDE6 monitoring\live_monitor.py
+8B67876DC813F585195C60C58A856325FB0E978ED0143CBF177BF4602DD9FE43 monitoring\live_probe.py
+1887C71E8D03B3538EEAE916BCA0C2A338067B00DE91F780174701D7ECE35133 monitoring\tests\test_live_monitor.py

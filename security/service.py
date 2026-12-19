@@ -34,14 +34,21 @@ class TokenAuth:
         self._digest = hashlib.sha256(token.encode("ascii")).digest()
 
     def accepts(self, headers):
-        values = headers.get_all("Authorization", [])
-        if len(values) != 1:
-            return False
-        scheme, _, value = values[0].partition(" ")
-        if scheme.lower() != "bearer" or not TOKEN_FORMAT.fullmatch(value):
-            return False
-        candidate = hashlib.sha256(value.encode("ascii")).digest()
+        candidate = bearer_digest(headers)
+        return candidate is not None and self.matches_digest(candidate)
+
+    def matches_digest(self, candidate):
         return hmac.compare_digest(candidate, self._digest)
+
+
+def bearer_digest(headers):
+    values = headers.get_all("Authorization", [])
+    if len(values) != 1:
+        return None
+    scheme, _, value = values[0].partition(" ")
+    if scheme.lower() != "bearer" or not TOKEN_FORMAT.fullmatch(value):
+        return None
+    return hashlib.sha256(value.encode("ascii")).digest()
 
 
 class Audit:

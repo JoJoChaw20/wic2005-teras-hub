@@ -1,0 +1,821 @@
+﻿diff --git a/automation/README.md b/automation/README.md
+index 5ba3c82..8fbb1a3 100644
+--- a/automation/README.md
++++ b/automation/README.md
+@@ -47,25 +47,24 @@ to change is refused with `needs_physical_change`; rebuild instead.
+ 
+ ## API
+ 
+-Loopback only (`127.0.0.1` or `::1`, default port 8767). Every request needs
+-`Authorization: Bearer <token>` with the same `TERAS_HUB_MANAGEMENT_TOKEN` and the
+-same token checks as the C6 service (ADR-006). The audit log holds fixed event
+-names and server-made IDs only.
++Loopback only (`127.0.0.1` or `::1`, default port 8767). Every request uses
++`Authorization: Bearer <token>` with C6 token validation. C4 derives the role from
++the credential. An enrolled C5 recovery credential can read a three-field state
++summary. The operator uses the routes below. See [Phase 2A](PHASE_2A.md) for the
++permission matrix, ownership, credential options, and evidence procedure.
+ 
+ | Method and path | Body | Result |
+ |---|---|---|
+ | `GET /state` | – | Managed readback, both fingerprints, `in_sync` |
+ | `POST /plan` | `{"intent": "baseline"}` | Plan ID, ordered changes, fingerprints, `drift` flag |
+-| `POST /apply` | `{"plan_id": "plan-…"}` (optional `"origin": "c5"`) | Operation: steps, writes, verification, rollback |
++| `POST /apply` | `{"plan_id": "plan-…"}` | Operation: steps, writes, verification, rollback |
+ | `GET /plans/{id}`, `GET /operations/{id}` | – | Stored plan or operation |
+ 
+ Built-in intent names: `baseline`, `invalid-example`, `no-ipv6-service`
+ (baseline without rules 20/21, used to show a real change and its revert).
+ 
+-**C5 rule-10 repair.** C5 calls `POST /plan` with `baseline` and `POST /apply` with
+-`"origin": "c5"`. Under the writer lock C4 then refuses if
+-`recovery/config/modes.json` has maintenance or experiment on, and refuses any
+-plan that does more than re-add missing baseline rule 10 (ADR-005).
++**C5 recovery.** Both mutation endpoints deny the recovery role in Phase 2A.
++The rule-10 restoration contract in ADR-005 remains future work for the live API.
+ 
+ ## Run it
+ 
+diff --git a/automation/c4/__main__.py b/automation/c4/__main__.py
+index c068af4..9cf3bc1 100644
+--- a/automation/c4/__main__.py
++++ b/automation/c4/__main__.py
+@@ -73,9 +73,24 @@ def rebuild(args, parser):
+ 
+ 
+ def serve(args, parser):
+-    from security.service import TOKEN_ENV, TokenAuth
++    from security.service import TOKEN_ENV, ConfigurationError
++    from automation.c4.auth import PrincipalAuth, read_token_file
+     from automation.c4.service import Audit, ChangeServer
+-    auth = TokenAuth(os.environ.pop(TOKEN_ENV, None))
++    if not 0 <= args.port <= 65535:
++        parser.error("invalid listener port")
++    operator = os.environ.pop(TOKEN_ENV, None)
++    try:
++        if args.operator_token_file is not None:
++            if operator is not None:
++                raise ConfigurationError("choose either the C4 operator token file or the legacy environment token")
++            operator = read_token_file(args.operator_token_file)
++        recovery = read_token_file(args.recovery_token_file) if args.recovery_token_file is not None else None
++        auth = PrincipalAuth(operator, recovery)
++    except ConfigurationError as error:
++        print(str(error), file=sys.stderr)
++        return 1
++    finally:
++        operator = recovery = None
+     extra = {}
+     for item in args.intent:
+         name, _, path = item.partition("=")
+@@ -137,6 +152,8 @@ def main():
+     p = sub.add_parser("serve")
+     p.add_argument("--bind", choices=("127.0.0.1", "::1"), default="127.0.0.1")
+     p.add_argument("--port", type=int, default=8767)
++    p.add_argument("--operator-token-file", type=Path, help="owner-only bearer credential for the operator")
++    p.add_argument("--recovery-token-file", type=Path, help="owner-only bearer credential for read-only C5 access")
+     p.add_argument("--build", action="store_true", help="apply the baseline before serving")
+     p.add_argument("--monitor", action="store_true", help="start namespace monitoring after --build")
+     p.add_argument("--monitor-share", type=Path, help="dedicated shared snapshot directory for the live exporter")
+diff --git a/automation/c4/demo.py b/automation/c4/demo.py
+index fd2cc95..bd079cd 100644
+--- a/automation/c4/demo.py
++++ b/automation/c4/demo.py
+@@ -6,12 +6,13 @@ failure is a declared test hook and is labelled as such in the evidence.
+ """
+ import http.client
+ import json
++import secrets
+ import threading
+ import time
+ 
+ from automation.c4.runtime import Runtime, save
+ from automation.c4.service import Audit, ChangeServer
+-from security.service import TokenAuth
++from automation.c4.auth import PrincipalAuth
+ 
+ RULE10 = "cookie=0xc300000a0000/0xffffffffffffffff"
+ 
+@@ -53,7 +54,8 @@ def run(out, token, skip_traffic=False, traffic=None):
+         runtime.start()
+         engine, lab, driver = runtime.engine, runtime.lab, runtime.engine.driver
+         audit = Audit(out / "audit.jsonl")
+-        server = ChangeServer("127.0.0.1", 0, TokenAuth(token), engine, audit)
++        recovery_token = secrets.token_urlsafe(32)
++        server = ChangeServer("127.0.0.1", 0, PrincipalAuth(token, recovery_token), engine, audit)
+         threading.Thread(target=server.serve_forever, daemon=True).start()
+         api = Client(server.server_port, token)
+         writes = lambda: len(driver.writes)  # noqa: E731
+@@ -171,27 +173,21 @@ def run(out, token, skip_traffic=False, traffic=None):
+                   injected="admission:2 (TEST HOOK)", undone=op["rollback"]["undone"],
+                   writes=op["write_count"])
+ 
+-        # 10. C5 contract: recovery is refused in experiment mode and outside policy scope,
+-        #     and allowed for the rule-10 repair otherwise.
+-        save(out / "modes.json", {"maintenance": False, "experiment": True})
++        # 10. C5 is read-only in Phase 2A. An operator restores the earlier test drift.
+         status, plan = api.call("POST", "/plan", {"intent": "baseline"})
+-        blocked = api.call("POST", "/apply", {"plan_id": plan["id"], "origin": "c5"})
+-        save(out / "modes.json", {"maintenance": False, "experiment": False})
+-        lab.vty("s2", "-c", "configure terminal", "-c", "interface eth1", "-c", "ip ospf cost 40")
+-        status, wide = api.call("POST", "/plan", {"intent": "baseline"})
+-        scope = api.call("POST", "/apply", {"plan_id": wide["id"], "origin": "c5"})
+-        lab.vty("s2", "-c", "configure terminal", "-c", "interface eth1", "-c", "ip ospf cost 10")
+-        status, plan = api.call("POST", "/plan", {"intent": "baseline"})
+-        status, op = api.call("POST", "/apply", {"plan_id": plan["id"], "origin": "c5"})
+-        save(out / "steps/10-c5-rule10.json", op)
+-        rec.check("c5-recovery", "C5 blocked in experiment mode and for non-policy changes; "
+-                  "rule-10 repair allowed",
+-                  blocked[1].get("error") == "recovery_blocked" and scope[1].get("error") ==
+-                  "recovery_scope" and op["status"] == "succeeded"
+-                  and [c["id"] for c in plan["changes"]] == ["l1/flows/br-policy"]
+-                  and fp() == built_fp,
+-                  experiment_mode=blocked[1].get("error"), wider_plan=scope[1].get("error"),
+-                  repair_writes=op["write_count"])
++        prior = fp(), writes()
++        read, summary = api.call("GET", "/state", token=recovery_token)
++        denied = api.call("POST", "/apply", {"plan_id": plan["id"]}, token=recovery_token)[0]
++        spoof = api.call("POST", "/apply", {"plan_id": plan["id"], "origin": "c5"})[0]
++        rec.check("c5-read-only", "recovery can read fingerprints; recovery apply and origin spoofing are denied",
++                  read == 200 and summary.get("observed_fingerprint") == prior[0]
++                  and denied == spoof == 403 and (fp(), writes()) == prior,
++                  recovery_apply=denied, operator_spoof=spoof, rejected_writes=writes() - prior[1])
++        status, op = api.call("POST", "/apply", {"plan_id": plan["id"]})
++        save(out / "steps/10-operator-restore.json", op)
++        rec.check("operator-restore", "operator restores the baseline after the test drift",
++                  status == 200 and op["origin"] == "operator" and fp() == built_fp,
++                  restoration_writes=op["write_count"])
+ 
+         # Bundle atomicity on the switch itself: one rejected flow -> nothing applied.
+         intent, _, c2 = engine.check_intent("baseline")
+diff --git a/automation/c4/engine.py b/automation/c4/engine.py
+index f625e4e..ea8f825 100644
+--- a/automation/c4/engine.py
++++ b/automation/c4/engine.py
+@@ -17,6 +17,7 @@ from pathlib import Path
+ import yaml
+ 
+ from automation.c4 import model
++from automation.c4.auth import OPERATOR, RECOVERY
+ from automation.validate import fingerprint, validate
+ from comparison.policy import check_supported
+ from topology.model import compile_plan
+@@ -136,6 +137,7 @@ class Engine:
+         observed = self.observe(desired)
+         changes = model.delta(desired, observed)
+         plan = dict(id="plan-" + uuid.uuid4().hex[:12], created=now(), intent=name,
++                    principal=OPERATOR,
+                     intent_fingerprint=digest,
+                     observed_fingerprint=self.observed_fingerprint(observed),
+                     status="planned", changes=changes, summary=self._summary(changes),
+@@ -178,16 +180,25 @@ class Engine:
+                 return flag
+         return None
+ 
+-    def apply(self, plan_id, origin="operator"):
++    def apply(self, plan_id, origin=OPERATOR, *, principal=None):
++        if (origin not in (OPERATOR, RECOVERY)
++                or (principal is not None and (principal != OPERATOR or origin != principal))):
++            raise Rejected("authorization_failed", status=403)
+         if not self.lock.acquire(blocking=False):
+             raise Rejected("writer_busy", "another apply holds the single-writer lock")
+         try:
+-            op = self._apply_locked(plan_id, origin)
+-            self._save("operations", op)
+-            return op
++            if principal is not None and self.load_for("plans", plan_id, principal) is None:
++                raise Rejected("unknown_plan", status=404)
++            plan = self.plans.get(plan_id, {}).get("plan")
++            status = plan["status"] if plan is not None else None
++            try:
++                op = self._apply_locked(plan_id, origin)
++                self._save("operations", op)
++                return op
++            finally:
++                if plan is not None and plan["status"] != status:
++                    self._save("plans", plan)
+         finally:
+-            if plan_id in self.plans:
+-                self._save("plans", self.plans[plan_id]["plan"])
+             self.lock.release()
+ 
+     def _apply_locked(self, plan_id, origin):
+@@ -200,7 +211,7 @@ class Engine:
+         plan = record["plan"]
+         if plan["status"] != "planned":
+             raise Rejected("plan_already_used", f"plan status is {plan['status']}")
+-        if origin == "c5":
++        if origin == RECOVERY:
+             blocked = self._modes_block()
+             if blocked:
+                 raise Rejected("recovery_blocked", f"{blocked} mode is on")
+@@ -227,7 +238,7 @@ class Engine:
+             raise Rejected("stale_plan", "device configuration changed since plan")
+         assert len(self.driver.writes) == writes_before
+         plan["status"] = "applying"
+-        op = dict(id="op-" + uuid.uuid4().hex[:12], plan_id=plan_id, origin=origin,
++        op = dict(id="op-" + uuid.uuid4().hex[:12], plan_id=plan_id, origin=origin, principal=origin,
+                   intent=plan["intent"], intent_fingerprint=digest, started=now(),
+                   status="running", steps=[], verification=None, rollback=None)
+         self.operations[op["id"]] = op
+@@ -356,11 +367,14 @@ class Engine:
+ 
+     def load(self, kind, record_id):
+         """A plan or operation from memory, else from the on-disk history."""
++        prefix = {"plans": "plan", "operations": "op"}.get(kind)
++        if prefix is None or not re.fullmatch(rf"{prefix}-[0-9a-f]{{12}}", record_id):
++            return None
+         live = self.plans.get(record_id, {}).get("plan") if kind == "plans" else \
+             self.operations.get(record_id)
+         if live is not None:
+             return live
+-        if self.store and re.fullmatch(r"(plan|op)-[0-9a-f]{12}", record_id):
++        if self.store:
+             path = self.store / kind / f"{record_id}.json"
+             if path.exists():
+                 record = json.loads(path.read_text())
+@@ -369,6 +383,15 @@ class Engine:
+                 return record
+         return None
+ 
++    def load_for(self, kind, record_id, principal):
++        if principal != OPERATOR:
++            return None
++        record = self.load(kind, record_id)
++        # Pre-2A history is operator-readable; its plans still expire on restart.
++        if record is not None and record.get("principal", OPERATOR) == principal:
++            return record
++        return None
++
+     def operation(self, op_id):
+         record = self.load("operations", op_id)
+         if record is None:
+diff --git a/automation/c4/service.py b/automation/c4/service.py
+index 57862d8..26751d9 100644
+--- a/automation/c4/service.py
++++ b/automation/c4/service.py
+@@ -1,14 +1,5 @@
+-"""C4 change service over HTTP (ADR-004 endpoints, ADR-006 access rules).
++"""Loopback C4 API with role admission and operator-owned change history."""
+ 
+-GET  /state              managed readback, both fingerprints, in-sync flag
+-POST /plan               {"intent": "<catalog name>"}  read-only; returns plan with ID
+-POST /apply              {"plan_id": "...", "origin": "operator"|"c5"}  locked; returns operation
+-GET  /plans/<id>         a recorded plan
+-GET  /operations/<id>    steps, writes, verification, rollback
+-
+-Loopback only; every request needs the C6 bearer token (same variable and checks).
+-Clients choose an intent *name* from a catalog fixed at startup, never a path.
+-"""
+ import json
+ import re
+ import socket
+@@ -17,21 +8,30 @@ from datetime import datetime, timezone
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+ from socketserver import TCPServer
+ 
++from automation.c4.auth import OPERATOR, RECOVERY, PrincipalAuth
+ from automation.c4.engine import Rejected
+-from security.service import LISTENERS, TokenAuth, unique_fields
++from security.service import LISTENERS, unique_fields
+ 
+ MAX_BODY = 4096
+-ID = re.compile(r"(plan|op)-[0-9a-f]{12}")
++PLAN_ID = re.compile(r"plan-[0-9a-f]{12}")
++RECORD_ROUTE = re.compile(r"/(?:plans/plan-|operations/op-)[0-9a-f]{12}")
++ROUTES = {
++    "/state": ("GET", frozenset({OPERATOR, RECOVERY})),
++    "/plan": ("POST", frozenset({OPERATOR})),
++    "/apply": ("POST", frozenset({OPERATOR})),
++}
++HISTORY_ACCESS = "GET", frozenset({OPERATOR})
++RECOVERY_STATE_FIELDS = ("intent_fingerprint", "observed_fingerprint", "in_sync")
+ 
+ 
+ class Audit:
+-    """Fixed event names plus server-generated IDs only; never request bodies or tokens."""
++    """Record fixed events, trusted role labels and server-generated record IDs."""
+ 
+     def __init__(self, path):
+         self.path, self.lock = path, threading.Lock()
+ 
+-    def record(self, event, **ids):
+-        line = dict(timestamp=datetime.now(timezone.utc).isoformat(), event=event, **ids)
++    def record(self, event, **fields):
++        line = dict(timestamp=datetime.now(timezone.utc).isoformat(), event=event, **fields)
+         with self.lock, self.path.open("a", encoding="utf-8") as stream:
+             stream.write(json.dumps(line) + "\n")
+ 
+@@ -40,11 +40,16 @@ class Handler(BaseHTTPRequestHandler):
+     server_version = "TerasC4"
+     sys_version = ""
+ 
++    def setup(self):
++        self.request.settimeout(10)
++        self.principal = None
++        super().setup()
++
+     def log_message(self, *args):
+         pass
+ 
+     def send_error(self, code, message=None, explain=None):
+-        self.reply(code, {"error": "invalid_http_request"})
++        self.reject(code, "invalid_http_request")
+ 
+     def reply(self, code, payload):
+         body = json.dumps(payload, indent=1).encode()
+@@ -56,90 +61,131 @@ class Handler(BaseHTTPRequestHandler):
+         self.send_header("Connection", "close")
+         if code == 401:
+             self.send_header("WWW-Authenticate", "Bearer")
++        if code == 405:
++            self.send_header("Allow", self.allowed_method)
+         self.end_headers()
+-        self.wfile.write(body)
++        if getattr(self, "command", None) != "HEAD":
++            self.wfile.write(body)
+ 
+-    def authorised(self):
+-        if self.server.auth.accepts(self.headers):
+-            return True
+-        self.server.audit.record("c4_authentication_failed")
+-        self.reply(401, {"error": "authentication_failed"})
++    def audit(self, event, **fields):
++        try:
++            self.server.audit.record(event, principal=self.principal, **fields)
++        except OSError:
++            self.reply(503, {"error": "audit_unavailable"})
++            return False
++        return True
++
++    def reject(self, status, reason):
++        if self.audit(f"c4_{reason}"):
++            self.reply(status, {"error": reason})
+         return False
+ 
++    def parse_request(self):
++        if not super().parse_request():
++            return False
++        if self.headers.defects:
++            return self.reject(400, "invalid_http_request")
++        self.principal = self.server.auth.authenticate(self.headers)
++        if self.principal is None:
++            return self.reject(401, "authentication_failed")
++        # BaseHTTPRequestHandler normalizes leading slashes, so use the raw target.
++        path = self.requestline.split()[1]
++        route = ROUTES.get(path)
++        if RECORD_ROUTE.fullmatch(path):
++            path = path.rsplit("/", 1)[0] + "/{id}"
++            route = HISTORY_ACCESS
++        if route is None:
++            return self.reject(404, "route_rejected")
++        self.allowed_method, principals = route
++        if self.principal not in principals:
++            return self.reject(403, "authorization_failed")
++        if self.command != self.allowed_method:
++            return self.reject(405, "method_rejected")
++        if self.headers.get("Transfer-Encoding") is not None or self.headers.get("Expect") is not None:
++            return self.reject(400, "malformed_request")
++        return self.audit("c4_request_admitted", route=path)
++
+     def body(self):
+         lengths = self.headers.get_all("Content-Length", [])
+-        if (len(lengths) != 1 or not lengths[0].isdigit() or not 0 < int(lengths[0]) <= MAX_BODY
+-                or self.headers.get_content_type() != "application/json"
+-                or self.headers.get("Transfer-Encoding") is not None):
++        types = self.headers.get_all("Content-Type", [])
++        if (len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,8}", lengths[0])
++                or len(types) != 1 or self.headers.get_content_type() != "application/json"):
++            raise ValueError
++        size = int(lengths[0])
++        if not 0 < size <= MAX_BODY:
+             raise ValueError
+-        data = json.loads(self.rfile.read(int(lengths[0])).decode(), object_pairs_hook=unique_fields)
++        payload = self.rfile.read(size)
++        if len(payload) != size:
++            raise ValueError
++        data = json.loads(payload.decode("utf-8"), object_pairs_hook=unique_fields)
+         if type(data) is not dict or any(type(v) is not str for v in data.values()):
+             raise ValueError
+         return data
+ 
+-    def run(self, event, fn, **ids):
++    def run(self, event, fn):
+         try:
+-            result = fn()
++            return fn()
+         except Rejected as error:
+-            self.server.audit.record(f"{event}_rejected", reason=error.code, **ids)
+-            self.reply(error.status, {"error": error.code, "detail": error.detail})
+-            return
+-        except Exception:  # noqa: BLE001 - fixed reply, no internals to the client
+-            self.server.audit.record(f"{event}_failed", **ids)
+-            self.reply(503, {"error": "device_read_failed"})
+-            return
+-        return result
++            if self.audit(f"{event}_rejected", reason=error.code):
++                self.reply(error.status, {"error": error.code})
++        except Exception:  # fixed response for validation, read or store failures
++            if self.audit(f"{event}_failed"):
++                self.reply(503, {"error": "device_read_failed"})
++        return None
+ 
+     def do_GET(self):
+-        if not self.authorised():
+-            return
+-        path = self.path
+         engine = self.server.engine
+-        if path == "/state":
++        if self.path == "/state":
+             name = engine.active_intent[0] if engine.active_intent else "baseline"
+-            result = self.run("c4_state", lambda: engine.state(name))
++
++            def state():
++                result = engine.state(name)
++                if self.principal == RECOVERY:
++                    return {field: result[field] for field in RECOVERY_STATE_FIELDS}
++                return result
++
++            result = self.run("c4_state", state)
+             if result is not None:
+                 self.reply(200, result)
+             return
+-        match = re.fullmatch(r"/(plans|operations)/([^/]+)", path)
+-        if match and ID.fullmatch(match.group(2)):
+-            record = engine.load(match.group(1), match.group(2))
+-            if record is not None:
+-                self.reply(200, record)
+-                return
+-            self.reply(404, {"error": "not_found"})
+-            return
+-        self.reply(404, {"error": "route_rejected"})
++        _, kind, record_id = self.path.split("/")
++
++        def owned_record():
++            record = engine.load_for(kind, record_id, self.principal)
++            if record is None:
++                raise Rejected("not_found", status=404)
++            return record
++
++        record = self.run("c4_history", owned_record)
++        if record is not None:
++            self.reply(200, record)
+ 
+     def do_POST(self):
+-        if not self.authorised():
+-            return
+         try:
+             data = self.body()
+-        except (ValueError, UnicodeDecodeError, OSError):
+-            self.reply(400, {"error": "malformed_request"})
++        except (OSError, RecursionError, ValueError):
++            self.reject(400, "malformed_request")
+             return
+         engine = self.server.engine
+         if self.path == "/plan" and set(data) == {"intent"}:
+             plan = self.run("c4_plan", lambda: engine.plan(data["intent"]))
+-            if plan is not None:
+-                self.server.audit.record("c4_plan_created", plan=plan["id"],
+-                                         changes=len(plan["changes"]))
++            if plan is not None and self.audit("c4_plan_created", plan=plan["id"], changes=len(plan["changes"])):
+                 self.reply(200, plan)
+             return
+-        if self.path == "/apply" and {"plan_id"} <= set(data) <= {"plan_id", "origin"}:
+-            origin = data.get("origin", "operator")
+-            if origin not in ("operator", "c5") or not ID.fullmatch(data["plan_id"]):
+-                self.reply(400, {"error": "malformed_request"})
++        if self.path == "/apply" and {"plan_id"} <= data.keys() <= {"plan_id", "origin"}:
++            if not PLAN_ID.fullmatch(data["plan_id"]):
++                self.reject(400, "malformed_request")
++                return
++            if data.get("origin", self.principal) != self.principal:
++                self.reject(403, "authorization_failed")
+                 return
+-            op = self.run("c4_apply", lambda: engine.apply(data["plan_id"], origin),
+-                          plan=data["plan_id"])
+-            if op is not None:
+-                self.server.audit.record(f"c4_apply_{op['status']}", plan=op["plan_id"],
+-                                         operation=op["id"], writes=op["write_count"])
++            op = self.run("c4_apply", lambda: engine.apply(data["plan_id"], origin=self.principal,
++                                                          principal=self.principal))
++            if op is not None and self.audit(f"c4_apply_{op['status']}", plan=op["plan_id"],
++                                            operation=op["id"], writes=op["write_count"]):
+                 self.reply(200 if op["status"] == "succeeded" else 500, op)
+             return
+-        self.reply(404, {"error": "route_rejected"})
++        self.reject(404, "route_rejected")
+ 
+ 
+ class ChangeServer(ThreadingHTTPServer):
+@@ -149,8 +195,10 @@ class ChangeServer(ThreadingHTTPServer):
+     def __init__(self, address, port, auth, engine, audit):
+         if address not in LISTENERS:
+             raise ValueError("listener must be 127.0.0.1 or ::1")
+-        if type(auth) is not TokenAuth:
+-            raise ValueError("token authentication is required")
++        if type(port) is not int or not 0 <= port <= 65535:
++            raise ValueError("invalid listener port")
++        if type(auth) is not PrincipalAuth:
++            raise ValueError("C4 principal authentication is required")
+         self.address_family = LISTENERS[address]
+         self.auth, self.engine, self.audit = auth, engine, audit
+         super().__init__((address, port), Handler)
+@@ -160,3 +208,9 @@ class ChangeServer(ThreadingHTTPServer):
+             self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+         TCPServer.server_bind(self)
+         self.server_name, self.server_port = self.server_address[:2]
++
++    def handle_error(self, request, client_address):
++        try:
++            self.audit.record("c4_request_failed")
++        except OSError:
++            pass
+diff --git a/docs/adr/ADR-006.md b/docs/adr/ADR-006.md
+index 7edee39..b49695d 100644
+--- a/docs/adr/ADR-006.md
++++ b/docs/adr/ADR-006.md
+@@ -63,6 +63,14 @@
+ - Move to isolated HTTPS and scoped roles when administration grows, and test that too.
+ - Do not call the lab production-secure or encrypted without building and testing those protections.
+ 
++## Phase 2A implementation
++
++The C4 loopback API authenticates separate operator and optional C5 read-only
++credentials. The operator owns change plans and operations. C5 sees only the
++managed fingerprints and synchronization state. The C6 validation endpoint
++keeps its own existing authentication and allowlists. See the
++[Phase 2A API and acceptance procedure](../../automation/PHASE_2A.md).
++
+ ## Revision history
+ 
+ - 2026-12-12: first committed version (commit 9c5b3cf).
+diff --git a/security/README.md b/security/README.md
+index 7b0986b..1a6f31c 100644
+--- a/security/README.md
++++ b/security/README.md
+@@ -1,6 +1,6 @@
+ # C6 security
+ 
+-C6 implements the host-only management boundary in [ADR-006](../docs/adr/ADR-006.md). The current service supports intent validation through C1. C4's change pipeline and C2's topology and isolation verification are pending.
++C6 implements the host-only management boundary in [ADR-006](../docs/adr/ADR-006.md). The C6 service supports intent validation through C1. The separate [C4 change API](../automation/PHASE_2A.md) uses the same bearer validation and defines its own operator and recovery permissions.
+ 
+ ## Request flow
+ 
+diff --git a/security/service.py b/security/service.py
+index 5945c95..4a44665 100644
+--- a/security/service.py
++++ b/security/service.py
+@@ -34,16 +34,23 @@ class TokenAuth:
+         self._digest = hashlib.sha256(token.encode("ascii")).digest()
+ 
+     def accepts(self, headers):
+-        values = headers.get_all("Authorization", [])
+-        if len(values) != 1:
+-            return False
+-        scheme, _, value = values[0].partition(" ")
+-        if scheme.lower() != "bearer" or not TOKEN_FORMAT.fullmatch(value):
+-            return False
+-        candidate = hashlib.sha256(value.encode("ascii")).digest()
++        candidate = bearer_digest(headers)
++        return candidate is not None and self.matches_digest(candidate)
++
++    def matches_digest(self, candidate):
+         return hmac.compare_digest(candidate, self._digest)
+ 
+ 
++def bearer_digest(headers):
++    values = headers.get_all("Authorization", [])
++    if len(values) != 1:
++        return None
++    scheme, _, value = values[0].partition(" ")
++    if scheme.lower() != "bearer" or not TOKEN_FORMAT.fullmatch(value):
++        return None
++    return hashlib.sha256(value.encode("ascii")).digest()
++
++
+ class Audit:
+     def __init__(self, path):
+         self.path = path
+diff --git a/tests/test_c4_engine.py b/tests/test_c4_engine.py
+index 2b8c00e..ec53351 100644
+--- a/tests/test_c4_engine.py
++++ b/tests/test_c4_engine.py
+@@ -7,19 +7,24 @@ A1 gating, stale/lock/single-use refusals, rollback and the C5 limits.
+ import copy
+ import http.client
+ import json
++import os
+ import secrets
+ import shutil
+ import tempfile
+ import threading
+ import unittest
++from contextlib import closing
+ from pathlib import Path
++from unittest.mock import patch
+ 
+ import yaml
+ 
+ from automation.c4 import model
++from automation.c4.auth import PrincipalAuth, read_token_file
+ from automation.c4.driver import LabDriver
+ from automation.c4.engine import Engine, Rejected
+ from topology.model import compile_plan
++from security.service import ConfigurationError
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ BASELINE = ROOT / "intent/teras-hub.yaml"
+@@ -368,12 +373,13 @@ class EngineTests(unittest.TestCase):
+ class ServiceTests(unittest.TestCase):
+     def setUp(self):
+         from automation.c4.service import Audit, ChangeServer
+-        from security.service import TokenAuth
+         self.dir = tempfile.TemporaryDirectory()
+         self.token = secrets.token_urlsafe(32)
++        self.recovery = secrets.token_urlsafe(32)
+         self.engine, self.driver = make_engine()
+-        self.server = ChangeServer("127.0.0.1", 0, TokenAuth(self.token), self.engine,
+-                                   Audit(Path(self.dir.name) / "audit.jsonl"))
++        self.audit_path = Path(self.dir.name) / "audit.jsonl"
++        self.server = ChangeServer("127.0.0.1", 0, PrincipalAuth(self.token, self.recovery),
++                                   self.engine, Audit(self.audit_path))
+         threading.Thread(target=self.server.serve_forever, daemon=True).start()
+ 
+     def tearDown(self):
+@@ -399,8 +405,11 @@ class ServiceTests(unittest.TestCase):
+     def test_plan_apply_operation_roundtrip(self):
+         status, plan = self.call("POST", "/plan", {"intent": "baseline"})
+         self.assertEqual(status, 200)
+-        status, op = self.call("POST", "/apply", {"plan_id": plan["id"]})
++        self.assertEqual(plan["principal"], "operator")
++        status, op = self.call("POST", "/apply", {"plan_id": plan["id"], "origin": "operator"})
+         self.assertEqual((status, op["status"]), (200, "succeeded"))
++        self.assertEqual((op["principal"], op["origin"]), ("operator", "operator"))
++        self.assertEqual(self.call("POST", "/apply", {"plan_id": plan["id"]})[0], 409)
+         status, again = self.call("GET", f"/operations/{op['id']}")
+         self.assertEqual((status, again["id"]), (200, op["id"]))
+         self.assertTrue(self.call("GET", "/state")[1]["in_sync"])
+@@ -416,9 +425,162 @@ class ServiceTests(unittest.TestCase):
+ 
+     def test_refuses_non_loopback(self):
+         from automation.c4.service import ChangeServer
+-        from security.service import TokenAuth
+         with self.assertRaises(ValueError):
+-            ChangeServer("0.0.0.0", 0, TokenAuth(self.token), self.engine, None)
++            ChangeServer("0.0.0.0", 0, PrincipalAuth(self.token), self.engine, None)
++
++    def raw(self, method, path, headers, body=""):
++        with closing(http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)) as conn:
++            conn.putrequest(method, path)
++            for name, value in headers:
++                conn.putheader(name, value)
++            conn.endheaders(body.encode("utf-8"))
++            response = conn.getresponse()
++            return response.status, json.loads(response.read() or b"{}")
++
++    def test_recovery_state_and_endpoint_denials_never_reach_mutation(self):
++        plan = self.engine.plan("baseline")
++        status, summary = self.call("GET", "/state", token=self.recovery)
++        operator_state = self.call("GET", "/state")[1]
++        self.assertEqual(status, 200)
++        self.assertEqual(set(summary), {"in_sync", "intent_fingerprint", "observed_fingerprint"})
++        self.assertEqual(summary, {key: operator_state[key] for key in summary})
++        with (patch.object(self.engine, "plan", wraps=self.engine.plan) as create,
++              patch.object(self.engine, "apply", wraps=self.engine.apply) as apply,
++              patch.object(self.engine, "load_for", wraps=self.engine.load_for) as load):
++            for method, path, data in (
++                    ("POST", "/plan", {"intent": "baseline"}),
++                    ("POST", "/apply", {"plan_id": plan["id"], "origin": "operator"}),
++                    ("GET", f"/plans/{plan['id']}", None),
++                    ("GET", "/operations/op-000000000000", None)):
++                with self.subTest(path=path):
++                    self.assertEqual(self.call(method, path, data, token=self.recovery)[0], 403)
++            create.assert_not_called()
++            apply.assert_not_called()
++            load.assert_not_called()
++        self.assertEqual(self.driver.writes, [])
++        self.assertEqual(plan["status"], "planned")
++
++    def test_foreign_owner_never_enters_locked_mutation(self):
++        plan = self.engine.plan("baseline")
++        plan["principal"] = "c5"
++        with patch.object(self.engine, "_apply_locked", wraps=self.engine._apply_locked) as mutate:
++            self.assertEqual(self.call("GET", f"/plans/{plan['id']}")[0], 404)
++            self.assertEqual(self.call("POST", "/apply", {"plan_id": plan["id"]})[0], 404)
++            mutate.assert_not_called()
++        self.assertEqual(plan["status"], "planned")
++        self.assertEqual(self.driver.writes, [])
++
++    def test_legacy_disk_plan_is_operator_readable_and_expired(self):
++        self.engine.store = Path(self.dir.name)
++        directory = self.engine.store / "plans"
++        directory.mkdir()
++        plan_id = "plan-000000000000"
++        record = directory / f"{plan_id}.json"
++        record.write_text(json.dumps({"id": plan_id, "status": "planned"}), encoding="utf-8")
++        reply = self.call("GET", f"/plans/{plan_id}")
++        self.assertEqual(reply, (200, {"id": plan_id, "status": "expired"}))
++        self.assertEqual(self.call("GET", f"/plans/{plan_id}", token=self.recovery)[0], 403)
++        self.assertEqual(self.call("POST", "/apply", {"plan_id": plan_id}),
++                         (409, {"error": "plan_expired"}))
++        self.assertEqual(json.loads(record.read_bytes())["status"], "planned")
++        self.assertEqual(self.driver.writes, [])
++
++    def test_role_and_origin_spoofing(self):
++        plan = self.engine.plan("baseline")
++        with (patch.object(self.engine, "plan", wraps=self.engine.plan) as create,
++              patch.object(self.engine, "apply", wraps=self.engine.apply) as apply):
++            self.assertEqual(self.call("POST", "/plan", {"intent": "baseline", "role": "operator"})[0], 404)
++            self.assertEqual(self.call("POST", "/plan", {"intent": "baseline", "origin": "c5"})[0], 404)
++            for origin in ("c5", "admin", "Operator"):
++                self.assertEqual(self.call("POST", "/apply", {"plan_id": plan["id"], "origin": origin})[0], 403)
++            create.assert_not_called()
++            apply.assert_not_called()
++        self.assertEqual(self.driver.writes, [])
++
++    def test_invalid_or_ambiguous_authorization(self):
++        valid = ("Authorization", "Bearer " + self.token)
++        cases = ([], [("Authorization", "Basic " + self.token)], [("Authorization", "Bearer  " + self.token)],
++                 [("Authorization", "Bearer " + self.token + ", " + self.recovery)],
++                 [("Authorization", "Bearer " + secrets.token_urlsafe(32))],
++                 [valid, ("authorization", "Bearer " + self.recovery)], [valid, valid])
++        with patch.object(self.engine, "state", wraps=self.engine.state) as state:
++            for headers in cases:
++                self.assertEqual(self.raw("GET", "/state", headers), (401, {"error": "authentication_failed"}))
++            state.assert_not_called()
++        self.assertEqual(self.driver.writes, [])
++
++    def test_malformed_framing_json_methods_and_routes(self):
++        auth = ("Authorization", "Bearer " + self.token)
++        ctype = ("Content-Type", "application/json")
++        body = '{"intent":"baseline"}'
++        size = ("Content-Length", str(len(body)))
++        duplicate = '{"intent":"baseline","intent":"other"}'
++        with patch.object(self.engine, "plan", wraps=self.engine.plan) as plan:
++            for headers, payload in (
++                    ([auth, ctype, size, size], body),
++                    ([auth, ctype, ctype, size], body),
++                    ([auth, ctype, size, ("Expect", "100-continue")], body),
++                    ([auth, ctype, size, ("Transfer-Encoding", "chunked")], body),
++                    ([auth, ctype, ("Content-Length", "4097")], ""),
++                    ([auth, ctype, ("Content-Length", str(len(duplicate)))], duplicate)):
++                self.assertEqual(self.raw("POST", "/plan", headers, payload)[0], 400)
++            self.assertEqual(self.raw("DELETE", "/plan", [auth])[0], 405)
++            for path in ("//plan", "/plan?intent=baseline", "/plans/{id}", "/plans/op-000000000000"):
++                self.assertEqual(self.raw("GET", path, [auth])[0], 404)
++            plan.assert_not_called()
++        self.assertEqual(self.driver.writes, [])
++
++    def test_failed_admission_audit_blocks_engine_and_never_echoes_credentials(self):
++        with (patch.object(self.server.audit, "record", side_effect=OSError(self.token)),
++              patch.object(self.engine, "plan", wraps=self.engine.plan) as plan):
++            self.assertEqual(self.call("POST", "/plan", {"intent": "baseline"}),
++                             (503, {"error": "audit_unavailable"}))
++            plan.assert_not_called()
++        status, _ = self.call("POST", "/plan", {"intent": self.token})
++        self.assertEqual(status, 400)
++        self.assertEqual(self.call("GET", "/state", token=self.recovery)[0], 200)
++        log = self.audit_path.read_text()
++        self.assertNotIn(self.token, log)
++        self.assertNotIn(self.recovery, log)
++        self.assertNotIn("Bearer", log)
++        self.assertIn('"principal": "c5"', log)
++        self.assertEqual(self.driver.writes, [])
++
++
++class PrincipalTests(unittest.TestCase):
++    def test_distinct_credentials_and_disabled_recovery(self):
++        from email.message import Message
++        operator, recovery = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
++        with self.assertRaises(ConfigurationError):
++            PrincipalAuth(operator, operator)
++        for tokens in ((None, recovery), (operator, "")):
++            with self.assertRaises(ConfigurationError):
++                PrincipalAuth(*tokens)
++        headers = Message()
++        headers["Authorization"] = "Bearer " + recovery
++        self.assertIsNone(PrincipalAuth(operator).authenticate(headers))
++        self.assertEqual(PrincipalAuth(operator, recovery).authenticate(headers), "c5")
++
++    @unittest.skipUnless(os.name == "posix", "Linux credential file permissions")
++    def test_owner_only_credential_file(self):
++        with tempfile.TemporaryDirectory() as directory:
++            credential = Path(directory) / "credential"
++            token = secrets.token_urlsafe(32)
++            credential.write_text(token + "\n", encoding="ascii")
++            credential.chmod(0o600)
++            self.assertEqual(read_token_file(credential), token)
++            credential.chmod(0o644)
++            with self.assertRaises(ConfigurationError):
++                read_token_file(credential)
++            credential.chmod(0o400)
++            link = Path(directory) / "link"
++            link.symlink_to(credential)
++            with self.assertRaises(ConfigurationError):
++                read_token_file(link)
++            link.unlink()
++            os.link(credential, link)
++            with self.assertRaises(ConfigurationError):
++                read_token_file(credential)
+ 
+ 
+ if __name__ == "__main__":

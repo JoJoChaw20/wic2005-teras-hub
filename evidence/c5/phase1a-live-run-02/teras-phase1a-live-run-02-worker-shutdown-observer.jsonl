@@ -1,0 +1,5 @@
+{"status": "running", "reason": null, "worker_returncode": null, "listener_returncodes": [null, null, null, null, null, null, null, null], "live_or_zombie_pids": [956, 948, 949, 950, 951, 952, 953, 954, 955]}
+{"status": "stopped", "reason": null, "worker_returncode": null, "listener_returncodes": [null, null, null, null, null, null, null, null], "live_or_zombie_pids": [956, 948, 949, 950, 951, 952, 953, 954, 955]}
+{"status": "stopped", "reason": null, "worker_returncode": null, "listener_returncodes": [null, null, null, null, null, null, null, null], "live_or_zombie_pids": [956, 948, 949, 950, 951]}
+{"status": "stopped", "reason": null, "worker_returncode": 0, "listener_returncodes": [-15, -15, -15, -15, -15, -15, -15, -15], "live_or_zombie_pids": []}
+{"status": null, "reason": null, "worker_returncode": null, "listener_returncodes": null, "live_or_zombie_pids": []}

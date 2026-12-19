@@ -1,5 +1,10 @@
 # C5 automatic recovery
 
+For the live read-only runtime, see [Phase 3 observation-only recovery](PHASE_3.md)
+and the [manual demonstration](PHASE_3_RUNBOOK.md).
+For the separately enabled built-in lab, see [Phase 4 guarded recovery](PHASE_4.md)
+and its [demonstration](PHASE_4_RUNBOOK.md).
+
 Phase 2 implements the OpenFlow recovery case in [ADR-005](../docs/adr/ADR-005.md). The only eligible repair adds IPv4 rule **10**, which allows A1 to reach A2 on TCP 8080. Rule **11**, the approved reply rule, must already be present and healthy. A missing or modified reply rule, IPv6 rule, or any other unexpected policy difference blocks recovery.
 
 ## Workflow
@@ -16,6 +21,12 @@ The [monitoring reader](monitoring.py) supplies observations, the [detector](det
 Phase 1 exposes the latest probe result and its completion timestamp. Prometheus can retain scraped results, but a range query cannot recover probe outcomes overwritten between scrapes. The Phase 1 reader therefore supplies no complete history and cannot qualify automatic recovery. That requires a trusted, gap-detectable stream of individual probe outcomes from the approved source. [Prometheus query basics](https://prometheus.io/docs/prometheus/latest/querying/basics/)
 
 ## Run the tests and simulated recovery
+
+The Phase 2C `ProtectedC4` adapter supports coherent readback, a single bounded
+submission and lookup by correlation ID after an unknown transport outcome.
+The simulator still uses its own adapter and journal. The scheduler does not
+call the protected live API. See the [protected contract](../automation/PHASE_2BC.md)
+for the revision, traffic evidence and deadline requirements.
 
 From the repository root with Python 3.12 or later:
 
@@ -72,7 +83,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:9876/alerts -ContentType ap
 curl -i -H 'Content-Type: application/json' -d '{"status":"firing"}' http://127.0.0.1:9876/alerts
 ```
 
-The receiver accepts Grafana-style `firing` and `resolved` status payloads and appends an alert to the local log. It binds to host loopback for the standalone demonstration. Engine-generated alerts are logged directly, even when the webhook receiver is absent. Grafana alert provisioning and deployment connectivity to the receiver remain integration work. Email is pending.
+The receiver accepts Grafana-style `firing` and `resolved` status payloads and appends an alert to the local log. It binds to loopback for the standalone demonstration. Engine-generated alerts are logged directly, even when the webhook receiver is absent. Phase 5 verified provisioned Grafana alert rules and a synthetic resolved notification through the live local receiver. The receiver is notification-only. [Phase 5 monitoring evidence](../evidence/integration/phase5-run-01/grafana.txt)
 
 ## Live integration
 

@@ -1,0 +1,30 @@
+﻿[
+    {
+        "path":  "automation/c4/protected_recovery.py",
+        "container_sha256":  "19258fb0f50b5e5d5b2af899fa5eb1b473c1a8232c4b0bed9534f3d1c38e3486",
+        "host_sha256":  "19258fb0f50b5e5d5b2af899fa5eb1b473c1a8232c4b0bed9534f3d1c38e3486",
+        "last_write_utc":  "2026-12-18T15:21:26.5629652Z",
+        "before_lab_start":  true
+    },
+    {
+        "path":  "recovery/guarded.py",
+        "container_sha256":  "263178339498fc0311ad29f4f5886cc4bf2d3adf4c1c2190b0a6d160b17c6608",
+        "host_sha256":  "263178339498fc0311ad29f4f5886cc4bf2d3adf4c1c2190b0a6d160b17c6608",
+        "last_write_utc":  "2026-12-18T06:59:48.7136995Z",
+        "before_lab_start":  true
+    },
+    {
+        "path":  "recovery/live_observer.py",
+        "container_sha256":  "d15c3cd3ea9929c26f6296320129905d8029afc24a9b5a504b3ad072e5406bd5",
+        "host_sha256":  "d15c3cd3ea9929c26f6296320129905d8029afc24a9b5a504b3ad072e5406bd5",
+        "last_write_utc":  "2026-12-18T15:19:20.3313407Z",
+        "before_lab_start":  true
+    },
+    {
+        "path":  "monitoring/live_probe.py",
+        "container_sha256":  "505ba71fc3689db21e107f19802bf2e48f05584b846d11013f6b46e1e81b8f06",
+        "host_sha256":  "505ba71fc3689db21e107f19802bf2e48f05584b846d11013f6b46e1e81b8f06",
+        "last_write_utc":  "2026-12-18T15:16:20.5968028Z",
+        "before_lab_start":  true
+    }
+]

@@ -1,0 +1,22 @@
+{
+  "intent": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+  "observed": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "endpoints_unchanged": true,
+  "first_build_attempts": 125,
+  "attempts_after_first_generation_verification": 125,
+  "restart_build_attempts": 125,
+  "first_build_operation": [
+    "op-630a68a53620.json"
+  ],
+  "operator_no_op_operations_added": [
+    "op-973e746d0c72.json",
+    "op-c91051119260.json"
+  ],
+  "operator_only_restart_build_operation": [
+    "op-62e90de7e4a8.json"
+  ],
+  "concurrent_operator_success": 6,
+  "concurrent_recovery_denied": 6,
+  "new_monitor_generations": true,
+  "both_shutdowns_reaped": true
+}

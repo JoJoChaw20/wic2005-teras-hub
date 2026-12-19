@@ -1,0 +1,19 @@
+{"timestamp": "2026-12-18T06:52:16.336715+00:00", "event": "c4_service_started"}
+{"timestamp": "2026-12-18T06:52:22.015042+00:00", "event": "c4_authentication_failed", "principal": null}
+{"timestamp": "2026-12-18T06:52:22.016585+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:22.990674+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/state"}
+{"timestamp": "2026-12-18T06:52:23.612555+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/plan"}
+{"timestamp": "2026-12-18T06:52:24.159327+00:00", "event": "c4_plan_created", "principal": "operator", "plan": "plan-eef49925d468", "changes": 0}
+{"timestamp": "2026-12-18T06:52:24.160372+00:00", "event": "c4_request_admitted", "principal": "operator", "route": "/apply"}
+{"timestamp": "2026-12-18T06:52:25.223426+00:00", "event": "c4_apply_succeeded", "principal": "operator", "plan": "plan-eef49925d468", "operation": "op-8e503adde913", "writes": 0}
+{"timestamp": "2026-12-18T06:52:28.205686+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:30.204340+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:32.205039+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:34.205412+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:36.205957+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:38.205568+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:40.206437+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:41.571269+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:42.205764+00:00", "event": "c4_request_admitted", "principal": "c5", "route": "/recovery/state"}
+{"timestamp": "2026-12-18T06:52:42.205959+00:00", "event": "c4_recovery_read_rejected", "principal": "c5", "reason": "writer_busy"}
+{"timestamp": "2026-12-18T06:52:42.919066+00:00", "event": "c4_service_stopped"}

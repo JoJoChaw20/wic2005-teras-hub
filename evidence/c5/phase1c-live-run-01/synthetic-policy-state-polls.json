@@ -1,0 +1,2870 @@
+[
+  {
+    "at": "2026-12-18T01:01:49.997042+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555710.005,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555710.005,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555710.005,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555710.005,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555710.005,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555710.005,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:51.020318+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555711.027,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555711.027,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555711.027,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555711.027,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555711.027,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555711.027,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:52.039610+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555712.046,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555712.046,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555712.046,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555712.046,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555712.046,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555712.046,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:53.095338+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555713.143,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555713.143,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555713.143,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555713.143,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555713.143,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555713.143,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:54.181727+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555714.196,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555714.196,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555714.196,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555714.196,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555714.196,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555714.196,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:55.247261+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555715.261,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555715.261,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555715.261,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555715.261,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555715.261,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555715.261,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:56.274036+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555716.282,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555716.282,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555716.282,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555716.282,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555716.282,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555716.282,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:57.307885+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555717.343,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555717.343,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555717.343,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555717.343,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555717.343,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555717.343,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:58.391306+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555718.413,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555718.413,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555718.413,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555718.413,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555718.413,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555718.413,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:01:59.436045+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555719.447,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555719.447,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555719.447,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555719.447,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555719.447,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555719.447,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:00.465956+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555720.474,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555720.474,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555720.474,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555720.474,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555720.474,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555720.474,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:01.496799+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555721.51,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555721.51,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555721.51,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555721.51,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555721.51,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555721.51,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:02.537825+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555722.55,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555722.55,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555722.55,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555722.55,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555722.55,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555722.55,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:03.591061+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555723.606,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555723.606,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555723.606,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555723.606,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555723.606,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555723.606,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:04.646546+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555724.679,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555724.679,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555724.679,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555724.679,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555724.679,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555724.679,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:05.704139+00:00",
+    "state": "inactive",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555725.721,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555725.721,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555725.721,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555725.721,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555725.721,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555725.721,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:06.823328+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555726.856,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555726.856,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555726.856,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555726.856,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555726.856,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555726.856,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:07.905208+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555727.924,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555727.924,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555727.924,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555727.924,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555727.924,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555727.924,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:08.971703+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555728.988,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555728.988,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555728.988,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555728.988,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555728.988,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555728.988,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:10.047102+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555730.061,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555730.061,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555730.061,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555730.061,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555730.061,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555730.061,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:11.072392+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555731.08,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555731.08,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555731.08,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555731.08,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555731.08,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555731.08,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:12.107889+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555732.123,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555732.123,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555732.123,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555732.123,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555732.123,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555732.123,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:13.164925+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555733.188,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555733.188,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555733.188,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555733.188,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555733.188,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555733.188,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:14.205657+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555734.23,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555734.23,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555734.23,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555734.23,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555734.23,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555734.23,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:15.248534+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555735.274,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555735.274,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555735.274,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555735.274,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555735.274,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555735.274,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:16.308697+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555736.335,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555736.335,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555736.335,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555736.335,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555736.335,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555736.335,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:17.366786+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555737.374,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555737.374,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555737.374,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555737.374,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555737.374,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555737.374,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:18.400402+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555738.408,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555738.408,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555738.408,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555738.408,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555738.408,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555738.408,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:19.435681+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555739.446,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555739.446,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555739.446,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555739.446,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555739.446,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555739.446,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:20.479070+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555740.494,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555740.494,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555740.494,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555740.494,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555740.494,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555740.494,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:21.514538+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555741.524,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555741.524,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555741.524,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555741.524,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555741.524,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555741.524,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:22.543169+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555742.55,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555742.55,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555742.55,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555742.55,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555742.55,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555742.55,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:23.584396+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555743.6,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555743.6,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555743.6,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555743.6,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555743.6,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555743.6,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:24.630960+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555744.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555744.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555744.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555744.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555744.652,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555744.652,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:25.684872+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555745.701,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555745.701,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555745.701,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555745.701,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555745.701,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555745.701,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:26.738266+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555746.76,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555746.76,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555746.76,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555746.76,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555746.76,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555746.76,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:27.775984+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555747.789,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555747.789,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555747.789,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555747.789,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555747.789,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555747.789,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:28.810962+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555748.818,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555748.818,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555748.818,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555748.818,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555748.818,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555748.818,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:29.866134+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555749.897,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555749.897,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555749.897,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555749.897,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555749.897,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555749.897,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:30.949618+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555750.968,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555750.968,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555750.968,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555750.968,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555750.968,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555750.968,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:32.002980+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555752.029,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555752.029,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555752.029,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555752.029,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555752.029,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555752.029,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:33.079764+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555753.102,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555753.102,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555753.102,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555753.102,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555753.102,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555753.102,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:34.136215+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555754.154,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555754.154,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555754.154,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555754.154,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555754.154,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555754.154,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:35.198897+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555755.215,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555755.215,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555755.215,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555755.215,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555755.215,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555755.215,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:36.266998+00:00",
+    "state": "pending",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555756.298,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555756.298,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555756.298,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555756.298,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555756.298,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555756.298,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:37.350708+00:00",
+    "state": "firing",
+    "signals": [
+      {
+        "metric": {
+          "__name__": "teras:live_exporter_unavailable"
+        },
+        "value": [
+          1797555757.365,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_collector_unavailable"
+        },
+        "value": [
+          1797555757.365,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_history_invalid"
+        },
+        "value": [
+          1797555757.365,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_service_degraded"
+        },
+        "value": [
+          1797555757.365,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_policy_violation"
+        },
+        "value": [
+          1797555757.365,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "teras:live_identity_mismatch"
+        },
+        "value": [
+          1797555757.365,
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T01:02:37.829319+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:38.850460+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:39.888158+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:40.919976+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:41.937011+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:42.956700+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:43.972354+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:45.018053+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:46.067792+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:47.090473+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:48.137453+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:49.184226+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:50.227281+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:51.244507+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:52.266604+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:53.278736+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:54.320885+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:55.357419+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:56.402210+00:00",
+    "state": "firing"
+  },
+  {
+    "at": "2026-12-18T01:02:57.439404+00:00",
+    "state": "inactive"
+  },
+  {
+    "at": "2026-12-18T01:02:58.826384+00:00",
+    "state": "inactive"
+  },
+  {
+    "at": "2026-12-18T01:03:00.292188+00:00",
+    "state": "inactive"
+  },
+  {
+    "at": "2026-12-18T01:03:01.705342+00:00",
+    "state": "inactive"
+  },
+  {
+    "at": "2026-12-18T01:03:03.013782+00:00",
+    "state": "inactive"
+  },
+  {
+    "at": "2026-12-18T01:03:04.319272+00:00",
+    "state": "inactive"
+  },
+  {
+    "at": "2026-12-18T01:03:05.722740+00:00",
+    "state": "inactive"
+  },
+  {
+    "at": "2026-12-18T01:03:07.175129+00:00",
+    "state": "inactive"
+  }
+]

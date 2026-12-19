@@ -3,6 +3,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
+from uuid import uuid4
 
 import yaml
 
@@ -37,10 +38,11 @@ class Runtime:
         layout = model.physical_layout(c2)
         Engine(None, self.catalog, layout).check_intent("baseline")  # C1 check before any write
         self.lab = C4Lab(c2)
+        self.lab_generation = uuid4().hex
         self.lab.start_substrate(endpoint_macs(intent))
         driver = LabDriver(self.lab, fail_kind=self.fail_kind)
         self.engine = Engine(driver, self.catalog, layout, fabric_check=lab_fabric_check(self.lab),
-                             modes_file=self.modes_file, store=self.store)
+                             modes_file=self.modes_file, store=self.store, lab_generation=self.lab_generation)
         return self
 
     def build(self, name="baseline"):

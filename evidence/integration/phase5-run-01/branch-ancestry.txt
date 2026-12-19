@@ -1,0 +1,11 @@
+origin/c1/intent-schema 33	0
+origin/c4/change-service 7	0
+origin/docs/adr-002-topology 29	0
+origin/docs/adr-readme-diagram 27	0
+origin/docs/adr-update 31	0
+origin/feature/c2-topology 11	0
+origin/feature/c3-access-control 9	0
+origin/feature/c5-c6-integration 0	0
+origin/feature/c5-monitoring 24	0
+origin/feature/c6-management 19	0
+origin/main 6	0

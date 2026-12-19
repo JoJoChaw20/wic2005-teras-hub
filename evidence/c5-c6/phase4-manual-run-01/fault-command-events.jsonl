@@ -1,0 +1,12 @@
+﻿{"action":"exec_create: python3 -B /lab/evidence/c5-c6/phase4-run-01/demo.py enable","exec_id":"e464b2bc5a1b964167a4175b2b147e27aff0c5fc41aa2ca1c35759fc8976cead","exit_code":null,"unix_ns":1797608282860954228}
+{"action":"exec_start: python3 -B /lab/evidence/c5-c6/phase4-run-01/demo.py enable","exec_id":"e464b2bc5a1b964167a4175b2b147e27aff0c5fc41aa2ca1c35759fc8976cead","exit_code":null,"unix_ns":1797608282866362132}
+{"action":"exec_die","exec_id":"e464b2bc5a1b964167a4175b2b147e27aff0c5fc41aa2ca1c35759fc8976cead","exit_code":"0","unix_ns":1797608284700326256}
+{"action":"exec_create: python3 -B /lab/evidence/c5-c6/phase4-run-01/demo.py fault","exec_id":"e2d7220d06f452e74be718675f0c1913bad456b4b67215e4f15dc59e30433cd8","exit_code":null,"unix_ns":1797608434797212410}
+{"action":"exec_start: python3 -B /lab/evidence/c5-c6/phase4-run-01/demo.py fault","exec_id":"e2d7220d06f452e74be718675f0c1913bad456b4b67215e4f15dc59e30433cd8","exit_code":null,"unix_ns":1797608434801550717}
+{"action":"exec_die","exec_id":"e2d7220d06f452e74be718675f0c1913bad456b4b67215e4f15dc59e30433cd8","exit_code":"0","unix_ns":1797608437646217348}
+{"action":"exec_create: python3 -B /lab/evidence/c5-c6/phase4-run-01/demo.py disable","exec_id":"c7a6b72b5b3913fa21b3029c3648a1b15f216826a527191b5808ad2f37b6324f","exit_code":null,"unix_ns":1797608626890166327}
+{"action":"exec_start: python3 -B /lab/evidence/c5-c6/phase4-run-01/demo.py disable","exec_id":"c7a6b72b5b3913fa21b3029c3648a1b15f216826a527191b5808ad2f37b6324f","exit_code":null,"unix_ns":1797608626893781416}
+{"action":"exec_die","exec_id":"c7a6b72b5b3913fa21b3029c3648a1b15f216826a527191b5808ad2f37b6324f","exit_code":"0","unix_ns":1797608629369779985}
+{"action":"exec_create: python3 -B /lab/evidence/c5-c6/phase4-run-01/demo.py fault","exec_id":"5102f870c10115511d9dfa30a19e41d39277539565a5ca4ed0fb9c239f2ab2ce","exit_code":null,"unix_ns":1797608929521691447}
+{"action":"exec_start: python3 -B /lab/evidence/c5-c6/phase4-run-01/demo.py fault","exec_id":"5102f870c10115511d9dfa30a19e41d39277539565a5ca4ed0fb9c239f2ab2ce","exit_code":null,"unix_ns":1797608929527529362}
+{"action":"exec_die","exec_id":"5102f870c10115511d9dfa30a19e41d39277539565a5ca4ed0fb9c239f2ab2ce","exit_code":"1","unix_ns":1797608931510769786}

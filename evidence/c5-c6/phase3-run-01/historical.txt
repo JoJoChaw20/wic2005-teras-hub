@@ -1,0 +1,3 @@
+Verified 1424 historical SHA-256 entries.
+1533 tracked evidence files unchanged relative to HEAD.
+All new evidence is in the Phase 3 directory.

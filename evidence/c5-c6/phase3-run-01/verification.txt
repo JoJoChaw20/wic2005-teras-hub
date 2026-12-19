@@ -1,0 +1,6 @@
+Working-tree and index whitespace checks passed. Index remains empty.
+All untracked files passed whitespace checks. Evidence scan found no bearer secrets, live revision tickets or private keys.
+Seven manual PowerShell snippets and the acceptance harness parsed.
+First live audit recorded 14 C5 GET /recovery/state requests and no other C5 route admissions.
+Evidence confirmed 125 managed write attempts per startup and zero protected operations after both generations.
+Final HEAD: 64ce90362c73e4746f81d836405e969b08e4acaf

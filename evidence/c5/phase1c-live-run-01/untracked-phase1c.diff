@@ -1,0 +1,1880 @@
+﻿diff --git a/monitoring/LIVE_PHASE_1C.md b/monitoring/LIVE_PHASE_1C.md
+new file mode 100644
+index 0000000..9abd7b1
+--- /dev/null
++++ b/monitoring/LIVE_PHASE_1C.md
+@@ -0,0 +1,263 @@
++# Phase 1C live monitoring deployment
++
++## Baseline and architecture
++
++The existing standalone Compose deployment runs its active exporter and demo target on a shared Docker network. Prometheus scrapes `exporter:9108` every 5 s with a 3 s timeout. It had no alert rules or explicit evaluation interval. Its provisioned dashboard queries RTT, batch packet loss, ICMP reachability, TCP reachability, result staleness, and Prometheus `up`. Its Grafana and Prometheus host ports are loopback-bound, and the demo dashboard allows anonymous Viewer access. The recovery simulator has a loopback webhook that records only `firing` or `resolved` in JSON Lines. Its recovery executor remains simulation-only.
++
++Phase 1C reuses the exporter HTTP server, dependency pins, Prometheus and Grafana images, datasource and dashboard provisioning provider, and the notification-only webhook. It adds an explicit `--live-directory` exporter mode and a separate Compose deployment and dashboard. The standalone commands and dashboard still use their existing probes and metrics.
++
++```text
++A1 worker → anonymous pipe → C4-owned collector → dedicated Docker volume
++                                                       ↓ read-only mount
++                                                live exporter → Prometheus → Grafana
++                                                                                 ↓
++                                                                        loopback webhook
++```
++
++C4 runs with `--network none` and remains the sole writer of lab networking. The exporter performs no tenant probes. It reads one atomic schema-v2 `status.json` from a dedicated named volume. The collector adds a separate small `session.json` containing the current lab and worker generations. The exporter reads the session before and after it reads the status and validates the whole snapshot against those IDs. C4 holds a writer lock for the volume's lifetime. It clears the previous session before a build and removes the status and session on orderly shutdown. If C4 is abruptly stopped, the last snapshot retains its original monotonic expiry.
++
++The volume directory is root-owned with group **65534**, mode `0750`. The two JSON files are root-owned with group **65534**, mode `0640`, and written by atomic replacement. The exporter runs as **65534:65534** and mounts the volume **read-only**. Mount the directory so readers see replaced files. Use a distinct volume for each C4 instance. Its only contents are snapshot and session data and a writer lock. The token, C4 audit and operations stay in the lab container. The exporter and C4 containers share the Docker Desktop VM's wall and monotonic clocks. The Phase 1B validator rejects a clock disagreement or a wrong-generation, inaccessible, malformed, stale or oversized snapshot. The existing private Phase 1A/B path remains the default when `--monitor-share` is omitted.
++
++Prometheus scrapes **`exporter:9108`** under job **`teras-live`**, every **5 s** with a **3 s** timeout. Recording rules evaluate every **5 s**. Exporter and Prometheus use an internal management bridge and have no host ports. Grafana joins that bridge for its datasource and a separate dashboard bridge for its loopback HTTP port. The receiver shares Grafana's network namespace and listens on **`127.0.0.1:9876/alerts`**. Grafana's only contact point is that URL. The dashboard port requires generated credentials from a mounted secret file. Only the C4 lab needs privileged mode. The four monitoring services drop all capabilities. No service mounts the Docker socket or uses host networking. [Docker Compose networking](https://docs.docker.com/compose/how-tos/networking/)
++
++## Metrics and dashboard
++
++All exporter metrics are gauges. Probe labels come from the fixed lab contract: `environment="live"`, `source`, `tenant`, `target`, `address`, `family`, plus `port` on TCP metrics and `probe,port` on timing metrics. The ICMP timing series uses an empty port. Collector and history metrics have only the fixed `environment` label. Prometheus adds its own `job` and `instance`. Generations, timestamps, sequences and errors never become label values.
++
++| Metric | Values or unit |
++|---|---|
++| `teras_live_mode`, `teras_live_collector_up` | Mode is 1. Collector is 1 when a fresh, coherent running snapshot is available, otherwise 0. |
++| `teras_live_worker_up`, `teras_live_listeners_up` | 1 in a validated running snapshot, 0 for an observed exit, −1 when unknown. |
++| `teras_live_history_valid`, `teras_live_history_size`, `teras_live_history_capacity`, `teras_live_history_evicted` | Validity 1 means contiguous, 0 means invalid, −1 means unavailable. Counts measure retained entries, the 96-entry limit, and normal evictions within the current generation. Unknown counts are NaN. |
++| `teras_probe_link_up`, `teras_probe_rtt_milliseconds` | Echo status 1 reachable, 0 failed or timed out, −1 unknown. RTT is milliseconds for an echo reply, otherwise NaN. A single echo does not supply a packet-loss percentage. |
++| `teras_probe_tcp_up` | 1 when a handshake completed, 0 for a failed connection, −1 unknown including infrastructure failure before handshake. |
++| `teras_live_service_up` | TCP 8080 only. 1 verified A2 response, 0 failed/timeout/invalid HTTP, −1 unknown or unexpected identity. |
++| `teras_live_policy_denial` | TCP 8081 only. 1 pre-handshake timeout consistent with expected denial, 0 unexpected handshake, −1 inconclusive. A working A2-local 8081 listener supplies a positive control during acceptance. |
++| `teras_live_endpoint_identity` | 1 verified A2, 0 unexpected identity, −1 unknown. |
++| `teras_live_observation_age_seconds`, `teras_probe_result_timestamp_seconds`, `teras_probe_result_stale` | Monotonic age, Unix completion time, and stale indicator. Age and timestamp are NaN and stale is 1 when no fresh validated observation is available. |
++| `up{job="teras-live"}` | Prometheus scrape status. This stays 1 while the exporter answers with unavailable collector data. |
++
++The **Teras Hub C5 Live Monitoring** dashboard uses the `teras-prometheus` datasource and queries job `teras-live`. It shows mode and component health, scrape status, history validity and utilization, dual-stack ICMP and RTT, 8080 service, 8081 denial or unexpected availability, A2 identity, and per-probe age and freshness. Unknown status is gray, degradation is red, and expected denial is green. RTT and age graphs preserve gaps. Dashboard expressions are versioned in [the live dashboard](grafana/live-dashboards/teras-c5-live.json).
++
++Prometheus samples may repeat one observation during several scrapes. The Phase 1B history remains the source for consecutive-observation evidence and reader-lag detection. Prometheus metrics are for display and alerting. Normal eviction, stale data, unknown identity and expected denial each have different semantics.
++
++## Alerts and local delivery
++
++Prometheus records six normalized signals in [live-rules.yml](prometheus/live-rules.yml). Grafana provisions matching alerts every **10 s** after **30 s** of continuous condition. Exporter unavailable includes a missing scrape target or Prometheus query failure. Collector unavailable covers stale data while the exporter responds. History invalid covers a corrupt snapshot or stream, with normal bounded eviction remaining valid. Service degradation requires a fresh failed 8080 observation. Unexpected open 8081 and a wrong A2 identity are policy alerts. Tenant alerts are gated on a working scrape and fresh collector data.
++
++The notification policy groups by infrastructure, service and policy with a 5 s initial grouping wait, a 30 s group interval and a 4 h repeat interval. Resolutions are enabled. The local webhook stores only sanitized status and its own record metadata. There are no external recipients, C4 credentials in payloads, or alert-to-apply connections. [Grafana alert provisioning](https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/)
++
++## Offline verification
++
++```powershell
++docker build -f monitoring/exporter/Dockerfile.live -t teras-c5-live:phase1c-check .
++& ./monitoring/tests/check-live-stack.ps1 -Image teras-c5-live:phase1c-check
++docker run --rm --pull=never --network none --cap-drop ALL -v "${PWD}/monitoring/prometheus:/etc/prometheus:ro" -w /etc/prometheus --entrypoint /bin/promtool prom/prometheus:v3.5.0 check config /etc/prometheus/live.yml
++docker run --rm --pull=never --network none --cap-drop ALL -v "${PWD}/monitoring/prometheus:/etc/prometheus:ro" -w /etc/prometheus --entrypoint /bin/promtool prom/prometheus:v3.5.0 test rules live-rules.test.yml
++```
++
++The component test uses a disposable synthetic snapshot writer with no network, authenticated Grafana provisioning, real Prometheus scrapes, and the local notification log. The synthetic rules cover healthy data, expected denial, eviction, missing/stale data, service degradation, unexpected allowance and wrong identity. [Prometheus rule testing](https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/)
++
++## Prepared privileged live acceptance
++
++Run this sequence from the repository root in Windows PowerShell after live acceptance is authorized. Use Docker Desktop in Linux container mode. Allow roughly 30–90 s for the lab, and up to two minutes for each alert transition. Create a clean run ID and use its own Docker volumes, images and credentials.
++
++```powershell
++$run = [guid]::NewGuid().ToString('N').Substring(0, 10)
++$project = "teras-phase1c-$run"
++$lab = "$project-lab"
++$c2 = "teras-c2:phase1c-$run"
++$c3 = "teras-c3:phase1c-$run"
++$env:C5_LIVE_IMAGE = "teras-c5-live:phase1c-$run"
++$env:C5_LIVE_VOLUME = "$project-observations"
++$env:C5_LIVE_GRAFANA_PORT = '3300'
++$env:C5_GRAFANA_ADMIN_USER = 'teras-admin'
++$secretDir = New-Item -ItemType Directory -Path ".cache/$project" -Force
++$acl = Get-Acl -LiteralPath $secretDir.FullName
++$acl.SetAccessRuleProtection($true, $false)
++$owner = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
++$rule = New-Object System.Security.AccessControl.FileSystemAccessRule($owner,'FullControl',
++    'ContainerInherit,ObjectInherit','None','Allow')
++$acl.SetAccessRule($rule)
++Set-Acl -LiteralPath $secretDir.FullName -AclObject $acl
++$env:C5_GRAFANA_PASSWORD_FILE = Join-Path $secretDir.FullName 'grafana-password'
++$bytes = New-Object byte[] 32
++$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
++try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
++[Convert]::ToBase64String($bytes) | Set-Content -LiteralPath $env:C5_GRAFANA_PASSWORD_FILE -NoNewline -Encoding ascii
++$compose = @('compose','-p',$project,'-f','monitoring/docker-compose.live.yml')
++docker @compose config --quiet
++if ($LASTEXITCODE) { throw 'Invalid live Compose configuration' }
++docker volume create $env:C5_LIVE_VOLUME
++if ($LASTEXITCODE) { throw 'Could not create volume' }
++docker build -f topology/Dockerfile -t $c2 topology
++if ($LASTEXITCODE) { throw 'C2 image build failed' }
++docker build -f comparison/Dockerfile --build-arg "C2_IMAGE=$c2" -t $c3 comparison
++if ($LASTEXITCODE) { throw 'C3 image build failed' }
++docker @compose build exporter
++if ($LASTEXITCODE) { throw 'Live exporter build failed' }
++```
++
++Use the corrected Phase 1A bootstrap to generate the C4 token inside the lab and restore the inherited umask. Add only the dedicated share argument.
++
++```powershell
++$guide = Get-Content -Raw -Encoding UTF8 monitoring/LIVE_PHASE_1A.md
++$match = [regex]::Match($guide, '(?ms)^\$boot = @''\r?\n(.*?)\r?\n''@\r?$')
++if (-not $match.Success -or -not $match.Groups[1].Value.Contains("'--monitor']")) {
++    throw 'Expected Phase 1A bootstrap missing'
++}
++$boot = $match.Groups[1].Value.Replace("'--monitor']", "'--monitor', '--monitor-share', '/monitor']")
++$runArgs = @('run','-d','--init','--name',$lab,'--label',"org.teras-hub.acceptance=$lab",
++             '--privileged','--network','none','--pull=never',
++             '-e','PYTHONDONTWRITEBYTECODE=1','-v',"${PWD}:/lab:ro",
++             '-v',"${env:C5_LIVE_VOLUME}:/monitor",'-w','/lab','--entrypoint','python3',
++             $c3,'-B','-c',$boot)
++docker @runArgs
++if ($LASTEXITCODE) { throw 'C4 lab startup failed' }
++docker logs --follow $lab
++```
++
++Stop following logs with Ctrl+C once C4 announces its listener. Wait for a running revision, check C4 state, and start the management stack. Only the shared volume connects these deployments.
++
++```powershell
++function Wait-LiveSnapshot {
++    $deadline = (Get-Date).AddSeconds(110)
++    do {
++        if ((docker inspect --format '{{.State.Running}}' $lab) -ne 'true') { throw 'C4 lab exited' }
++        $raw = docker exec $lab cat /monitor/status.json 2>$null | ConvertFrom-Json
++        if ($raw.status -eq 'failed') { throw "Collector failed: $($raw.reason)" }
++        if ($raw.status -eq 'running' -and $raw.history.valid) { return $raw }
++        Start-Sleep -Seconds 2
++    } while ((Get-Date) -lt $deadline)
++    throw 'No running snapshot'
++}
++$stateCheck = @'
++import json
++from pathlib import Path
++from urllib.request import Request, urlopen
++token = Path('/tmp/phase1a-token').read_text(encoding='ascii')
++request = Request('http://127.0.0.1:8767/state', headers={'Authorization': 'Bearer ' + token})
++with urlopen(request, timeout=30) as response:
++    state = json.load(response)
++print(json.dumps(dict(
++    intent=state['intent_fingerprint'], observed=state['observed_fingerprint'], in_sync=state['in_sync'],
++    operations=sorted(p.name for p in Path('/tmp/teras-c4/store/operations').glob('*.json')),
++)))
++'@
++function Read-C4State {
++    $stateCheck | docker exec -i $lab python3 -B - | ConvertFrom-Json
++}
++$first = Wait-LiveSnapshot
++$before = Read-C4State
++if (-not $before.in_sync) { throw 'C4 baseline is out of sync' }
++docker @compose up -d --no-build --pull never
++if ($LASTEXITCODE) { throw 'Monitoring stack startup failed' }
++docker @compose exec -T exporter ls -ln /monitor/session.json /monitor/status.json
++```
++
++Open the live dashboard in a browser and sign in using the generated password from the private file. Transfer the password locally without including it in an evidence transcript or screenshot. Confirm the dashboard title, values for both IP families, verified A2 identity, correct 8081 denial, age, exporter and collector health, and history utilization. Record the actual rendered dashboard and include representative metrics. Use the authenticated datasource proxy for independent checks.
++
++```powershell
++$grafana = "http://127.0.0.1:$($env:C5_LIVE_GRAFANA_PORT)"
++Start-Process "$grafana/d/teras-c5-live"
++$pass = Get-Content -Raw -LiteralPath $env:C5_GRAFANA_PASSWORD_FILE
++$basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("$($env:C5_GRAFANA_ADMIN_USER):$pass"))
++$headers = @{Authorization = "Basic $basic"}
++function Read-LiveMetric([string]$expression) {
++    $query = [uri]::EscapeDataString($expression)
++    $answer = Invoke-RestMethod "$grafana/api/datasources/proxy/uid/teras-prometheus/api/v1/query?query=$query" -Headers $headers -TimeoutSec 8
++    if ($answer.status -ne 'success') { throw "Query failed: $expression" }
++    $answer.data.result
++}
++Invoke-RestMethod "$grafana/api/dashboards/uid/teras-c5-live" -Headers $headers | ForEach-Object { $_.dashboard.title }
++Read-LiveMetric 'up{job="teras-live"}'
++Read-LiveMetric 'teras_live_collector_up'
++Read-LiveMetric 'teras_probe_link_up{job="teras-live"}'
++Read-LiveMetric 'teras_probe_rtt_milliseconds{job="teras-live"}'
++Read-LiveMetric 'teras_live_service_up{port="8080"}'
++Read-LiveMetric 'teras_live_policy_denial{port="8081"}'
++Read-LiveMetric 'teras_live_endpoint_identity{port="8080"}'
++Read-LiveMetric 'teras_live_observation_age_seconds'
++Read-LiveMetric 'teras_live_history_valid'
++Read-LiveMetric 'teras_live_history_size'
++Read-LiveMetric 'teras_live_history_capacity'
++$first.observations | Select-Object probe, sequence, completed_unix_ns, outcome, identity, connected
++```
++
++Expect scrape and collector data available, successful ICMP and verified TCP 8080, and pre-handshake timeouts shown as expected denial. Compare Prometheus completion timestamps and values against a contemporaneous C4 snapshot. Repeated timestamps across scrapes are expected. The policy degradation, unexpected open port and identity mismatch tests use the synthetic offline checks above.
++
++### Approved lifecycle and alert checks
++
++Confirm the notification log and Grafana rule state before and after stopping only the owned A1 worker. Keep the lab running long enough for the collector alert to go pending, fire and reach the local webhook. The scrape should stay up, observations should become unavailable, and service/policy alert signals should remain clear.
++
++```powershell
++$current = Wait-LiveSnapshot
++$labels = docker inspect --format '{{json .Config.Labels}}' $lab | ConvertFrom-Json
++if ($labels.'org.teras-hub.acceptance' -ne $lab) { throw 'Wrong lab container' }
++$worker = $current.worker_pid
++$a1 = $current.namespace_pids.a1
++if ($worker -le 1 -or (docker exec $lab readlink "/proc/$worker/ns/net") -ne (docker exec $lab readlink "/proc/$a1/ns/net")) {
++    throw 'Worker namespace mismatch'
++}
++docker exec $lab kill -TERM $worker
++if ($LASTEXITCODE) { throw 'Worker signal failed' }
++$deadline = (Get-Date).AddSeconds(120)
++do {
++    Start-Sleep -Seconds 3
++    $messages = docker @compose exec -T notifications sh -c 'test ! -f /tmp/alerts.jsonl || cat /tmp/alerts.jsonl'
++} until (($messages | Select-String -SimpleMatch 'webhook_firing') -or (Get-Date) -ge $deadline)
++if (-not ($messages | Select-String -SimpleMatch 'webhook_firing')) { throw 'No firing notification' }
++Read-LiveMetric 'up{job="teras-live"}'
++Read-LiveMetric 'teras_live_collector_up'
++Read-LiveMetric '{__name__=~"teras:live_.*"}'
++$failed = Read-C4State
++if (-not $failed.in_sync -or $failed.intent -ne $before.intent -or $failed.observed -ne $before.observed -or
++    (Compare-Object $before.operations $failed.operations)) { throw 'Monitoring failure changed managed state or operations' }
++docker restart --timeout 30 $lab
++if ($LASTEXITCODE) { throw 'C4 lab restart failed' }
++$next = Wait-LiveSnapshot
++if ($next.lab_generation -eq $current.lab_generation -or $next.worker_generation -eq $current.worker_generation) {
++    throw 'Generation did not roll over'
++}
++$deadline = (Get-Date).AddSeconds(120)
++do {
++    Start-Sleep -Seconds 3
++    $messages = docker @compose exec -T notifications cat /tmp/alerts.jsonl
++} until (($messages | Select-String -SimpleMatch 'webhook_resolved') -or (Get-Date) -ge $deadline)
++if (-not ($messages | Select-String -SimpleMatch 'webhook_resolved')) { throw 'No resolved notification' }
++$messages
++Read-LiveMetric 'teras_live_collector_up'
++Read-LiveMetric 'teras_live_history_valid'
++$after = Read-C4State
++if (-not $after.in_sync -or $after.intent -ne $before.intent -or $after.observed -ne $before.observed) {
++    throw 'Managed fingerprint changed'
++}
++$after
++```
++
++In Grafana, record the collector alert's active state before restart and its return to normal after fresh data resumes. The restart itself adds the ordinary baseline build operation. Worker termination leaves the earlier operation list unchanged.
++
++### Clean shutdown and troubleshooting
++
++```powershell
++docker stop --timeout 30 $lab
++if ($LASTEXITCODE) { throw 'Lab shutdown failed' }
++docker inspect --format '{{.State.Running}} {{.State.Pid}} {{.State.ExitCode}}' $lab
++docker logs $lab
++docker rm $lab
++docker @compose down --volumes
++docker volume rm $env:C5_LIVE_VOLUME
++docker image rm $env:C5_LIVE_IMAGE $c3 $c2
++Remove-Item -LiteralPath $env:C5_GRAFANA_PASSWORD_FILE
++Remove-Item -LiteralPath $secretDir.FullName
++```
++
++Expect `false 0 0` for the stopped lab. Preserve the logs, alert states, genuine screenshots and queried values before removing test resources. Use the same run ID when cleaning up a failed test.
++
++- **Grafana unreachable:** check the chosen loopback port and the dashboard bridge. Exporter and Prometheus have no host ports.
++- **Grafana login fails:** confirm the generated secret file is readable by the mount and use the credential for this Compose project. Grafana initializes its admin password when it creates its database.
++- **Scrape down:** inspect the exporter and Prometheus logs and query `up{job="teras-live"}` through Grafana. A successful scrape with collector status 0 points to the snapshot path, collector, session, age or permissions.
++- **History invalid:** inspect the C4 monitor status and its last sequence. Confirm the exporter mounts the same Docker volume read-only, receives the current session and status files at mode `0640`, and runs in the same VM time namespace.
++- **Notifications absent:** verify Grafana alert state, the loopback contact point and the receiver logs. The policy groups notifications and delays delivery through its pending and grouping intervals.
++
++Phase 2 still owns operator versus recovery authorization, C4 operation admission and durable correlation, and the final live change contract. Phase 1C has no recovery execution path.
+diff --git a/monitoring/docker-compose.live.yml b/monitoring/docker-compose.live.yml
+new file mode 100644
+index 0000000..d25ac4b
+--- /dev/null
++++ b/monitoring/docker-compose.live.yml
+@@ -0,0 +1,85 @@
++x-live-image: &live-image
++  image: "${C5_LIVE_IMAGE:-teras-c5-live:local}"
++  build:
++    context: ..
++    dockerfile: monitoring/exporter/Dockerfile.live
++
++services:
++  exporter:
++    <<: *live-image
++    cap_drop: [ALL]
++    read_only: true
++    security_opt: [no-new-privileges:true]
++    volumes:
++      - runtime:/monitor:ro
++    networks: [management]
++
++  prometheus:
++    image: prom/prometheus:v3.5.0
++    cap_drop: [ALL]
++    security_opt: [no-new-privileges:true]
++    volumes:
++      - ./prometheus/live.yml:/etc/prometheus/prometheus.yml:ro
++      - ./prometheus/live-rules.yml:/etc/prometheus/live-rules.yml:ro
++      - prometheus-data:/prometheus
++    networks: [management]
++
++  grafana:
++    image: grafana/grafana:13.4.0
++    cap_drop: [ALL]
++    security_opt: [no-new-privileges:true]
++    entrypoint:
++      - /bin/sh
++      - -ec
++      - |
++        if [ "$$(wc -c < /run/secrets/grafana_password)" -lt 24 ]; then
++          echo 'Grafana requires a generated password of at least 24 bytes' >&2
++          exit 1
++        fi
++        exec /run.sh
++    ports:
++      - "127.0.0.1:${C5_LIVE_GRAFANA_PORT:-3300}:3000"
++    environment:
++      GF_AUTH_ANONYMOUS_ENABLED: "false"
++      GF_USERS_ALLOW_SIGN_UP: "false"
++      GF_ANALYTICS_REPORTING_ENABLED: "false"
++      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
++      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
++      GF_SECURITY_ADMIN_USER: "${C5_GRAFANA_ADMIN_USER:-teras-admin}"
++      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
++    secrets: [grafana_password]
++    volumes:
++      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
++      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
++      - ./grafana/live-alerting:/etc/grafana/provisioning/alerting:ro
++      - ./grafana/live-dashboards:/var/lib/grafana/dashboards:ro
++    networks: [management, dashboard]
++
++  notifications:
++    <<: *live-image
++    network_mode: service:grafana
++    cap_drop: [ALL]
++    security_opt: [no-new-privileges:true]
++    command:
++      - python
++      - -c
++      - |
++        from pathlib import Path
++        from recovery.audit import AuditLog, webhook_server
++        with webhook_server(AuditLog(Path('/tmp'), 'live'), 9876) as server:
++            server.serve_forever()
++
++networks:
++  management:
++    internal: true
++  dashboard:
++
++volumes:
++  runtime:
++    external: true
++    name: "${C5_LIVE_VOLUME:?Set a dedicated C5_LIVE_VOLUME}"
++  prometheus-data:
++
++secrets:
++  grafana_password:
++    file: "${C5_GRAFANA_PASSWORD_FILE:?Set C5_GRAFANA_PASSWORD_FILE}"
+diff --git a/monitoring/exporter/Dockerfile.live b/monitoring/exporter/Dockerfile.live
+new file mode 100644
+index 0000000..02c4cca
+--- /dev/null
++++ b/monitoring/exporter/Dockerfile.live
+@@ -0,0 +1,11 @@
++FROM python:3.12-trixie
++
++WORKDIR /app
++COPY monitoring/exporter/requirements.txt .
++RUN python -m pip install --no-cache-dir -r requirements.txt
++COPY monitoring/live_history.py monitoring/live_probe.py monitoring/live_share.py /app/monitoring/
++COPY monitoring/exporter/exporter.py monitoring/exporter/live.py /app/monitoring/exporter/
++COPY recovery/audit.py /app/recovery/
++ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
++USER 65534:65534
++CMD ["python", "-m", "monitoring.exporter.exporter", "--live-directory", "/monitor", "--bind", "0.0.0.0"]
+diff --git a/monitoring/exporter/live.py b/monitoring/exporter/live.py
+new file mode 100644
+index 0000000..6a72eb5
+--- /dev/null
++++ b/monitoring/exporter/live.py
+@@ -0,0 +1,126 @@
++"""Prometheus collection of trusted C4 observations, without tenant sockets."""
++
++import math
++import time
++
++from prometheus_client.core import GaugeMetricFamily
++
++from monitoring.live_history import (
++    HISTORY_CAPACITY, SCHEMA_VERSION, SNAPSHOT_FIELDS, HistoryError, HistoryUnavailable,
++    load_snapshot, validate_history,
++)
++from monitoring.live_probe import GENERATION, PROBES
++from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE
++
++
++UNKNOWN = -1
++LABELS = ["environment", "source", "tenant", "target", "address", "family"]
++STREAM_ERRORS = {"invalid_observation", "pipe_backpressure", "truncated_observation"}
++
++
++class LiveCollector:
++    def __init__(self, directory):
++        self.directory = directory
++
++    def session(self):
++        session = load_snapshot(self.directory / SESSION_FILE, shared_gid=READER_GID, max_bytes=512)
++        if (type(session) is not dict or session.keys() != {"lab_generation", "worker_generation"}
++                or not all(type(value) is str and GENERATION.fullmatch(value) for value in session.values())):
++            raise HistoryError("invalid monitor session")
++        return session
++
++    def read(self):
++        """Return history, history validity, worker state, listener state."""
++        try:
++            session = self.session()
++            report = load_snapshot(self.directory / STATUS_FILE, shared_gid=READER_GID)
++            if session != self.session():
++                raise HistoryUnavailable("monitor session changed during scrape")
++            if (type(report) is not dict or report.keys() != SNAPSHOT_FIELDS
++                    or type(report["schema_version"]) is not int or report["schema_version"] != SCHEMA_VERSION):
++                raise HistoryError("invalid monitor snapshot schema")
++            if any(report[key] != value for key, value in session.items()):
++                raise HistoryUnavailable("monitor generation changed")
++            if report["status"] == "starting":
++                raise HistoryUnavailable("monitor is starting")
++            if report["status"] in ("failed", "stopped"):
++                codes = report["listener_returncodes"]
++                if (type(report["history"]) is not dict or report["history"].get("valid") is not False
++                        or report["history"].get("entries") != [] or report["observations"] != []
++                        or report["expires_monotonic_ns"] is not None
++                        or type(codes) is not list or len(codes) != 8
++                        or any(code is not None and type(code) is not int for code in codes)
++                        or report["worker_returncode"] is not None and type(report["worker_returncode"]) is not int
++                        or report["reason"] is not None and type(report["reason"]) is not str):
++                    raise HistoryError("invalid terminal monitor snapshot")
++                worker = 0 if report["worker_returncode"] is not None else UNKNOWN
++                listeners = 0 if any(code is not None for code in codes) else UNKNOWN
++                validity = 0 if report["reason"] in STREAM_ERRORS else UNKNOWN
++                return None, validity, worker, listeners
++            history = validate_history(report, **session)
++        except HistoryUnavailable:
++            return None, UNKNOWN, UNKNOWN, UNKNOWN
++        except HistoryError:
++            return None, 0, UNKNOWN, UNKNOWN
++        return history, 1, 1, 1
++
++    def collect(self):
++        history, validity, worker, listeners = self.read()
++        now = time.monotonic_ns()
++        if history is not None and now >= history.expires_monotonic_ns:
++            history, validity, worker, listeners = None, UNKNOWN, UNKNOWN, UNKNOWN
++        for name, help_text, value in (
++            ("teras_live_mode", "1 for the C4 snapshot exporter.", 1),
++            ("teras_live_collector_up", "1 when a fresh coherent collector snapshot is available.", int(history is not None)),
++            ("teras_live_worker_up", "1 in a validated running snapshot, 0 exited, -1 unknown.", worker),
++            ("teras_live_listeners_up", "1 in a validated running snapshot, 0 an owned listener exited, -1 unknown.", listeners),
++            ("teras_live_history_valid", "1 contiguous, 0 invalid, -1 unavailable.", validity),
++            ("teras_live_history_size", "Retained validated observations.", len(history.entries) if history else math.nan),
++            ("teras_live_history_capacity", "Maximum retained observations.", HISTORY_CAPACITY),
++            ("teras_live_history_evicted", "Normally evicted observations in this generation.", history.evicted_through_sequence if history else math.nan),
++        ):
++            metric = GaugeMetricFamily(name, help_text, labels=["environment"])
++            metric.add_metric(["live"], value)
++            yield metric
++
++        link = GaugeMetricFamily("teras_probe_link_up", "ICMP state: 1 reachable, 0 down, -1 unknown.", labels=LABELS)
++        rtt = GaugeMetricFamily("teras_probe_rtt_milliseconds", "ICMP echo RTT in milliseconds.", labels=LABELS)
++        tcp = GaugeMetricFamily("teras_probe_tcp_up", "TCP handshake: 1 connected, 0 failed, -1 unknown.", labels=[*LABELS, "port"])
++        service = GaugeMetricFamily("teras_live_service_up", "TCP 8080 application: 1 verified, 0 failed, -1 unknown or wrong identity.",
++                                    labels=[*LABELS, "port"])
++        policy = GaugeMetricFamily("teras_live_policy_denial", "TCP 8081: 1 pre-handshake timeout, 0 connected, -1 inconclusive.",
++                                   labels=[*LABELS, "port"])
++        identity = GaugeMetricFamily("teras_live_endpoint_identity", "1 verified A2, 0 mismatch, -1 unknown.",
++                                     labels=[*LABELS, "port"])
++        age = GaugeMetricFamily("teras_live_observation_age_seconds", "Monotonic age of the latest valid observation.",
++                                labels=[*LABELS, "probe", "port"])
++        timestamp = GaugeMetricFamily("teras_probe_result_timestamp_seconds", "Unix completion timestamp.",
++                                      labels=[*LABELS, "probe", "port"])
++        stale = GaugeMetricFamily("teras_probe_result_stale", "1 when a fresh validated observation is unavailable.",
++                                  labels=[*LABELS, "probe", "port"])
++        rows = {entry["probe"]: entry for entry in history.observations} if history else {}
++        for probe in PROBES:
++            fixed = probe.labels()
++            row = rows.get(fixed["probe"])
++            outcome = row["outcome"] if row else "unknown"
++            labels = ["live", fixed["source"], fixed["tenant"], fixed["destination"], fixed["address"], f"ipv{probe.family}"]
++            port = str(probe.port) if probe.port is not None else ""
++            result_labels = [*labels, "icmp" if probe.port is None else "tcp", port]
++            age.add_metric(result_labels, (now - row["completed_monotonic_ns"]) / 1e9 if row else math.nan)
++            timestamp.add_metric(result_labels, row["completed_unix_ns"] / 1e9 if row else math.nan)
++            stale.add_metric(result_labels, int(row is None))
++            if probe.port is None:
++                link.add_metric(labels, {"success": 1, "failed": 0, "timeout": 0}.get(outcome, UNKNOWN))
++                rtt.add_metric(labels, row["rtt_ms"] if outcome == "success" else math.nan)
++                continue
++
++            connected = row["connected"] if row else False
++            failure = outcome in ("failed", "timeout")
++            tcp.add_metric([*labels, port], 1 if connected else 0 if failure else UNKNOWN)
++            identity.add_metric([*labels, port], {"success": 1, "unexpected_identity": 0}.get(outcome, UNKNOWN))
++            if probe.port == 8080:
++                service.add_metric([*labels, port], 1 if outcome == "success" else
++                                   0 if failure or outcome == "invalid" else UNKNOWN)
++            else:
++                policy.add_metric([*labels, port], 0 if connected else 1 if outcome == "timeout" else UNKNOWN)
++        yield from (link, rtt, tcp, service, policy, identity, age, timestamp, stale)
+diff --git a/monitoring/grafana/live-alerting/teras.yml b/monitoring/grafana/live-alerting/teras.yml
+new file mode 100644
+index 0000000..8f28c77
+--- /dev/null
++++ b/monitoring/grafana/live-alerting/teras.yml
+@@ -0,0 +1,105 @@
++apiVersion: 1
++
++contactPoints:
++  - orgId: 1
++    name: teras-local-webhook
++    receivers:
++      - uid: teras-live-webhook
++        type: webhook
++        disableResolveMessage: false
++        settings:
++          url: http://127.0.0.1:9876/alerts
++          httpMethod: POST
++
++policies:
++  - orgId: 1
++    receiver: teras-local-webhook
++    group_by: [category]
++    group_wait: 5s
++    group_interval: 30s
++    repeat_interval: 4h
++
++groups:
++  - orgId: 1
++    name: Teras live monitoring
++    folder: Teras Hub
++    interval: 10s
++    rules:
++      - uid: teras-live-exporter
++        title: Live exporter unavailable
++        condition: B
++        for: 30s
++        noDataState: Alerting
++        execErrState: Alerting
++        labels: {category: infrastructure}
++        annotations: {summary: Live exporter scrape or Prometheus query unavailable.}
++        data:
++          - &prom-query
++            refId: A
++            datasourceUid: teras-prometheus
++            relativeTimeRange: {from: 60, to: 0}
++            model:
++              <<: &prom-model
++                datasource: {type: prometheus, uid: teras-prometheus}
++                instant: true
++                range: false
++                refId: A
++              expr: teras:live_exporter_unavailable
++          - &condition
++            refId: B
++            datasourceUid: __expr__
++            relativeTimeRange: {from: 0, to: 0}
++            model:
++              datasource: {type: __expr__, uid: __expr__}
++              type: math
++              expression: "$A > 0"
++              refId: B
++      - <<: &dependent-rule
++          condition: B
++          for: 30s
++          noDataState: OK
++          execErrState: OK
++        uid: teras-live-collector
++        title: Live collector unavailable or stale
++        labels: {category: infrastructure}
++        annotations: {summary: The exporter can be scraped but current collector data is unavailable.}
++        data:
++          - <<: *prom-query
++            model: {<<: *prom-model, expr: "teras:live_collector_unavailable"}
++          - *condition
++      - <<: *dependent-rule
++        uid: teras-live-history
++        title: Live history invalid
++        labels: {category: infrastructure}
++        annotations: {summary: The validated history has a continuity or integrity failure.}
++        data:
++          - <<: *prom-query
++            model: {<<: *prom-model, expr: "teras:live_history_invalid"}
++          - *condition
++      - <<: *dependent-rule
++        uid: teras-live-service
++        title: Live TCP 8080 service degraded
++        labels: {category: service}
++        annotations: {summary: A1 observed a failed application probe on TCP 8080.}
++        data:
++          - <<: *prom-query
++            model: {<<: *prom-model, expr: "teras:live_service_degraded"}
++          - *condition
++      - <<: *dependent-rule
++        uid: teras-live-policy
++        title: Live TCP 8081 unexpectedly open
++        labels: {category: policy}
++        annotations: {summary: A1 completed a handshake on the policy-denied TCP 8081 port.}
++        data:
++          - <<: *prom-query
++            model: {<<: *prom-model, expr: "teras:live_policy_violation"}
++          - *condition
++      - <<: *dependent-rule
++        uid: teras-live-identity
++        title: Live endpoint identity mismatch
++        labels: {category: policy}
++        annotations: {summary: A1 received a response that did not identify the expected endpoint.}
++        data:
++          - <<: *prom-query
++            model: {<<: *prom-model, expr: "teras:live_identity_mismatch"}
++          - *condition
+diff --git a/monitoring/grafana/live-dashboards/teras-c5-live.json b/monitoring/grafana/live-dashboards/teras-c5-live.json
+new file mode 100644
+index 0000000..fd9a40a
+--- /dev/null
++++ b/monitoring/grafana/live-dashboards/teras-c5-live.json
+@@ -0,0 +1,678 @@
++{
++  "uid": "teras-c5-live",
++  "title": "Teras Hub C5 Live Monitoring",
++  "schemaVersion": 41,
++  "editable": false,
++  "time": {
++    "from": "now-15m",
++    "to": "now"
++  },
++  "refresh": "5s",
++  "tags": [
++    "teras",
++    "c5",
++    "live"
++  ],
++  "panels": [
++    {
++      "id": 1,
++      "title": "Live monitoring and process health",
++      "description": "The exporter reads the current C4 session. Process states are reported by the collector.",
++      "type": "stat",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 5,
++        "w": 8,
++        "x": 0,
++        "y": 0
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "none",
++          "noValue": "No data",
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
++                "-1": {
++                  "text": "Unknown",
++                  "color": "gray"
++                },
++                "0": {
++                  "text": "Degraded",
++                  "color": "red"
++                },
++                "1": {
++                  "text": "Healthy",
++                  "color": "green"
++                }
++              }
++            }
++          ]
++        },
++        "overrides": []
++      },
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_mode{job=\"teras-live\"}",
++          "legendFormat": "Live mode",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "B",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_collector_up{job=\"teras-live\"}",
++          "legendFormat": "Collector data",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "C",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_worker_up{job=\"teras-live\"}",
++          "legendFormat": "A1 worker",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "D",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_listeners_up{job=\"teras-live\"}",
++          "legendFormat": "A2/B2 listeners",
++          "instant": true,
++          "range": false
++        }
++      ]
++    },
++    {
++      "id": 2,
++      "title": "Exporter scrape",
++      "description": "Prometheus up checks HTTP scraping independently of the underlying C4 observations.",
++      "type": "stat",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 5,
++        "w": 8,
++        "x": 8,
++        "y": 0
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "none",
++          "noValue": "No data",
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
++                "-1": {
++                  "text": "Unknown",
++                  "color": "gray"
++                },
++                "0": {
++                  "text": "Degraded",
++                  "color": "red"
++                },
++                "1": {
++                  "text": "Healthy",
++                  "color": "green"
++                }
++              }
++            }
++          ]
++        },
++        "overrides": []
++      },
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "up{job=\"teras-live\"}",
++          "legendFormat": "Exporter",
++          "instant": true,
++          "range": false
++        }
++      ]
++    },
++    {
++      "id": 3,
++      "title": "History validation and utilization",
++      "description": "Invalid and unavailable history are distinct. Utilization reaches 100% under normal eviction.",
++      "type": "stat",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 5,
++        "w": 8,
++        "x": 16,
++        "y": 0
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "none",
++          "noValue": "No data",
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
++                "-1": {
++                  "text": "Unavailable",
++                  "color": "gray"
++                },
++                "0": {
++                  "text": "Invalid",
++                  "color": "red"
++                },
++                "1": {
++                  "text": "Valid",
++                  "color": "green"
++                }
++              }
++            }
++          ]
++        },
++        "overrides": [
++          {
++            "matcher": {
++              "id": "byName",
++              "options": "Retained capacity"
++            },
++            "properties": [
++              {
++                "id": "unit",
++                "value": "percent"
++              },
++              {
++                "id": "mappings",
++                "value": []
++              }
++            ]
++          }
++        ]
++      },
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_history_valid{job=\"teras-live\"}",
++          "legendFormat": "History validity",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "B",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "100 * (teras_live_history_size{job=\"teras-live\"} / teras_live_history_capacity{job=\"teras-live\"})",
++          "legendFormat": "Retained capacity",
++          "instant": true,
++          "range": false
++        }
++      ]
++    },
++    {
++      "id": 4,
++      "title": "ICMP reachability",
++      "description": "One echo result for each IP family.",
++      "type": "stat",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 5,
++        "w": 8,
++        "x": 0,
++        "y": 5
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "none",
++          "noValue": "No data",
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
++                "-1": {
++                  "text": "Unknown",
++                  "color": "gray"
++                },
++                "0": {
++                  "text": "Degraded",
++                  "color": "red"
++                },
++                "1": {
++                  "text": "Healthy",
++                  "color": "green"
++                }
++              }
++            }
++          ]
++        },
++        "overrides": []
++      },
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_probe_link_up{job=\"teras-live\",environment=\"live\"}",
++          "legendFormat": "{{family}}",
++          "instant": true,
++          "range": false
++        }
++      ]
++    },
++    {
++      "id": 5,
++      "title": "TCP 8080 service",
++      "description": "A healthy result requires verified identity a2. The endpoint panel distinguishes a wrong identity.",
++      "type": "stat",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 5,
++        "w": 8,
++        "x": 8,
++        "y": 5
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "none",
++          "noValue": "No data",
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
++                "-1": {
++                  "text": "Unknown",
++                  "color": "gray"
++                },
++                "0": {
++                  "text": "Degraded",
++                  "color": "red"
++                },
++                "1": {
++                  "text": "Healthy",
++                  "color": "green"
++                }
++              }
++            }
++          ]
++        },
++        "overrides": []
++      },
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_service_up{job=\"teras-live\",port=\"8080\"}",
++          "legendFormat": "{{family}}",
++          "instant": true,
++          "range": false
++        }
++      ]
++    },
++    {
++      "id": 6,
++      "title": "TCP 8081 policy behavior",
++      "description": "A pre-handshake timeout is consistent with baseline denial. A completed handshake is an unexpected open port.",
++      "type": "stat",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 5,
++        "w": 8,
++        "x": 16,
++        "y": 5
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "none",
++          "noValue": "No data",
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
++                "-1": {
++                  "text": "Inconclusive",
++                  "color": "gray"
++                },
++                "0": {
++                  "text": "Unexpectedly open",
++                  "color": "red"
++                },
++                "1": {
++                  "text": "Expected denial",
++                  "color": "green"
++                }
++              }
++            }
++          ]
++        },
++        "overrides": []
++      },
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_policy_denial{job=\"teras-live\",port=\"8081\"}",
++          "legendFormat": "{{family}}",
++          "instant": true,
++          "range": false
++        }
++      ]
++    },
++    {
++      "id": 7,
++      "title": "Verified endpoint identity",
++      "description": "Only the expected A2 response is healthy. Missing or invalid responses are unknown.",
++      "type": "stat",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 5,
++        "w": 8,
++        "x": 0,
++        "y": 10
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "none",
++          "noValue": "No data",
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
++                "-1": {
++                  "text": "Unknown",
++                  "color": "gray"
++                },
++                "0": {
++                  "text": "Mismatch",
++                  "color": "red"
++                },
++                "1": {
++                  "text": "Verified A2",
++                  "color": "green"
++                }
++              }
++            }
++          ]
++        },
++        "overrides": []
++      },
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_endpoint_identity{job=\"teras-live\",port=\"8080\"}",
++          "legendFormat": "{{family}}",
++          "instant": true,
++          "range": false
++        }
++      ]
++    },
++    {
++      "id": 8,
++      "title": "Observation freshness",
++      "description": "An unavailable or expired revision marks all probes stale. Integrity errors also suppress data.",
++      "type": "stat",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 5,
++        "w": 16,
++        "x": 8,
++        "y": 10
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "none",
++          "noValue": "No data",
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
++                "0": {
++                  "text": "Fresh",
++                  "color": "green"
++                },
++                "1": {
++                  "text": "Stale / unavailable",
++                  "color": "gray"
++                }
++              }
++            }
++          ]
++        },
++        "overrides": []
++      },
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_probe_result_stale{job=\"teras-live\",environment=\"live\"}",
++          "legendFormat": "{{family}} {{probe}} {{port}}",
++          "instant": true,
++          "range": false
++        }
++      ]
++    },
++    {
++      "id": 9,
++      "title": "ICMP RTT",
++      "description": "Successful echo RTT for IPv4 and IPv6. Gaps represent unavailable or unsuccessful observations.",
++      "type": "timeseries",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 8,
++        "w": 12,
++        "x": 0,
++        "y": 15
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "ms",
++          "noValue": "No data",
++          "mappings": [],
++          "custom": {
++            "spanNulls": false
++          }
++        },
++        "overrides": []
++      },
++      "options": {},
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_probe_rtt_milliseconds{job=\"teras-live\",environment=\"live\"}",
++          "legendFormat": "{{family}}",
++          "instant": false,
++          "range": true
++        }
++      ]
++    },
++    {
++      "id": 10,
++      "title": "Observation age",
++      "description": "Monotonic elapsed time since the most recent probe completion. Unvalidated revisions have no age.",
++      "type": "timeseries",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "h": 8,
++        "w": 12,
++        "x": 12,
++        "y": 15
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "s",
++          "noValue": "No data",
++          "mappings": [],
++          "custom": {
++            "spanNulls": false
++          }
++        },
++        "overrides": []
++      },
++      "options": {},
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_observation_age_seconds{job=\"teras-live\"}",
++          "legendFormat": "{{family}} {{probe}} {{port}}",
++          "instant": false,
++          "range": true
++        }
++      ]
++    }
++  ],
++  "version": 1
++}
+diff --git a/monitoring/live_share.py b/monitoring/live_share.py
+new file mode 100644
+index 0000000..49df59f
+--- /dev/null
++++ b/monitoring/live_share.py
+@@ -0,0 +1,40 @@
++"""Dedicated directory shared by the C4 collector and read-only exporter."""
++
++import os
++from contextlib import contextmanager
++
++READER_GID = 65534
++SESSION_FILE = "session.json"
++STATUS_FILE = "status.json"
++LOCK_FILE = ".writer"
++
++
++@contextmanager
++def snapshot_share(directory):
++    # The directory is a dedicated Linux volume, owned by the C4 process.
++    import fcntl
++
++    if not directory.is_absolute() or directory.is_symlink() or not directory.is_dir():
++        raise ValueError("monitor share must be a dedicated, existing absolute directory")
++    allowed = {SESSION_FILE, STATUS_FILE, LOCK_FILE}
++    if any(entry.name not in allowed and not entry.name.startswith(".status-")
++           for entry in directory.iterdir()):
++        raise ValueError("monitor share contains unrelated files")
++    lock = directory / LOCK_FILE
++    fd = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
++    try:
++        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        os.chown(directory, 0, READER_GID)
++        directory.chmod(0o750)
++        # Clear the previous session before the new lab is built.
++        (directory / SESSION_FILE).unlink(missing_ok=True)
++        (directory / STATUS_FILE).unlink(missing_ok=True)
++        for leftover in directory.glob(".status-*"):
++            leftover.unlink()
++        try:
++            yield
++        finally:
++            (directory / SESSION_FILE).unlink(missing_ok=True)
++            (directory / STATUS_FILE).unlink(missing_ok=True)
++    finally:
++        os.close(fd)
+diff --git a/monitoring/prometheus/live-rules.test.yml b/monitoring/prometheus/live-rules.test.yml
+new file mode 100644
+index 0000000..00e20a9
+--- /dev/null
++++ b/monitoring/prometheus/live-rules.test.yml
+@@ -0,0 +1,72 @@
++rule_files: [live-rules.yml]
++evaluation_interval: 5s
++
++tests:
++  - name: healthy and normal eviction
++    interval: 5s
++    input_series:
++      - {series: 'up{job="teras-live"}', values: '1+0x3'}
++      - {series: 'teras_live_collector_up{job="teras-live"}', values: '1+0x3'}
++      - {series: 'teras_live_history_valid{job="teras-live"}', values: '1+0x3'}
++      - {series: 'teras_live_history_evicted{job="teras-live"}', values: '0+6x3'}
++      - {series: 'teras_live_service_up{job="teras-live",port="8080",family="ipv4"}', values: '1+0x3'}
++      - {series: 'teras_probe_tcp_up{job="teras-live",port="8081",family="ipv4"}', values: '0+0x3'}
++      - {series: 'teras_live_policy_denial{job="teras-live",port="8081",family="ipv4"}', values: '1+0x3'}
++      - {series: 'teras_live_endpoint_identity{job="teras-live",port="8080",family="ipv4"}', values: '1+0x3'}
++    promql_expr_test:
++      - expr: 'sum({__name__=~"teras:live_.*"})'
++        eval_time: 10s
++        exp_samples: [{labels: '{}', value: 0}]
++  - name: missing target and stale cached samples
++    interval: 5s
++    input_series:
++      - {series: 'up{job="teras-live"}', values: '0 0 stale'}
++      - {series: 'teras_live_collector_up{job="teras-live"}', values: '1+0x3'}
++      - {series: 'teras_live_history_valid{job="teras-live"}', values: '0+0x3'}
++      - {series: 'teras_live_service_up{job="teras-live",port="8080"}', values: '0+0x3'}
++      - {series: 'teras_live_policy_denial{job="teras-live",port="8081"}', values: '0+0x3'}
++      - {series: 'teras_live_endpoint_identity{job="teras-live",port="8080"}', values: '0+0x3'}
++    promql_expr_test:
++      - expr: 'teras:live_exporter_unavailable'
++        eval_time: 10s
++        exp_samples: [{labels: 'teras:live_exporter_unavailable', value: 1}]
++      - expr: 'sum({__name__=~"teras:live_.*",__name__!="teras:live_exporter_unavailable"})'
++        eval_time: 10s
++        exp_samples: [{labels: '{}', value: 0}]
++  - name: exporter available with stale or invalid history
++    interval: 5s
++    input_series:
++      - {series: 'up{job="teras-live"}', values: '1+0x4'}
++      - {series: 'teras_live_collector_up{job="teras-live"}', values: '1 0 0 0 1'}
++      - {series: 'teras_live_history_valid{job="teras-live"}', values: '1 -1 -1 0 1'}
++      - {series: 'teras_live_service_up{job="teras-live",port="8080"}', values: '1 -1 -1 -1 1'}
++    promql_expr_test:
++      - expr: 'teras:live_collector_unavailable'
++        eval_time: 10s
++        exp_samples: [{labels: 'teras:live_collector_unavailable', value: 1}]
++      - expr: 'teras:live_history_invalid'
++        eval_time: 15s
++        exp_samples: [{labels: 'teras:live_history_invalid', value: 1}]
++      - expr: 'sum({__name__=~"teras:live_.*"})'
++        eval_time: 20s
++        exp_samples: [{labels: '{}', value: 0}]
++  - name: distinct service and policy failures
++    interval: 5s
++    input_series:
++      - {series: 'up{job="teras-live"}', values: '1+0x3'}
++      - {series: 'teras_live_collector_up{job="teras-live"}', values: '1+0x3'}
++      - {series: 'teras_live_history_valid{job="teras-live"}', values: '1+0x3'}
++      - {series: 'teras_live_service_up{job="teras-live",port="8080",family="ipv4"}', values: '0+0x3'}
++      - {series: 'teras_live_service_up{job="teras-live",port="8080",family="ipv6"}', values: '-1+0x3'}
++      - {series: 'teras_live_policy_denial{job="teras-live",port="8081",family="ipv6"}', values: '0+0x3'}
++      - {series: 'teras_live_endpoint_identity{job="teras-live",port="8080",family="ipv6"}', values: '0+0x3'}
++    promql_expr_test:
++      - expr: 'teras:live_service_degraded'
++        eval_time: 10s
++        exp_samples: [{labels: 'teras:live_service_degraded', value: 1}]
++      - expr: 'teras:live_policy_violation'
++        eval_time: 10s
++        exp_samples: [{labels: 'teras:live_policy_violation', value: 1}]
++      - expr: 'teras:live_identity_mismatch'
++        eval_time: 10s
++        exp_samples: [{labels: 'teras:live_identity_mismatch', value: 1}]
+diff --git a/monitoring/prometheus/live-rules.yml b/monitoring/prometheus/live-rules.yml
+new file mode 100644
+index 0000000..4b6f63b
+--- /dev/null
++++ b/monitoring/prometheus/live-rules.yml
+@@ -0,0 +1,15 @@
++groups:
++  - name: teras-live-signals
++    rules:
++      - record: teras:live_exporter_unavailable
++        expr: 1 - (max(up{job="teras-live"}) or vector(0))
++      - record: teras:live_collector_unavailable
++        expr: (max(up{job="teras-live"}) or vector(0)) * (1 - (max(teras_live_collector_up{job="teras-live"}) or vector(0)))
++      - record: teras:live_history_invalid
++        expr: (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_history_valid{job="teras-live"} == bool 0) or vector(0))
++      - record: teras:live_service_degraded
++        expr: (max(teras_live_collector_up{job="teras-live"}) or vector(0)) * (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_service_up{job="teras-live",port="8080"} == bool 0) or vector(0))
++      - record: teras:live_policy_violation
++        expr: (max(teras_live_collector_up{job="teras-live"}) or vector(0)) * (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_policy_denial{job="teras-live",port="8081"} == bool 0) or vector(0))
++      - record: teras:live_identity_mismatch
++        expr: (max(teras_live_collector_up{job="teras-live"}) or vector(0)) * (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_endpoint_identity{job="teras-live"} == bool 0) or vector(0))
+diff --git a/monitoring/prometheus/live.yml b/monitoring/prometheus/live.yml
+new file mode 100644
+index 0000000..1bd7094
+--- /dev/null
++++ b/monitoring/prometheus/live.yml
+@@ -0,0 +1,12 @@
++global:
++  scrape_interval: 5s
++  scrape_timeout: 3s
++  evaluation_interval: 5s
++
++rule_files:
++  - live-rules.yml
++
++scrape_configs:
++  - job_name: teras-live
++    static_configs:
++      - targets: ["exporter:9108"]
+diff --git a/monitoring/tests/check-live-stack.ps1 b/monitoring/tests/check-live-stack.ps1
+new file mode 100644
+index 0000000..2082c87
+--- /dev/null
++++ b/monitoring/tests/check-live-stack.ps1
+@@ -0,0 +1,160 @@
++param([string]$Image = 'teras-c5-live:phase1c-check', [int]$Port = 33307)
++
++# Run from the repository root. The isolated deployment uses synthetic fixtures.
++$ErrorActionPreference = 'Stop'
++$run = [guid]::NewGuid().ToString('N').Substring(0, 10)
++$project = "teras-c5-offline-$run"
++$fixture = "$project-fixture"
++$secretDirectory = New-Item -ItemType Directory -Path ".cache/$project" -Force
++$secret = Join-Path $secretDirectory.FullName 'grafana-password'
++$environmentNames = @('C5_LIVE_VOLUME', 'C5_LIVE_IMAGE', 'C5_LIVE_GRAFANA_PORT',
++                      'C5_GRAFANA_PASSWORD_FILE', 'C5_GRAFANA_ADMIN_USER')
++$previousEnvironment = @{}
++foreach ($name in $environmentNames) {
++    $previousEnvironment[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
++}
++$compose = @('compose', '-p', $project, '-f', 'monitoring/docker-compose.live.yml')
++$volumeCreated = $false
++$fixtureStarted = $false
++$composeStarted = $false
++
++function Wait-For([string]$Description, [scriptblock]$Condition, [int]$Seconds = 100) {
++    $deadline = (Get-Date).AddSeconds($Seconds)
++    do {
++        if (& $Condition) { Write-Output "PASS $Description"; return }
++        Start-Sleep -Seconds 2
++    } while ((Get-Date) -lt $deadline)
++    throw "Timed out waiting for $Description"
++}
++
++function Find-Notification([string]$State) {
++    $ErrorActionPreference = 'Continue'
++    $lines = docker @compose exec -T notifications sh -c 'test ! -f /tmp/alerts.jsonl || cat /tmp/alerts.jsonl' 2>$null
++    return [bool]($lines | Select-String -SimpleMatch "webhook_$State")
++}
++
++try {
++    $acl = Get-Acl -LiteralPath $secretDirectory.FullName
++    $acl.SetAccessRuleProtection($true, $false)
++    $owner = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
++    $rule = New-Object System.Security.AccessControl.FileSystemAccessRule($owner,'FullControl',
++        'ContainerInherit,ObjectInherit','None','Allow')
++    $acl.SetAccessRule($rule)
++    Set-Acl -LiteralPath $secretDirectory.FullName -AclObject $acl
++    $bytes = New-Object byte[] 32
++    $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
++    try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
++    $password = [Convert]::ToBase64String($bytes)
++    Set-Content -LiteralPath $secret -Value $password -NoNewline -Encoding ascii
++    $env:C5_LIVE_VOLUME = "$project-observations"
++    $env:C5_LIVE_IMAGE = $Image
++    $env:C5_LIVE_GRAFANA_PORT = "$Port"
++    $env:C5_GRAFANA_PASSWORD_FILE = $secret
++    $env:C5_GRAFANA_ADMIN_USER = 'teras-admin'
++    $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("teras-admin:$password"))
++    $headers = @{ Authorization = "Basic $basic" }
++    $grafana = "http://127.0.0.1:$Port"
++
++    docker volume create $env:C5_LIVE_VOLUME | Out-Null
++    if ($LASTEXITCODE -ne 0) { throw 'Could not create test volume' }
++    $volumeCreated = $true
++    docker @compose config --quiet
++    if ($LASTEXITCODE -ne 0) { throw 'Invalid live Compose configuration' }
++    $composeStarted = $true
++    docker @compose up -d --no-build --pull never
++    if ($LASTEXITCODE -ne 0) { throw 'Could not start offline component stack' }
++
++    Wait-For 'Grafana authenticated dashboard provisioning' {
++        try {
++            $script:dashboard = (Invoke-RestMethod "$grafana/api/dashboards/uid/teras-c5-live" -Headers $headers -TimeoutSec 3).dashboard
++            return $dashboard.panels.Count -eq 10
++        } catch { return $false }
++    }
++    $rules = Invoke-RestMethod "$grafana/api/v1/provisioning/alert-rules" -Headers $headers -TimeoutSec 5
++    if (@($rules | Where-Object { $_.uid -like 'teras-live-*' }).Count -ne 6) { throw 'Expected six provisioned Grafana rules' }
++
++    function Query([string]$Expression) {
++        $escaped = [uri]::EscapeDataString($Expression)
++        $queried = Invoke-RestMethod "$grafana/api/datasources/proxy/uid/teras-prometheus/api/v1/query?query=$escaped" -Headers $headers -TimeoutSec 5
++        if ($queried.status -ne 'success') { throw "PromQL query failed: $Expression" }
++        return $queried.data.result
++    }
++
++    Wait-For 'scrape is up while collector is unavailable' {
++        try {
++            return (Query 'up{job="teras-live"}').value[1] -eq '1' -and
++                   (Query 'teras_live_collector_up').value[1] -eq '0'
++        } catch { return $false }
++    }
++    Wait-For 'Grafana firing notification reached the local receiver' { Find-Notification firing }
++
++    $publish = @'
++import time
++from pathlib import Path
++from uuid import uuid4
++from monitoring.live_monitor import ObservationStream
++from monitoring.live_probe import PROBES, Result, clock_sample, encode
++from monitoring.live_history import SCHEMA_VERSION, publish_snapshot
++from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE, snapshot_share
++directory = Path('/monitor')
++ids = dict(lab_generation=uuid4().hex, worker_generation=uuid4().hex)
++with snapshot_share(directory):
++    publish_snapshot(directory / SESSION_FILE, ids, shared_gid=READER_GID)
++    stream = ObservationStream(**ids, started=clock_sample())
++    while True:
++        for probe in PROBES:
++            start = clock_sample()
++            time.sleep(.003)
++            if probe.port is None:
++                result = Result('success', 1.25)
++            elif probe.port == 8080:
++                result = Result('success', identity='a2', connected=True)
++            else:
++                result = Result('timeout', connected=False)
++            stream.feed(encode(probe, result, stream.sequence + 1, **ids, started=start, completed=clock_sample()))
++        publish_snapshot(directory / STATUS_FILE, dict(
++            **ids, schema_version=SCHEMA_VERSION, status='running', reason=None, cleanup_failed=False,
++            worker_pid=101, listener_pids=list(range(102, 110)), worker_returncode=None, listener_returncodes=[None] * 8,
++            namespace_pids=dict(a1=81, a2=82, b1=83, b2=84), history=stream.history('running'),
++            observations=list(stream.latest.values()), expires_monotonic_ns=stream.expires_ns(), last_sequence=stream.sequence,
++        ), shared_gid=READER_GID)
++        time.sleep(2)
++'@
++    $runArgs = @('run','-d','--pull=never','--name',$fixture,'--network','none','--user','0:0',
++                 '--group-add','65534','--cap-drop','ALL','-v',"${PWD}:/lab:ro",
++                 '-v',"${env:C5_LIVE_VOLUME}:/monitor",'-e','PYTHONPATH=/lab','-w','/lab',
++                 '--entrypoint','python',$Image,'-B','-c',$publish)
++    docker @runArgs | Out-Null
++    if ($LASTEXITCODE -ne 0) { throw 'Could not start synthetic fixture publisher' }
++    $fixtureStarted = $true
++
++    Wait-For 'validated synthetic history is scraped' {
++        try { return (Query 'teras_live_history_valid').value[1] -eq '1' } catch { return $false }
++    }
++    docker @compose exec -T exporter sh -ec 'test $(id -u) = 65534 && test -r /monitor/status.json && test ! -w /monitor/status.json'
++    if ($LASTEXITCODE -ne 0) { throw 'Exporter identity or read-only snapshot mount differs from the contract' }
++    'PASS unprivileged exporter reads the snapshot through a read-only mount'
++    foreach ($panel in $dashboard.panels) {
++        foreach ($target in $panel.targets) {
++            if (@(Query $target.expr).Count -eq 0) { throw "No samples for $($panel.title)" }
++        }
++    }
++    $policy = @(Query 'teras_live_policy_denial{port="8081"}')
++    if ($policy.Count -ne 2 -or @($policy | Where-Object { $_.value[1] -ne '1' }).Count) {
++        throw 'Expected policy denial in both families'
++    }
++    'PASS all dashboard queries return data and both IP families show expected denial'
++    Wait-For 'Grafana resolved notification reached the local receiver' { Find-Notification resolved }
++    docker @compose exec -T notifications cat /tmp/alerts.jsonl
++    if ($LASTEXITCODE -ne 0) { throw 'Unable to read local notification evidence' }
++} finally {
++    $ErrorActionPreference = 'Continue'
++    if ($fixtureStarted) { docker rm -f $fixture | Out-Null }
++    if ($composeStarted) { docker @compose down --volumes | Out-Null }
++    if ($volumeCreated) { docker volume rm $env:C5_LIVE_VOLUME | Out-Null }
++    if (Test-Path -LiteralPath $secret) { Remove-Item -LiteralPath $secret -Force }
++    Remove-Item -LiteralPath $secretDirectory.FullName
++    foreach ($name in $environmentNames) {
++        [Environment]::SetEnvironmentVariable($name, $previousEnvironment[$name], 'Process')
++    }
++}
+diff --git a/monitoring/tests/test_live_config.py b/monitoring/tests/test_live_config.py
+new file mode 100644
+index 0000000..f322b08
+--- /dev/null
++++ b/monitoring/tests/test_live_config.py
+@@ -0,0 +1,59 @@
++import json
++import unittest
++from pathlib import Path
++
++import yaml
++
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def load(relative_path):
++    return yaml.safe_load((ROOT / relative_path).read_text(encoding="utf-8"))
++
++
++class LiveConfigTests(unittest.TestCase):
++    def test_live_dashboard_targets_the_provisioned_source_without_demo_metrics(self):
++        dashboard = json.loads((ROOT / "grafana/live-dashboards/teras-c5-live.json").read_text())
++        uid = load("grafana/provisioning/datasources/prometheus.yml")["datasources"][0]["uid"]
++        self.assertEqual(dashboard["uid"], "teras-c5-live")
++        for panel in dashboard["panels"]:
++            self.assertTrue(panel["description"])
++            for target in panel["targets"]:
++                self.assertEqual(target["datasource"]["uid"], uid)
++                self.assertIn('job="teras-live"', target["expr"])
++                self.assertNotIn("loss_ratio", target["expr"])
++            if panel["type"] == "timeseries":
++                self.assertIs(panel["fieldConfig"]["defaults"]["custom"]["spanNulls"], False)
++
++    def test_six_alert_conditions_have_one_local_receiver_and_resolution(self):
++        config = load("grafana/live-alerting/teras.yml")
++        recording = {row["record"] for row in load("prometheus/live-rules.yml")["groups"][0]["rules"]}
++        rules = config["groups"][0]["rules"]
++        self.assertEqual(len(rules), 6)
++        self.assertEqual({alert["data"][0]["model"]["expr"] for alert in rules}, recording)
++        self.assertEqual({alert["labels"]["category"] for alert in rules}, {"infrastructure", "service", "policy"})
++        self.assertTrue(all(alert["for"] == "30s" for alert in rules))
++        receivers = config["contactPoints"][0]["receivers"]
++        self.assertEqual(len(receivers), 1)
++        self.assertEqual(receivers[0]["settings"]["url"], "http://127.0.0.1:9876/alerts")
++        self.assertIs(receivers[0]["disableResolveMessage"], False)
++
++    def test_live_compose_publishes_only_loopback_grafana_and_mounts_read_only_snapshot(self):
++        compose = load("docker-compose.live.yml")
++        services = compose["services"]
++        self.assertIs(compose["networks"]["management"]["internal"], True)
++        self.assertEqual(services["grafana"]["networks"], ["management", "dashboard"])
++        self.assertEqual(services["prometheus"]["networks"], ["management"])
++        self.assertEqual(services["exporter"]["networks"], ["management"])
++        self.assertIs(compose["volumes"]["runtime"]["external"], True)
++        self.assertEqual(services["exporter"]["volumes"], ["runtime:/monitor:ro"])
++        self.assertEqual(services["notifications"]["network_mode"], "service:grafana")
++        for name, service in services.items():
++            self.assertFalse(service.get("privileged", False))
++            self.assertEqual(service["cap_drop"], ["ALL"])
++            self.assertNotIn("docker.sock", str(service))
++            if name != "grafana":
++                self.assertNotIn("ports", service)
++        self.assertTrue(services["grafana"]["ports"][0].startswith("127.0.0.1:"))
++        self.assertEqual(services["grafana"]["environment"]["GF_AUTH_ANONYMOUS_ENABLED"], "false")
+diff --git a/monitoring/tests/test_live_exporter.py b/monitoring/tests/test_live_exporter.py
+new file mode 100644
+index 0000000..ffcf63b
+--- /dev/null
++++ b/monitoring/tests/test_live_exporter.py
+@@ -0,0 +1,176 @@
++import json
++import os
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import Mock, patch
++from uuid import uuid4
++
++from prometheus_client import CollectorRegistry, generate_latest
++
++from monitoring.exporter import exporter
++from monitoring.exporter.live import LiveCollector
++from monitoring.live_history import HISTORY_CAPACITY, SCHEMA_VERSION, publish_snapshot
++from monitoring.live_monitor import ObservationStream
++from monitoring.live_probe import MAX_AGE_NS, PROBES, Result, clock_sample, encode
++from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE, snapshot_share
++
++
++def build_snapshot(ids, *, age=0, rounds=1, overrides=None):
++    now = clock_sample()
++    start = tuple(value - (rounds + age + 1) * 1_000_000_000 for value in now)
++    stream = ObservationStream(ids["lab_generation"], ids["worker_generation"], start)
++    for index in range(rounds):
++        for slot, probe in enumerate(PROBES):
++            ended = tuple(value + index * 1_000_000_000 + (slot + 1) * 10_000_000 for value in start)
++            began = tuple(value - 500_000 for value in ended)
++            if probe.port is None:
++                default = Result("success", 1.25)
++            elif probe.port == 8080:
++                default = Result("success", identity="a2", connected=True)
++            else:
++                default = Result("timeout", connected=False)
++            result = (overrides or {}).get((probe.family, probe.port), default)
++            frame = encode(probe, result, stream.sequence + 1, **ids, started=began, completed=ended)
++            # The ring can legitimately contain observations older than the pipe freshness limit.
++            with patch("monitoring.live_probe.clock_sample", return_value=ended):
++                stream.feed(frame)
++    return {
++        **ids, "schema_version": SCHEMA_VERSION, "status": "running", "reason": None,
++        "worker_pid": 101, "listener_pids": list(range(102, 110)), "worker_returncode": None,
++        "listener_returncodes": [None] * 8, "cleanup_failed": False,
++        "namespace_pids": {"a1": 81, "a2": 82, "b1": 83, "b2": 84}, "last_sequence": stream.sequence,
++        "expires_monotonic_ns": stream.expires_ns(), "observations": list(stream.latest.values()),
++        "history": stream.history("running"),
++    }
++
++
++@unittest.skipUnless(hasattr(os, "geteuid") and os.geteuid() == 0, "use the root Linux snapshot fixture")
++class LiveExporterTests(unittest.TestCase):
++    def setUp(self):
++        self.directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
++        self.enterContext(snapshot_share(self.directory))
++        self.ids = {"lab_generation": uuid4().hex, "worker_generation": uuid4().hex}
++        self.registry = CollectorRegistry()
++        self.registry.register(LiveCollector(self.directory))
++
++    def write(self, **options):
++        report = build_snapshot(self.ids, **options)
++        publish_snapshot(self.directory / SESSION_FILE, self.ids, shared_gid=READER_GID)
++        self.publish(report)
++        return report
++
++    def publish(self, report):
++        publish_snapshot(self.directory / STATUS_FILE, report, shared_gid=READER_GID)
++
++    def values(self, name, **labels):
++        return [sample.value for family in self.registry.collect() for sample in family.samples
++                if sample.name == name and all(sample.labels.get(k) == v for k, v in labels.items())]
++
++    def test_fresh_values_units_and_expected_policy_denial(self):
++        self.write()
++        self.assertEqual(self.values("teras_probe_link_up"), [1, 1])
++        self.assertEqual(self.values("teras_probe_rtt_milliseconds"), [1.25, 1.25])
++        self.assertEqual(self.values("teras_live_service_up"), [1, 1])
++        self.assertEqual(self.values("teras_live_policy_denial"), [1, 1])
++        self.assertEqual(self.values("teras_probe_tcp_up", port="8081"), [0, 0])
++        self.assertEqual(self.values("teras_live_endpoint_identity", port="8080"), [1, 1])
++        self.assertEqual(self.values("teras_live_history_valid"), [1])
++        self.assertEqual(self.values("teras_live_history_size"), [6])
++        self.assertEqual(self.values("teras_live_history_capacity"), [HISTORY_CAPACITY])
++        self.assertTrue(all(0 < value < MAX_AGE_NS / 1e9 for value in self.values("teras_live_observation_age_seconds")))
++        self.assertEqual(self.values("teras_probe_packet_loss_ratio"), [])
++
++    def test_policy_violation_wrong_identity_and_infrastructure_are_distinct(self):
++        self.write(overrides={
++            (4, 8081): Result("success", identity="a2", connected=True),
++            (6, 8080): Result("unexpected_identity", identity="b2", connected=True),
++            (4, 8080): Result("infrastructure_failure", connected=False),
++        })
++        self.assertEqual(self.values("teras_live_policy_denial"), [0, 1])
++        self.assertEqual(self.values("teras_live_endpoint_identity", port="8080"), [-1, 0])
++        self.assertEqual(self.values("teras_live_service_up"), [-1, -1])
++        self.assertEqual(self.values("teras_probe_tcp_up", port="8080"), [-1, 1])
++
++    def test_expired_absent_malformed_and_inconsistent_data_do_not_retain_success(self):
++        self.assertEqual(self.values("teras_live_collector_up"), [0])
++        self.write(age=25)
++        self.assertEqual(self.values("teras_live_history_valid"), [-1])
++        self.assertEqual(self.values("teras_probe_link_up"), [-1, -1])
++        self.assertEqual(self.values("teras_probe_result_stale"), [1] * 6)
++        self.assertTrue(all(value != value for value in self.values("teras_probe_rtt_milliseconds")))
++        report = self.write()
++        report["history"]["entries"].pop()
++        self.publish(report)
++        self.assertEqual(self.values("teras_live_history_valid"), [0])
++        (self.directory / STATUS_FILE).write_text("{")
++        self.assertEqual(self.values("teras_live_service_up"), [-1, -1])
++        self.assertEqual(self.values("teras_live_history_valid"), [0])
++
++    def test_terminal_worker_listener_and_stream_failures(self):
++        for reason, worker, listeners, validity in (
++            ("worker_exited", 0, None, -1), ("listener_exited", None, -15, -1),
++            ("pipe_backpressure", 3, -15, 0),
++        ):
++            report = self.write()
++            report.update(status="failed", reason=reason, worker_returncode=worker,
++                          listener_returncodes=[listeners] + [None] * 7,
++                          expires_monotonic_ns=None, observations=[])
++            report["history"].update(valid=False, entries=[])
++            self.publish(report)
++            self.assertEqual(self.values("teras_live_worker_up"), [0 if worker is not None else -1])
++            self.assertEqual(self.values("teras_live_listeners_up"), [0 if listeners is not None else -1])
++            self.assertEqual(self.values("teras_live_history_valid"), [validity])
++            self.assertEqual(self.values("teras_live_service_up"), [-1, -1])
++
++    def test_atomic_replacement_requires_current_session_and_keeps_labels_bounded(self):
++        self.write()
++        path = self.directory / STATUS_FILE
++        first = path.stat()
++        with path.open() as previous:
++            self.ids["worker_generation"] = uuid4().hex
++            self.publish(build_snapshot(self.ids, overrides={(4, 8080): Result("failed", connected=False)}))
++            self.assertNotEqual(path.stat().st_ino, first.st_ino)
++            self.assertNotEqual(json.load(previous)["worker_generation"], self.ids["worker_generation"])
++        self.assertEqual(self.values("teras_live_history_valid"), [-1])
++        self.write(overrides={(4, 8080): Result("failed", connected=False)})
++        self.assertEqual(self.values("teras_live_service_up"), [0, 1])
++        metrics = generate_latest(self.registry).decode()
++        self.assertNotIn("simulated", metrics)
++        self.assertNotIn(self.ids["worker_generation"], metrics)
++        self.assertNotIn("sequence=", metrics)
++        self.assertTrue(all(len(family.samples) <= 6 for family in self.registry.collect()))
++        self.assertEqual(path.stat().st_mode & 0o777, 0o640)
++        self.assertEqual(path.stat().st_gid, READER_GID)
++
++    def test_eviction_and_process_permissions(self):
++        self.write(rounds=17)
++        self.assertEqual(self.values("teras_live_history_valid"), [1])
++        self.assertEqual(self.values("teras_live_history_evicted"), [6])
++        self.assertEqual(self.values("teras_live_history_size"), [96])
++        (self.directory / STATUS_FILE).chmod(0o644)
++        self.assertEqual(self.values("teras_live_history_valid"), [0])
++
++    def test_share_refuses_other_writer_and_clears_session_on_close(self):
++        self.write()
++        with self.assertRaises(BlockingIOError), snapshot_share(self.directory):
++            self.fail("a second writer entered the share")
++        self.assertTrue((self.directory / SESSION_FILE).is_file())
++        other = self.directory / "empty"
++        other.mkdir()
++        with snapshot_share(other):
++            publish_snapshot(other / SESSION_FILE, self.ids, shared_gid=READER_GID)
++        self.assertFalse((other / SESSION_FILE).exists())
++
++
++class ExporterCliTests(unittest.TestCase):
++    def test_live_mode_does_not_load_probe_configuration(self):
++        with (patch("sys.argv", ["exporter", "--live-directory", "/nonexistent"]),
++              patch("monitoring.exporter.exporter.load_config") as load,
++              patch("monitoring.exporter.exporter.start_http_server") as serve,
++              patch("monitoring.exporter.exporter.signal.signal"),
++              patch("monitoring.exporter.exporter.threading.Event") as event):
++            event.return_value.wait.return_value = None
++            serve.return_value = Mock(), None
++            exporter.main()
++        load.assert_not_called()

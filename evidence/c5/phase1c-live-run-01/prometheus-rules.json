@@ -1,0 +1,65 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "teras-live-signals",
+        "file": "/etc/prometheus/live-rules.yml",
+        "rules": [
+          {
+            "name": "teras:live_exporter_unavailable",
+            "query": "1 - (max(up{job=\"teras-live\"}) or vector(0))",
+            "health": "ok",
+            "evaluationTime": 0.000445748,
+            "lastEvaluation": "2026-12-18T00:54:51.760731423Z",
+            "type": "recording"
+          },
+          {
+            "name": "teras:live_collector_unavailable",
+            "query": "(max(up{job=\"teras-live\"}) or vector(0)) * (1 - (max(teras_live_collector_up{job=\"teras-live\"}) or vector(0)))",
+            "health": "ok",
+            "evaluationTime": 0.000254324,
+            "lastEvaluation": "2026-12-18T00:54:51.761186527Z",
+            "type": "recording"
+          },
+          {
+            "name": "teras:live_history_invalid",
+            "query": "(max(up{job=\"teras-live\"}) or vector(0)) * (max(teras_live_history_valid{job=\"teras-live\"} == bool 0) or vector(0))",
+            "health": "ok",
+            "evaluationTime": 0.000233865,
+            "lastEvaluation": "2026-12-18T00:54:51.761445763Z",
+            "type": "recording"
+          },
+          {
+            "name": "teras:live_service_degraded",
+            "query": "(max(teras_live_collector_up{job=\"teras-live\"}) or vector(0)) * (max(up{job=\"teras-live\"}) or vector(0)) * (max(teras_live_service_up{job=\"teras-live\",port=\"8080\"} == bool 0) or vector(0))",
+            "health": "ok",
+            "evaluationTime": 0.000640846,
+            "lastEvaluation": "2026-12-18T00:54:51.761686925Z",
+            "type": "recording"
+          },
+          {
+            "name": "teras:live_policy_violation",
+            "query": "(max(teras_live_collector_up{job=\"teras-live\"}) or vector(0)) * (max(up{job=\"teras-live\"}) or vector(0)) * (max(teras_live_policy_denial{job=\"teras-live\",port=\"8081\"} == bool 0) or vector(0))",
+            "health": "ok",
+            "evaluationTime": 0.000396043,
+            "lastEvaluation": "2026-12-18T00:54:51.762335826Z",
+            "type": "recording"
+          },
+          {
+            "name": "teras:live_identity_mismatch",
+            "query": "(max(teras_live_collector_up{job=\"teras-live\"}) or vector(0)) * (max(up{job=\"teras-live\"}) or vector(0)) * (max(teras_live_endpoint_identity{job=\"teras-live\"} == bool 0) or vector(0))",
+            "health": "ok",
+            "evaluationTime": 0.000259531,
+            "lastEvaluation": "2026-12-18T00:54:51.76273858Z",
+            "type": "recording"
+          }
+        ],
+        "interval": 5,
+        "limit": 0,
+        "evaluationTime": 0.002326965,
+        "lastEvaluation": "2026-12-18T00:54:51.760674912Z"
+      }
+    ]
+  }
+}

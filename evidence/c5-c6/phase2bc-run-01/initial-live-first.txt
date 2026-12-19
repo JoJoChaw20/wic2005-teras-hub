@@ -1,0 +1,284 @@
+﻿{"check": "operator full state", "http": 200, "status": null, "reason": null}
+{"check": "coherent protected state", "http": 200, "status": null, "reason": null}
+{"check": "no credential", "http": 401, "status": null, "reason": "authentication_failed"}
+{"check": "operator denied protected route", "http": 403, "status": null, "reason": "authorization_failed"}
+{"check": "recovery denied general plan", "http": 403, "status": null, "reason": "authorization_failed"}
+{"check": "recovery denied general apply", "http": 403, "status": null, "reason": "authorization_failed"}
+{"check": "out of scope operation", "http": 400, "status": null, "reason": "invalid_recovery_request"}
+{"check": "oversized malformed object", "http": 400, "status": null, "reason": "malformed_request"}
+{"check": "origin spoof", "http": 400, "status": null, "reason": "invalid_recovery_request"}
+{"check": "unknown correlation", "http": 404, "status": null, "reason": "not_found"}
+{"check": "disabled mode refuses", "http": 409, "status": "rejected", "reason": "recovery_disabled"}
+{"check": "duplicate same refusal", "http": 409, "status": "rejected", "reason": "recovery_disabled"}
+{"check": "conflicting correlation", "http": 409, "status": null, "reason": "correlation_conflict"}
+{"check": "authorized status", "http": 200, "status": "rejected", "reason": "recovery_disabled"}
+{"check": "operator denied recovery history", "http": 403, "status": null, "reason": "authorization_failed"}
+{"check": "operator full state", "http": 200, "status": null, "reason": null}
+{"check": "coherent protected state", "http": 200, "status": null, "reason": null}
+{
+  "result": {
+    "record": {
+      "operation_id": "acce0148954a4552a24626c6dfba777a",
+      "operation": "restore_ipv4_forward_rule_10",
+      "lab_generation": "076a26eba19447fd919ce3776de06dd3",
+      "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+      "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+      "principal": "c5",
+      "received_at_unix_ns": 1797573860628279717,
+      "writes": 0,
+      "verification": null,
+      "status": "rejected",
+      "reason": "recovery_disabled"
+    },
+    "state": {
+      "lab_generation": "076a26eba19447fd919ce3776de06dd3",
+      "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+      "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+      "scope": "in_sync",
+      "ticket": "[redacted]",
+      "observed_at_unix_ns": 1797573860563475810,
+      "admission_enabled": false,
+      "admission_reason": "recovery_disabled",
+      "monitoring": {
+        "status": "fresh",
+        "lab_generation": "076a26eba19447fd919ce3776de06dd3",
+        "worker_generation": "a64a6b6003de48d28489dae455670cfa",
+        "last_sequence": 14,
+        "revision_attested": false,
+        "observations": [
+          {
+            "probe": "a1-a2-v4-icmp",
+            "outcome": "success",
+            "connected": null,
+            "identity": null,
+            "completed_unix_ns": 1797573860086304640
+          },
+          {
+            "probe": "a1-a2-v4-tcp-8080",
+            "outcome": "success",
+            "connected": true,
+            "identity": "a2",
+            "completed_unix_ns": 1797573860087879962
+          },
+          {
+            "probe": "a1-a2-v4-tcp-8081",
+            "outcome": "timeout",
+            "connected": false,
+            "identity": null,
+            "completed_unix_ns": 1797573856074720432
+          },
+          {
+            "probe": "a1-a2-v6-icmp",
+            "outcome": "success",
+            "connected": null,
+            "identity": null,
+            "completed_unix_ns": 1797573856078325738
+          },
+          {
+            "probe": "a1-a2-v6-tcp-8080",
+            "outcome": "success",
+            "connected": true,
+            "identity": "a2",
+            "completed_unix_ns": 1797573856079487155
+          },
+          {
+            "probe": "a1-a2-v6-tcp-8081",
+            "outcome": "timeout",
+            "connected": false,
+            "identity": null,
+            "completed_unix_ns": 1797573858081921566
+          }
+        ]
+      }
+    },
+    "endpoints": {
+      "a1": {
+        "links": [
+          "lo",
+          "eth0"
+        ],
+        "addresses": [
+          "127.0.0.1",
+          "::1",
+          "10.3.1.10",
+          "fd00:4903:1::10",
+          "fe80::ff:fe03:1"
+        ],
+        "routes_v4": [
+          {
+            "dst": "10.3.1.0/24",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.3.1.10",
+            "flags": []
+          }
+        ],
+        "routes_v6": [
+          {
+            "dst": "fd00:4903:1::/64",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "dst": "fe80::/64",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      },
+      "a2": {
+        "links": [
+          "lo",
+          "eth0"
+        ],
+        "addresses": [
+          "127.0.0.1",
+          "::1",
+          "10.3.1.20",
+          "fd00:4903:1::20",
+          "fe80::ff:fe03:2"
+        ],
+        "routes_v4": [
+          {
+            "dst": "10.3.1.0/24",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.3.1.20",
+            "flags": []
+          }
+        ],
+        "routes_v6": [
+          {
+            "dst": "fd00:4903:1::/64",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "dst": "fe80::/64",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      },
+      "b1": {
+        "links": [
+          "lo",
+          "eth0"
+        ],
+        "addresses": [
+          "127.0.0.1",
+          "::1",
+          "10.3.1.10",
+          "fd00:4903:1::10",
+          "fe80::ff:fe03:3"
+        ],
+        "routes_v4": [
+          {
+            "dst": "10.3.1.0/24",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.3.1.10",
+            "flags": []
+          }
+        ],
+        "routes_v6": [
+          {
+            "dst": "fd00:4903:1::/64",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "dst": "fe80::/64",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      },
+      "b2": {
+        "links": [
+          "lo",
+          "eth0"
+        ],
+        "addresses": [
+          "127.0.0.1",
+          "::1",
+          "10.3.1.20",
+          "fd00:4903:1::20",
+          "fe80::ff:fe03:4"
+        ],
+        "routes_v4": [
+          {
+            "dst": "10.3.1.0/24",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "scope": "link",
+            "prefsrc": "10.3.1.20",
+            "flags": []
+          }
+        ],
+        "routes_v6": [
+          {
+            "dst": "fd00:4903:1::/64",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          },
+          {
+            "dst": "fe80::/64",
+            "dev": "eth0",
+            "protocol": "kernel",
+            "metric": 256,
+            "flags": [],
+            "pref": "medium"
+          }
+        ]
+      }
+    },
+    "before": {
+      "attempts": 125,
+      "operations": {
+        "op-abc1a21c66c8.json": "2528750df2c3616ab9f0c5a8180293262c40023454769946126484375d7c8675",
+        "op-ac621f59bf9d.json": "f18488fefcefcdb89ce9e3663b2ef03bacc0c249c04cf92de28b4adccd2e3015"
+      },
+      "plans": {
+        "plan-27ccbf707c66.json": "57c63466f1e57b8780d2a9ca71d4923b0b88195dcd387e25ec7ffb44eb64cf9f",
+        "plan-ea23e013622d.json": "188552c561916d5f089791f0ae17e3e514b98ee141ee1002113beaffd5e40d9d"
+      }
+    },
+    "after": {
+      "attempts": 125,
+      "operations": {
+        "op-abc1a21c66c8.json": "2528750df2c3616ab9f0c5a8180293262c40023454769946126484375d7c8675",
+        "op-ac621f59bf9d.json": "f18488fefcefcdb89ce9e3663b2ef03bacc0c249c04cf92de28b4adccd2e3015"
+      },
+      "plans": {
+        "plan-27ccbf707c66.json": "57c63466f1e57b8780d2a9ca71d4923b0b88195dcd387e25ec7ffb44eb64cf9f",
+        "plan-ea23e013622d.json": "188552c561916d5f089791f0ae17e3e514b98ee141ee1002113beaffd5e40d9d"
+      }
+    },
+    "rejected_mutation_attempts": 0
+  }
+}

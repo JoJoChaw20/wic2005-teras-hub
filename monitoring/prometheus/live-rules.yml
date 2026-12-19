@@ -1,0 +1,15 @@
+groups:
+  - name: teras-live-signals
+    rules:
+      - record: teras:live_exporter_unavailable
+        expr: 1 - (max(up{job="teras-live"}) or vector(0))
+      - record: teras:live_collector_unavailable
+        expr: (max(up{job="teras-live"}) or vector(0)) * (1 - (max(teras_live_collector_up{job="teras-live"}) or vector(0)))
+      - record: teras:live_history_invalid
+        expr: (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_history_valid{job="teras-live"} == bool 0) or vector(0))
+      - record: teras:live_service_degraded
+        expr: (max(teras_live_collector_up{job="teras-live"}) or vector(0)) * (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_service_up{job="teras-live",port="8080"} == bool 0) or vector(0))
+      - record: teras:live_policy_violation
+        expr: (max(teras_live_collector_up{job="teras-live"}) or vector(0)) * (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_policy_denial{job="teras-live",port="8081"} == bool 0) or vector(0))
+      - record: teras:live_identity_mismatch
+        expr: (max(teras_live_collector_up{job="teras-live"}) or vector(0)) * (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_endpoint_identity{job="teras-live"} == bool 0) or vector(0))

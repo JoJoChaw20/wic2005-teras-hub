@@ -1,0 +1,1424 @@
+﻿diff --git a/evidence/c5/phase1c-dashboard-polish/dashboard-before.json b/monitoring/grafana/live-dashboards/teras-c5-live.json
+index 9a02bc6..073be0d 100644
+--- a/evidence/c5/phase1c-dashboard-polish/dashboard-before.json
++++ b/monitoring/grafana/live-dashboards/teras-c5-live.json
+@@ -1,6 +1,6 @@
+ {
+   "uid": "teras-c5-live",
+-  "title": "Teras Hub C5 Live Monitoring",
++  "title": "Teras Hub | Network Operations",
+   "schemaVersion": 41,
+   "editable": false,
+   "time": {
+@@ -15,43 +15,69 @@
+   ],
+   "panels": [
+     {
+-      "id": 1,
+-      "title": "Live monitoring and process health",
+-      "description": "The exporter reads the current C4 session. Process states are reported by the collector.",
++      "id": 11,
++      "type": "text",
++      "title": "",
++      "description": "Start-up tenant monitoring context and operating mode.",
++      "targets": [],
++      "transparent": true,
++      "gridPos": {
++        "x": 0,
++        "y": 0,
++        "w": 24,
++        "h": 2
++      },
++      "options": {
++        "mode": "html",
++        "content": "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:0 14px;border-left:3px solid #47d5e8\"><div><div style=\"color:#f2f6fb;font-size:21px;font-weight:650;line-height:23px\">Teras Hub <span style=\"font-size:14px;color:#9baac0;font-weight:500\">/ Network Operations</span></div><div style=\"font-size:12px;color:#c0cddd;line-height:15px;margin-top:1px\">Start-up tenant · A1 → A2 · IPv4 + IPv6</div></div><div style=\"text-align:right\"><div style=\"color:#47d5e8;font-size:12px;font-weight:650;letter-spacing:.05em;line-height:18px\">LIVE MONITORING ONLY</div><div style=\"font-size:12px;color:#c0cddd;line-height:15px;margin-top:0\">Automatic recovery disabled</div></div></div>"
++      }
++    },
++    {
++      "id": 12,
++      "title": "IPv4 round-trip time",
++      "description": "Latest validated A1 → A2 ICMP round-trip time.",
+       "type": "stat",
+       "datasource": {
+         "type": "prometheus",
+         "uid": "teras-prometheus"
+       },
+       "gridPos": {
+-        "h": 5,
+-        "w": 8,
+         "x": 0,
+-        "y": 0
++        "y": 2,
++        "w": 6,
++        "h": 3
+       },
+       "fieldConfig": {
+         "defaults": {
+-          "unit": "none",
+-          "noValue": "No data",
++          "noValue": "Unavailable",
++          "unit": "ms",
++          "decimals": 2,
+           "mappings": [
+             {
+-              "type": "value",
++              "type": "special",
+               "options": {
+-                "-1": {
+-                  "text": "Unknown",
+-                  "color": "gray"
+-                },
+-                "0": {
+-                  "text": "Degraded",
+-                  "color": "red"
+-                },
+-                "1": {
+-                  "text": "Healthy",
+-                  "color": "green"
++                "match": "null",
++                "result": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
++                }
++              }
++            },
++            {
++              "type": "special",
++              "options": {
++                "match": "nan",
++                "result": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
+                 }
+               }
+             }
+-          ]
++          ],
++          "color": {
++            "mode": "fixed",
++            "fixedColor": "#47d5e8"
++          }
+         },
+         "overrides": []
+       },
+@@ -62,8 +88,16 @@
+           ],
+           "values": false
+         },
++        "orientation": "horizontal",
++        "textMode": "value",
+         "colorMode": "value",
+-        "graphMode": "none"
++        "graphMode": "none",
++        "justifyMode": "center",
++        "wideLayout": false,
++        "text": {
++          "titleSize": 11,
++          "valueSize": 23
++        }
+       },
+       "targets": [
+         {
+@@ -72,84 +106,58 @@
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "teras_live_mode{job=\"teras-live\"}",
+-          "legendFormat": "Live mode",
+-          "instant": true,
+-          "range": false
+-        },
+-        {
+-          "refId": "B",
+-          "datasource": {
+-            "type": "prometheus",
+-            "uid": "teras-prometheus"
+-          },
+-          "expr": "teras_live_collector_up{job=\"teras-live\"}",
+-          "legendFormat": "Collector data",
+-          "instant": true,
+-          "range": false
+-        },
+-        {
+-          "refId": "C",
+-          "datasource": {
+-            "type": "prometheus",
+-            "uid": "teras-prometheus"
+-          },
+-          "expr": "teras_live_worker_up{job=\"teras-live\"}",
+-          "legendFormat": "A1 worker",
+-          "instant": true,
+-          "range": false
+-        },
+-        {
+-          "refId": "D",
+-          "datasource": {
+-            "type": "prometheus",
+-            "uid": "teras-prometheus"
+-          },
+-          "expr": "teras_live_listeners_up{job=\"teras-live\"}",
+-          "legendFormat": "A2/B2 listeners",
++          "expr": "teras_probe_rtt_milliseconds{job=\"teras-live\",environment=\"live\",family=\"ipv4\"} or on() vector(0 / 0)",
+           "instant": true,
+           "range": false
+         }
+       ]
+     },
+     {
+-      "id": 2,
+-      "title": "Exporter scrape",
+-      "description": "Prometheus up checks HTTP scraping independently of the underlying C4 observations.",
++      "id": 13,
++      "title": "IPv6 round-trip time",
++      "description": "Latest validated A1 → A2 ICMP round-trip time.",
+       "type": "stat",
+       "datasource": {
+         "type": "prometheus",
+         "uid": "teras-prometheus"
+       },
+       "gridPos": {
+-        "h": 5,
+-        "w": 8,
+-        "x": 8,
+-        "y": 0
++        "x": 6,
++        "y": 2,
++        "w": 6,
++        "h": 3
+       },
+       "fieldConfig": {
+         "defaults": {
+-          "unit": "none",
+-          "noValue": "No data",
++          "noValue": "Unavailable",
++          "unit": "ms",
++          "decimals": 2,
+           "mappings": [
+             {
+-              "type": "value",
++              "type": "special",
+               "options": {
+-                "-1": {
+-                  "text": "Unknown",
+-                  "color": "gray"
+-                },
+-                "0": {
+-                  "text": "Degraded",
+-                  "color": "red"
+-                },
+-                "1": {
+-                  "text": "Healthy",
+-                  "color": "green"
++                "match": "null",
++                "result": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
++                }
++              }
++            },
++            {
++              "type": "special",
++              "options": {
++                "match": "nan",
++                "result": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
+                 }
+               }
+             }
+-          ]
++          ],
++          "color": {
++            "mode": "fixed",
++            "fixedColor": "#b49afa"
++          }
+         },
+         "overrides": []
+       },
+@@ -160,8 +168,16 @@
+           ],
+           "values": false
+         },
++        "orientation": "horizontal",
++        "textMode": "value",
+         "colorMode": "value",
+-        "graphMode": "none"
++        "graphMode": "none",
++        "justifyMode": "center",
++        "wideLayout": false,
++        "text": {
++          "titleSize": 11,
++          "valueSize": 23
++        }
+       },
+       "targets": [
+         {
+@@ -170,102 +186,51 @@
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "up{job=\"teras-live\"}",
+-          "legendFormat": "Exporter",
++          "expr": "teras_probe_rtt_milliseconds{job=\"teras-live\",environment=\"live\",family=\"ipv6\"} or on() vector(0 / 0)",
+           "instant": true,
+           "range": false
+         }
+       ]
+     },
+     {
+-      "id": 3,
+-      "title": "History validation and utilization",
+-      "description": "Invalid and unavailable history are distinct. Utilization reaches 100% under normal eviction.",
++      "id": 5,
++      "title": "TCP 8080 · service",
++      "description": "Verified A2 application response for each IP family. The headline combines IPv4 and IPv6, prioritizing an observed failure. The table shows each family.",
+       "type": "stat",
+       "datasource": {
+         "type": "prometheus",
+         "uid": "teras-prometheus"
+       },
+       "gridPos": {
+-        "h": 5,
+-        "w": 8,
+-        "x": 16,
+-        "y": 0
++        "x": 12,
++        "y": 2,
++        "w": 6,
++        "h": 3
+       },
+       "fieldConfig": {
+         "defaults": {
+-          "unit": "none",
+-          "noValue": "No data",
++          "noValue": "Unavailable",
+           "mappings": [
+             {
+               "type": "value",
+               "options": {
+-                "-1": {
+-                  "text": "Unavailable",
+-                  "color": "gray"
+-                },
+                 "0": {
+-                  "text": "Invalid",
+-                  "color": "red"
++                  "text": "Failed",
++                  "color": "#ff6875"
+                 },
+                 "1": {
+-                  "text": "Valid",
+-                  "color": "green"
++                  "text": "Available",
++                  "color": "#53c58a"
++                },
++                "-1": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
+                 }
+               }
+             }
+           ]
+         },
+-        "overrides": [
+-          {
+-            "matcher": {
+-              "id": "byName",
+-              "options": "Retained capacity"
+-            },
+-            "properties": [
+-              {
+-                "id": "unit",
+-                "value": "percent"
+-              },
+-              {
+-                "id": "color",
+-                "value": {
+-                  "mode": "fixed",
+-                  "fixedColor": "gray"
+-                }
+-              },
+-              {
+-                "id": "noValue",
+-                "value": "Unavailable"
+-              },
+-              {
+-                "id": "mappings",
+-                "value": [
+-                  {
+-                    "type": "special",
+-                    "options": {
+-                      "match": "null",
+-                      "result": {
+-                        "text": "Unavailable",
+-                        "color": "gray"
+-                      }
+-                    }
+-                  },
+-                  {
+-                    "type": "special",
+-                    "options": {
+-                      "match": "nan",
+-                      "result": {
+-                        "text": "Unavailable",
+-                        "color": "gray"
+-                      }
+-                    }
+-                  }
+-                ]
+-              }
+-            ]
+-          }
+-        ]
++        "overrides": []
+       },
+       "options": {
+         "reduceOptions": {
+@@ -274,8 +239,15 @@
+           ],
+           "values": false
+         },
++        "orientation": "horizontal",
++        "textMode": "value",
+         "colorMode": "value",
+-        "graphMode": "none"
++        "graphMode": "none",
++        "justifyMode": "center",
++        "wideLayout": false,
++        "text": {
++          "valueSize": 18
++        }
+       },
+       "targets": [
+         {
+@@ -284,58 +256,45 @@
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "teras_live_history_valid{job=\"teras-live\"}",
+-          "legendFormat": "History validity",
+-          "instant": true,
+-          "range": false
+-        },
+-        {
+-          "refId": "B",
+-          "datasource": {
+-            "type": "prometheus",
+-            "uid": "teras-prometheus"
+-          },
+-          "expr": "100 * (teras_live_history_size{job=\"teras-live\"} / teras_live_history_capacity{job=\"teras-live\"}) or on() vector(0 / 0)",
+-          "legendFormat": "Retained capacity",
++          "expr": "min(teras_live_service_up{job=\"teras-live\",port=\"8080\"} == 0) or on() (min(teras_live_service_up{job=\"teras-live\",port=\"8080\"}) and on() (count(teras_live_service_up{job=\"teras-live\",port=\"8080\"}) == 2)) or on() vector(-1)",
+           "instant": true,
+           "range": false
+         }
+       ]
+     },
+     {
+-      "id": 4,
+-      "title": "ICMP reachability",
+-      "description": "One echo result for each IP family.",
++      "id": 6,
++      "title": "TCP 8081 · policy",
++      "description": "A pre-handshake timeout is consistent with expected denial. A completed handshake indicates unexpected allowance. The headline combines IPv4 and IPv6, prioritizing an observed failure. The table shows each family.",
+       "type": "stat",
+       "datasource": {
+         "type": "prometheus",
+         "uid": "teras-prometheus"
+       },
+       "gridPos": {
+-        "h": 5,
+-        "w": 8,
+-        "x": 0,
+-        "y": 5
++        "x": 18,
++        "y": 2,
++        "w": 6,
++        "h": 3
+       },
+       "fieldConfig": {
+         "defaults": {
+-          "unit": "none",
+-          "noValue": "No data",
++          "noValue": "Unavailable",
+           "mappings": [
+             {
+               "type": "value",
+               "options": {
+-                "-1": {
+-                  "text": "Unknown",
+-                  "color": "gray"
+-                },
+                 "0": {
+-                  "text": "Degraded",
+-                  "color": "red"
++                  "text": "Unexpected open",
++                  "color": "#ff6875"
+                 },
+                 "1": {
+-                  "text": "Healthy",
+-                  "color": "green"
++                  "text": "Expected denial",
++                  "color": "#47d5e8"
++                },
++                "-1": {
++                  "text": "Inconclusive",
++                  "color": "#8a96a8"
+                 }
+               }
+             }
+@@ -350,8 +309,15 @@
+           ],
+           "values": false
+         },
++        "orientation": "horizontal",
++        "textMode": "value",
+         "colorMode": "value",
+-        "graphMode": "none"
++        "graphMode": "none",
++        "justifyMode": "center",
++        "wideLayout": false,
++        "text": {
++          "valueSize": 18
++        }
+       },
+       "targets": [
+         {
+@@ -360,63 +326,85 @@
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "teras_probe_link_up{job=\"teras-live\",environment=\"live\"}",
+-          "legendFormat": "{{family}}",
++          "expr": "min(teras_live_policy_denial{job=\"teras-live\",port=\"8081\"} == 0) or on() (min(teras_live_policy_denial{job=\"teras-live\",port=\"8081\"}) and on() (count(teras_live_policy_denial{job=\"teras-live\",port=\"8081\"}) == 2)) or on() vector(-1)",
+           "instant": true,
+           "range": false
+         }
+       ]
+     },
+     {
+-      "id": 5,
+-      "title": "TCP 8080 service",
+-      "description": "A healthy result requires verified identity a2. The endpoint panel distinguishes a wrong identity.",
+-      "type": "stat",
++      "id": 9,
++      "title": "ICMP round-trip time",
++      "description": "A1 → A2, measured in milliseconds. Gaps indicate unavailable samples.",
++      "type": "timeseries",
+       "datasource": {
+         "type": "prometheus",
+         "uid": "teras-prometheus"
+       },
+       "gridPos": {
+-        "h": 5,
+-        "w": 8,
+-        "x": 8,
+-        "y": 5
++        "x": 0,
++        "y": 5,
++        "w": 15,
++        "h": 8
+       },
+       "fieldConfig": {
+         "defaults": {
+-          "unit": "none",
++          "unit": "ms",
+           "noValue": "No data",
+-          "mappings": [
+-            {
+-              "type": "value",
+-              "options": {
+-                "-1": {
+-                  "text": "Unknown",
+-                  "color": "gray"
+-                },
+-                "0": {
+-                  "text": "Degraded",
+-                  "color": "red"
+-                },
+-                "1": {
+-                  "text": "Healthy",
+-                  "color": "green"
++          "mappings": [],
++          "custom": {
++            "spanNulls": false,
++            "lineWidth": 2,
++            "fillOpacity": 8,
++            "showPoints": "never",
++            "axisLabel": ""
++          },
++          "decimals": 2
++        },
++        "overrides": [
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": "/^ipv4$/i"
++            },
++            "properties": [
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "#47d5e8"
+                 }
+               }
+-            }
+-          ]
+-        },
+-        "overrides": []
++            ]
++          },
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": "/^ipv6$/i"
++            },
++            "properties": [
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "#b49afa"
++                }
++              }
++            ]
++          }
++        ]
+       },
+       "options": {
+-        "reduceOptions": {
+-          "calcs": [
+-            "last"
+-          ],
+-          "values": false
++        "legend": {
++          "displayMode": "list",
++          "placement": "bottom",
++          "showLegend": true,
++          "calcs": []
+         },
+-        "colorMode": "value",
+-        "graphMode": "none"
++        "tooltip": {
++          "mode": "multi",
++          "sort": "desc"
++        }
+       },
+       "targets": [
+         {
+@@ -425,63 +413,356 @@
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "teras_live_service_up{job=\"teras-live\",port=\"8080\"}",
++          "expr": "teras_probe_rtt_milliseconds{job=\"teras-live\",environment=\"live\"}",
+           "legendFormat": "{{family}}",
+-          "instant": true,
+-          "range": false
++          "instant": false,
++          "range": true
+         }
+       ]
+     },
+     {
+-      "id": 6,
+-      "title": "TCP 8081 policy behavior",
+-      "description": "A pre-handshake timeout is consistent with baseline denial. A completed handshake is an unexpected open port.",
+-      "type": "stat",
++      "id": 14,
++      "title": "Connectivity & policy",
++      "description": "Latest IPv4 and IPv6 probe states. Each result is shown only while its observation is fresh. Stale or unavailable probes are labeled in the affected rows. TCP handshake and application result are independent.",
++      "type": "table",
+       "datasource": {
+         "type": "prometheus",
+         "uid": "teras-prometheus"
+       },
+       "gridPos": {
+-        "h": 5,
+-        "w": 8,
+-        "x": 16,
+-        "y": 5
++        "x": 15,
++        "y": 5,
++        "w": 9,
++        "h": 8
+       },
+-      "fieldConfig": {
+-        "defaults": {
+-          "unit": "none",
+-          "noValue": "No data",
+-          "mappings": [
+-            {
+-              "type": "value",
+-              "options": {
+-                "-1": {
+-                  "text": "Inconclusive",
+-                  "color": "gray"
+-                },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "label_replace((max(teras_probe_link_up{job=\"teras-live\",environment=\"live\",family=\"ipv4\"}) or on() vector(-1)) + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv4\",probe=\"icmp\",port=\"\"}) or on() vector(0)), \"check\", \"ICMP echo\", \"__name__\", \".*\") or\nlabel_replace((max(teras_probe_tcp_up{job=\"teras-live\",port=\"8080\",family=\"ipv4\"}) or on() vector(-1)) + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv4\",probe=\"tcp\",port=\"8080\"}) or on() vector(0)), \"check\", \"TCP 8080 handshake\", \"__name__\", \".*\") or\nlabel_replace((max(teras_live_service_up{job=\"teras-live\",port=\"8080\",family=\"ipv4\"}) or on() vector(-1)) + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv4\",probe=\"tcp\",port=\"8080\"}) or on() vector(0)), \"check\", \"TCP 8080 service\", \"__name__\", \".*\") or\nlabel_replace((max(teras_probe_tcp_up{job=\"teras-live\",port=\"8081\",family=\"ipv4\"}) or on() vector(-1)) + 40 + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv4\",probe=\"tcp\",port=\"8081\"}) or on() vector(0)), \"check\", \"TCP 8081 handshake\", \"__name__\", \".*\") or\nlabel_replace((max(teras_live_policy_denial{job=\"teras-live\",port=\"8081\",family=\"ipv4\"}) or on() vector(-1)) + 10 + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv4\",probe=\"tcp\",port=\"8081\"}) or on() vector(0)), \"check\", \"TCP 8081 policy\", \"__name__\", \".*\") or\nlabel_replace((max(teras_live_endpoint_identity{job=\"teras-live\",port=\"8080\",family=\"ipv4\"}) or on() vector(-1)) + 20 + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv4\",probe=\"tcp\",port=\"8080\"}) or on() vector(0)), \"check\", \"A2 identity\", \"__name__\", \".*\")",
++          "format": "table",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "B",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "label_replace((max(teras_probe_link_up{job=\"teras-live\",environment=\"live\",family=\"ipv6\"}) or on() vector(-1)) + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv6\",probe=\"icmp\",port=\"\"}) or on() vector(0)), \"check\", \"ICMP echo\", \"__name__\", \".*\") or\nlabel_replace((max(teras_probe_tcp_up{job=\"teras-live\",port=\"8080\",family=\"ipv6\"}) or on() vector(-1)) + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv6\",probe=\"tcp\",port=\"8080\"}) or on() vector(0)), \"check\", \"TCP 8080 handshake\", \"__name__\", \".*\") or\nlabel_replace((max(teras_live_service_up{job=\"teras-live\",port=\"8080\",family=\"ipv6\"}) or on() vector(-1)) + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv6\",probe=\"tcp\",port=\"8080\"}) or on() vector(0)), \"check\", \"TCP 8080 service\", \"__name__\", \".*\") or\nlabel_replace((max(teras_probe_tcp_up{job=\"teras-live\",port=\"8081\",family=\"ipv6\"}) or on() vector(-1)) + 40 + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv6\",probe=\"tcp\",port=\"8081\"}) or on() vector(0)), \"check\", \"TCP 8081 handshake\", \"__name__\", \".*\") or\nlabel_replace((max(teras_live_policy_denial{job=\"teras-live\",port=\"8081\",family=\"ipv6\"}) or on() vector(-1)) + 10 + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv6\",probe=\"tcp\",port=\"8081\"}) or on() vector(0)), \"check\", \"TCP 8081 policy\", \"__name__\", \".*\") or\nlabel_replace((max(teras_live_endpoint_identity{job=\"teras-live\",port=\"8080\",family=\"ipv6\"}) or on() vector(-1)) + 20 + 50 * (max(teras_probe_result_stale{job=\"teras-live\",environment=\"live\",family=\"ipv6\",probe=\"tcp\",port=\"8080\"}) or on() vector(0)), \"check\", \"A2 identity\", \"__name__\", \".*\")",
++          "format": "table",
++          "instant": true,
++          "range": false
++        }
++      ],
++      "transformations": [
++        {
++          "id": "joinByField",
++          "options": {
++            "byField": "check",
++            "mode": "outerTabular"
++          }
++        },
++        {
++          "id": "organize",
++          "options": {
++            "excludeByName": {
++              "Time": true,
++              "Time 1": true,
++              "Time 2": true,
++              "Time #A": true,
++              "Time #B": true
++            },
++            "indexByName": {
++              "check": 0,
++              "Value #A": 1,
++              "Value #B": 2
++            },
++            "renameByName": {
++              "check": "Check",
++              "Value #A": "IPv4",
++              "Value #B": "IPv6"
++            }
++          }
++        }
++      ],
++      "options": {
++        "showHeader": true,
++        "cellHeight": "sm",
++        "footer": {
++          "show": false
++        },
++        "sortBy": []
++      },
++      "fieldConfig": {
++        "defaults": {
++          "noValue": "Unavailable",
++          "custom": {
++            "align": "auto",
++            "cellOptions": {
++              "type": "color-text"
++            },
++            "inspect": false
++          },
++          "mappings": [
++            {
++              "type": "value",
++              "options": {
+                 "0": {
+-                  "text": "Unexpectedly open",
+-                  "color": "red"
++                  "text": "Failed",
++                  "color": "#ff6875"
+                 },
+                 "1": {
++                  "text": "Up",
++                  "color": "#53c58a"
++                },
++                "9": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
++                },
++                "10": {
++                  "text": "Unexpected open",
++                  "color": "#ff6875"
++                },
++                "11": {
+                   "text": "Expected denial",
+-                  "color": "green"
++                  "color": "#47d5e8"
++                },
++                "19": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
++                },
++                "20": {
++                  "text": "Mismatch",
++                  "color": "#ff6875"
++                },
++                "21": {
++                  "text": "Verified A2",
++                  "color": "#53c58a"
++                },
++                "39": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
++                },
++                "40": {
++                  "text": "No handshake",
++                  "color": "#a7b4c8"
++                },
++                "41": {
++                  "text": "Open",
++                  "color": "#ff6875"
++                },
++                "49": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "50": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "51": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "59": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "60": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "61": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "69": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "70": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "71": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "89": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "90": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "91": {
++                  "text": "Stale / unavailable",
++                  "color": "#edb95c"
++                },
++                "-1": {
++                  "text": "Unavailable",
++                  "color": "#8a96a8"
+                 }
+               }
+             }
+           ]
+         },
+-        "overrides": []
++        "overrides": [
++          {
++            "matcher": {
++              "id": "byName",
++              "options": "Check"
++            },
++            "properties": [
++              {
++                "id": "custom.cellOptions",
++                "value": {
++                  "type": "auto"
++                }
++              }
++            ]
++          }
++        ]
++      }
++    },
++    {
++      "id": 10,
++      "title": "Observation age",
++      "description": "Age of six probe streams. Gaps indicate unavailable or expired observations.",
++      "type": "timeseries",
++      "datasource": {
++        "type": "prometheus",
++        "uid": "teras-prometheus"
++      },
++      "gridPos": {
++        "x": 0,
++        "y": 13,
++        "w": 12,
++        "h": 5
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "s",
++          "noValue": "No data",
++          "mappings": [],
++          "custom": {
++            "spanNulls": false,
++            "lineWidth": 1,
++            "fillOpacity": 0,
++            "showPoints": "never",
++            "axisLabel": ""
++          },
++          "decimals": 1
++        },
++        "overrides": [
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": "/^ipv4 icmp/i"
++            },
++            "properties": [
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "#47d5e8"
++                }
++              }
++            ]
++          },
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": "/^ipv4 tcp 8080/i"
++            },
++            "properties": [
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "#39aeba"
++                }
++              }
++            ]
++          },
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": "/^ipv4 tcp 8081/i"
++            },
++            "properties": [
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "#80e8d6"
++                }
++              }
++            ]
++          },
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": "/^ipv6 icmp/i"
++            },
++            "properties": [
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "#b49afa"
++                }
++              }
++            ]
++          },
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": "/^ipv6 tcp 8080/i"
++            },
++            "properties": [
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "#816ce7"
++                }
++              }
++            ]
++          },
++          {
++            "matcher": {
++              "id": "byRegexp",
++              "options": "/^ipv6 tcp 8081/i"
++            },
++            "properties": [
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "#df9beb"
++                }
++              }
++            ]
++          }
++        ]
+       },
+       "options": {
+-        "reduceOptions": {
+-          "calcs": [
+-            "last"
+-          ],
+-          "values": false
++        "legend": {
++          "displayMode": "list",
++          "placement": "bottom",
++          "showLegend": true,
++          "calcs": []
+         },
+-        "colorMode": "value",
+-        "graphMode": "none"
++        "tooltip": {
++          "mode": "multi",
++          "sort": "desc"
++        }
+       },
+       "targets": [
+         {
+@@ -490,92 +771,173 @@
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "teras_live_policy_denial{job=\"teras-live\",port=\"8081\"}",
+-          "legendFormat": "{{family}}",
+-          "instant": true,
+-          "range": false
++          "expr": "teras_live_observation_age_seconds{job=\"teras-live\"}",
++          "legendFormat": "{{family}} {{probe}} {{port}}",
++          "instant": false,
++          "range": true
+         }
+       ]
+     },
+     {
+-      "id": 7,
+-      "title": "Verified endpoint identity",
+-      "description": "Only the expected A2 response is healthy. Missing or invalid responses are unknown.",
++      "id": 1,
++      "title": "Monitoring pipeline",
++      "description": "Prometheus scrape health is independent of the C4 collector. Unavailable means there is no current trusted process state.",
+       "type": "stat",
+       "datasource": {
+         "type": "prometheus",
+         "uid": "teras-prometheus"
+       },
+       "gridPos": {
+-        "h": 5,
+-        "w": 8,
+-        "x": 0,
+-        "y": 10
++        "x": 12,
++        "y": 13,
++        "w": 7,
++        "h": 5
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_mode{job=\"teras-live\"} or on() vector(-1)",
++          "legendFormat": "Mode",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "B",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_collector_up{job=\"teras-live\"} or on() vector(-1)",
++          "legendFormat": "Collector",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "C",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_worker_up{job=\"teras-live\"} or on() vector(-1)",
++          "legendFormat": "Worker",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "D",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "teras_live_listeners_up{job=\"teras-live\"} or on() vector(-1)",
++          "legendFormat": "Listeners",
++          "instant": true,
++          "range": false
++        },
++        {
++          "refId": "E",
++          "datasource": {
++            "type": "prometheus",
++            "uid": "teras-prometheus"
++          },
++          "expr": "up{job=\"teras-live\"} or on() vector(-1)",
++          "legendFormat": "Scrape",
++          "instant": true,
++          "range": false
++        }
++      ],
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "last"
++          ],
++          "values": false
++        },
++        "colorMode": "value",
++        "graphMode": "none",
++        "orientation": "vertical",
++        "wideLayout": false,
++        "textMode": "value_and_name",
++        "text": {
++          "titleSize": 11,
++          "valueSize": 14
++        }
+       },
+       "fieldConfig": {
+         "defaults": {
+-          "unit": "none",
+-          "noValue": "No data",
++          "noValue": "Unknown",
+           "mappings": [
+             {
+               "type": "value",
+               "options": {
+-                "-1": {
+-                  "text": "Unknown",
+-                  "color": "gray"
+-                },
+                 "0": {
+-                  "text": "Mismatch",
+-                  "color": "red"
++                  "text": "Down",
++                  "color": "#ff6875"
+                 },
+                 "1": {
+-                  "text": "Verified A2",
+-                  "color": "green"
++                  "text": "Ready",
++                  "color": "#53c58a"
++                },
++                "-1": {
++                  "text": "Unknown",
++                  "color": "#8a96a8"
+                 }
+               }
+             }
+           ]
+         },
+-        "overrides": []
+-      },
+-      "options": {
+-        "reduceOptions": {
+-          "calcs": [
+-            "last"
+-          ],
+-          "values": false
+-        },
+-        "colorMode": "value",
+-        "graphMode": "none"
+-      },
+-      "targets": [
+-        {
+-          "refId": "A",
+-          "datasource": {
+-            "type": "prometheus",
+-            "uid": "teras-prometheus"
+-          },
+-          "expr": "teras_live_endpoint_identity{job=\"teras-live\",port=\"8080\"}",
+-          "legendFormat": "{{family}}",
+-          "instant": true,
+-          "range": false
+-        }
+-      ]
++        "overrides": [
++          {
++            "matcher": {
++              "id": "byName",
++              "options": "Mode"
++            },
++            "properties": [
++              {
++                "id": "mappings",
++                "value": [
++                  {
++                    "type": "value",
++                    "options": {
++                      "0": {
++                        "text": "Down",
++                        "color": "#ff6875"
++                      },
++                      "1": {
++                        "text": "Live",
++                        "color": "#47d5e8"
++                      },
++                      "-1": {
++                        "text": "Unknown",
++                        "color": "#8a96a8"
++                      }
++                    }
++                  }
++                ]
++              }
++            ]
++          }
++        ]
++      }
+     },
+     {
+-      "id": 8,
+-      "title": "Observation freshness",
+-      "description": "An unavailable or expired revision marks all probes stale. Integrity errors also suppress data.",
++      "id": 3,
++      "title": "Probe history",
++      "description": "Invalid and unavailable history are distinct. Utilization reaches 100% under normal eviction.",
+       "type": "stat",
+       "datasource": {
+         "type": "prometheus",
+         "uid": "teras-prometheus"
+       },
+       "gridPos": {
+-        "h": 5,
+-        "w": 16,
+-        "x": 8,
+-        "y": 10
++        "x": 19,
++        "y": 13,
++        "w": 5,
++        "h": 5
+       },
+       "fieldConfig": {
+         "defaults": {
+@@ -586,18 +948,71 @@
+               "type": "value",
+               "options": {
+                 "0": {
+-                  "text": "Fresh",
+-                  "color": "green"
++                  "text": "Invalid",
++                  "color": "red"
+                 },
+                 "1": {
+-                  "text": "Stale / unavailable",
++                  "text": "Valid",
++                  "color": "green"
++                },
++                "-1": {
++                  "text": "Unavailable",
+                   "color": "gray"
+                 }
+               }
+             }
+           ]
+         },
+-        "overrides": []
++        "overrides": [
++          {
++            "matcher": {
++              "id": "byName",
++              "options": "Retained capacity"
++            },
++            "properties": [
++              {
++                "id": "unit",
++                "value": "percent"
++              },
++              {
++                "id": "color",
++                "value": {
++                  "mode": "fixed",
++                  "fixedColor": "gray"
++                }
++              },
++              {
++                "id": "noValue",
++                "value": "Unavailable"
++              },
++              {
++                "id": "mappings",
++                "value": [
++                  {
++                    "type": "special",
++                    "options": {
++                      "match": "null",
++                      "result": {
++                        "text": "Unavailable",
++                        "color": "gray"
++                      }
++                    }
++                  },
++                  {
++                    "type": "special",
++                    "options": {
++                      "match": "nan",
++                      "result": {
++                        "text": "Unavailable",
++                        "color": "gray"
++                      }
++                    }
++                  }
++                ]
++              }
++            ]
++          }
++        ]
+       },
+       "options": {
+         "reduceOptions": {
+@@ -607,7 +1022,14 @@
+           "values": false
+         },
+         "colorMode": "value",
+-        "graphMode": "none"
++        "graphMode": "none",
++        "orientation": "vertical",
++        "wideLayout": true,
++        "textMode": "value_and_name",
++        "text": {
++          "titleSize": 11,
++          "valueSize": 16
++        }
+       },
+       "targets": [
+         {
+@@ -616,95 +1038,25 @@
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "teras_probe_result_stale{job=\"teras-live\",environment=\"live\"}",
+-          "legendFormat": "{{family}} {{probe}} {{port}}",
++          "expr": "teras_live_history_valid{job=\"teras-live\"}",
++          "legendFormat": "History validity",
+           "instant": true,
+           "range": false
+-        }
+-      ]
+-    },
+-    {
+-      "id": 9,
+-      "title": "ICMP RTT",
+-      "description": "Successful echo RTT for IPv4 and IPv6. Gaps represent unavailable or unsuccessful observations.",
+-      "type": "timeseries",
+-      "datasource": {
+-        "type": "prometheus",
+-        "uid": "teras-prometheus"
+-      },
+-      "gridPos": {
+-        "h": 8,
+-        "w": 12,
+-        "x": 0,
+-        "y": 15
+-      },
+-      "fieldConfig": {
+-        "defaults": {
+-          "unit": "ms",
+-          "noValue": "No data",
+-          "mappings": [],
+-          "custom": {
+-            "spanNulls": false
+-          }
+         },
+-        "overrides": []
+-      },
+-      "options": {},
+-      "targets": [
+         {
+-          "refId": "A",
+-          "datasource": {
+-            "type": "prometheus",
+-            "uid": "teras-prometheus"
+-          },
+-          "expr": "teras_probe_rtt_milliseconds{job=\"teras-live\",environment=\"live\"}",
+-          "legendFormat": "{{family}}",
+-          "instant": false,
+-          "range": true
+-        }
+-      ]
+-    },
+-    {
+-      "id": 10,
+-      "title": "Observation age",
+-      "description": "Monotonic elapsed time since the most recent probe completion. Unvalidated revisions have no age.",
+-      "type": "timeseries",
+-      "datasource": {
+-        "type": "prometheus",
+-        "uid": "teras-prometheus"
+-      },
+-      "gridPos": {
+-        "h": 8,
+-        "w": 12,
+-        "x": 12,
+-        "y": 15
+-      },
+-      "fieldConfig": {
+-        "defaults": {
+-          "unit": "s",
+-          "noValue": "No data",
+-          "mappings": [],
+-          "custom": {
+-            "spanNulls": false
+-          }
+-        },
+-        "overrides": []
+-      },
+-      "options": {},
+-      "targets": [
+-        {
+-          "refId": "A",
++          "refId": "B",
+           "datasource": {
+             "type": "prometheus",
+             "uid": "teras-prometheus"
+           },
+-          "expr": "teras_live_observation_age_seconds{job=\"teras-live\"}",
+-          "legendFormat": "{{family}} {{probe}} {{port}}",
+-          "instant": false,
+-          "range": true
++          "expr": "100 * (teras_live_history_size{job=\"teras-live\"} / teras_live_history_capacity{job=\"teras-live\"}) or on() vector(0 / 0)",
++          "legendFormat": "Retained capacity",
++          "instant": true,
++          "range": false
+         }
+       ]
+     }
+   ],
+-  "version": 1
++  "version": 1,
++  "description": "Live Start-up tenant observations from A1 to A2. Monitoring only, with automatic recovery disabled."
+ }

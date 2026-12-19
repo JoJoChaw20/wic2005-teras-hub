@@ -1,0 +1,83 @@
+{
+  "validity": [],
+  "utilization": [
+    {
+      "metric": {},
+      "value": [
+        1797556782.042,
+        "NaN"
+      ]
+    }
+  ],
+  "size": [],
+  "evicted": [],
+  "signals": [
+    {
+      "metric": {
+        "__name__": "teras:live_exporter_unavailable"
+      },
+      "value": [
+        1797556782.082,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_collector_unavailable"
+      },
+      "value": [
+        1797556782.082,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_history_invalid"
+      },
+      "value": [
+        1797556782.082,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_service_degraded"
+      },
+      "value": [
+        1797556782.082,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_policy_violation"
+      },
+      "value": [
+        1797556782.082,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras:live_identity_mismatch"
+      },
+      "value": [
+        1797556782.082,
+        "0"
+      ]
+    }
+  ],
+  "up": [
+    {
+      "metric": {
+        "__name__": "up",
+        "instance": "exporter:9108",
+        "job": "teras-live"
+      },
+      "value": [
+        1797556782.093,
+        "0"
+      ]
+    }
+  ]
+}

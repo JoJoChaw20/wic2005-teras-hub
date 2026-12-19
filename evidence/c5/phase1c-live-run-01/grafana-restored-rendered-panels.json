@@ -1,0 +1,12 @@
+{
+  "data-testid Panel header Live monitoring and process health": "Live monitoring and process health\nLive mode\nHealthy\nCollector data\nHealthy\nA1 worker\nHealthy\nA2/B2 listeners\nHealthy",
+  "data-testid Panel header Exporter scrape": "Exporter scrape\nHealthy",
+  "data-testid Panel header History validation and utilization": "History validation and utilization\nHistory validity\nValid\nRetained capacity\n100%",
+  "data-testid Panel header ICMP reachability": "ICMP reachability\nipv4\nHealthy\nipv6\nHealthy",
+  "data-testid Panel header TCP 8080 service": "TCP 8080 service\nipv4\nHealthy\nipv6\nHealthy",
+  "data-testid Panel header TCP 8081 policy behavior": "TCP 8081 policy behavior\nipv4\nExpected denial\nipv6\nExpected denial",
+  "data-testid Panel header Verified endpoint identity": "Verified endpoint identity\nipv4\nVerified A2\nipv6\nVerified A2",
+  "data-testid Panel header Observation freshness": "Observation freshness\nipv4 icmp\nFresh\nipv4 tcp 8080\nFresh\nipv4 tcp 8081\nFresh\nipv6 icmp\nFresh\nipv6 tcp 8080\nFresh\nipv6 tcp 8081\nFresh",
+  "data-testid Panel header ICMP RTT": "ICMP RTT\nipv4\nipv6",
+  "data-testid Panel header Observation age": "Observation age\nipv4 tcp 8080\nipv4 tcp 8081\nipv4 icmp\nipv6 tcp 8080\nipv6 tcp 8081\nipv6 icmp"
+}

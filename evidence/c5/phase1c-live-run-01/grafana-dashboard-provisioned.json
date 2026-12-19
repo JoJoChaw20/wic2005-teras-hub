@@ -1,0 +1,713 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "canDelete": true,
+    "slug": "teras-hub-c5-live-monitoring",
+    "url": "/d/teras-c5-live/teras-hub-c5-live-monitoring",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2026-12-18T00:52:26Z",
+    "updated": "2026-12-18T00:52:26Z",
+    "updatedBy": "Anonymous",
+    "createdBy": "Anonymous",
+    "version": 1,
+    "hasAcl": false,
+    "isFolder": false,
+    "apiVersion": "v0alpha1",
+    "folderId": 0,
+    "folderUid": "",
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": true,
+    "provisionedExternalId": "teras-c5-live.json",
+    "annotationsPermissions": {
+      "dashboard": {
+        "canAdd": true,
+        "canEdit": true,
+        "canDelete": true
+      }
+    }
+  },
+  "dashboard": {
+    "editable": false,
+    "id": 3524428385239040,
+    "panels": [
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "The exporter reads the current C4 session. Process states are reported by the collector.",
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "-1": {
+                    "color": "gray",
+                    "text": "Unknown"
+                  },
+                  "0": {
+                    "color": "red",
+                    "text": "Degraded"
+                  },
+                  "1": {
+                    "color": "green",
+                    "text": "Healthy"
+                  }
+                },
+                "type": "value"
+              }
+            ],
+            "noValue": "No data",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 8,
+          "x": 0,
+          "y": 0
+        },
+        "id": 1,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "last"
+            ],
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_mode{job=\"teras-live\"}",
+            "instant": true,
+            "legendFormat": "Live mode",
+            "range": false,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_collector_up{job=\"teras-live\"}",
+            "instant": true,
+            "legendFormat": "Collector data",
+            "range": false,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_worker_up{job=\"teras-live\"}",
+            "instant": true,
+            "legendFormat": "A1 worker",
+            "range": false,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_listeners_up{job=\"teras-live\"}",
+            "instant": true,
+            "legendFormat": "A2/B2 listeners",
+            "range": false,
+            "refId": "D"
+          }
+        ],
+        "title": "Live monitoring and process health",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "Prometheus up checks HTTP scraping independently of the underlying C4 observations.",
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "-1": {
+                    "color": "gray",
+                    "text": "Unknown"
+                  },
+                  "0": {
+                    "color": "red",
+                    "text": "Degraded"
+                  },
+                  "1": {
+                    "color": "green",
+                    "text": "Healthy"
+                  }
+                },
+                "type": "value"
+              }
+            ],
+            "noValue": "No data",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 8,
+          "x": 8,
+          "y": 0
+        },
+        "id": 2,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "last"
+            ],
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "up{job=\"teras-live\"}",
+            "instant": true,
+            "legendFormat": "Exporter",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Exporter scrape",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "Invalid and unavailable history are distinct. Utilization reaches 100% under normal eviction.",
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "-1": {
+                    "color": "gray",
+                    "text": "Unavailable"
+                  },
+                  "0": {
+                    "color": "red",
+                    "text": "Invalid"
+                  },
+                  "1": {
+                    "color": "green",
+                    "text": "Valid"
+                  }
+                },
+                "type": "value"
+              }
+            ],
+            "noValue": "No data",
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Retained capacity"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "percent"
+                },
+                {
+                  "id": "mappings",
+                  "value": []
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 8,
+          "x": 16,
+          "y": 0
+        },
+        "id": 3,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "last"
+            ],
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_history_valid{job=\"teras-live\"}",
+            "instant": true,
+            "legendFormat": "History validity",
+            "range": false,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "100 * (teras_live_history_size{job=\"teras-live\"} / teras_live_history_capacity{job=\"teras-live\"})",
+            "instant": true,
+            "legendFormat": "Retained capacity",
+            "range": false,
+            "refId": "B"
+          }
+        ],
+        "title": "History validation and utilization",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "One echo result for each IP family.",
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "-1": {
+                    "color": "gray",
+                    "text": "Unknown"
+                  },
+                  "0": {
+                    "color": "red",
+                    "text": "Degraded"
+                  },
+                  "1": {
+                    "color": "green",
+                    "text": "Healthy"
+                  }
+                },
+                "type": "value"
+              }
+            ],
+            "noValue": "No data",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 8,
+          "x": 0,
+          "y": 5
+        },
+        "id": 4,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "last"
+            ],
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_probe_link_up{job=\"teras-live\",environment=\"live\"}",
+            "instant": true,
+            "legendFormat": "{{family}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "ICMP reachability",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "A healthy result requires verified identity a2. The endpoint panel distinguishes a wrong identity.",
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "-1": {
+                    "color": "gray",
+                    "text": "Unknown"
+                  },
+                  "0": {
+                    "color": "red",
+                    "text": "Degraded"
+                  },
+                  "1": {
+                    "color": "green",
+                    "text": "Healthy"
+                  }
+                },
+                "type": "value"
+              }
+            ],
+            "noValue": "No data",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 8,
+          "x": 8,
+          "y": 5
+        },
+        "id": 5,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "last"
+            ],
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_service_up{job=\"teras-live\",port=\"8080\"}",
+            "instant": true,
+            "legendFormat": "{{family}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "TCP 8080 service",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "A pre-handshake timeout is consistent with baseline denial. A completed handshake is an unexpected open port.",
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "-1": {
+                    "color": "gray",
+                    "text": "Inconclusive"
+                  },
+                  "0": {
+                    "color": "red",
+                    "text": "Unexpectedly open"
+                  },
+                  "1": {
+                    "color": "green",
+                    "text": "Expected denial"
+                  }
+                },
+                "type": "value"
+              }
+            ],
+            "noValue": "No data",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 8,
+          "x": 16,
+          "y": 5
+        },
+        "id": 6,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "last"
+            ],
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_policy_denial{job=\"teras-live\",port=\"8081\"}",
+            "instant": true,
+            "legendFormat": "{{family}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "TCP 8081 policy behavior",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "Only the expected A2 response is healthy. Missing or invalid responses are unknown.",
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "-1": {
+                    "color": "gray",
+                    "text": "Unknown"
+                  },
+                  "0": {
+                    "color": "red",
+                    "text": "Mismatch"
+                  },
+                  "1": {
+                    "color": "green",
+                    "text": "Verified A2"
+                  }
+                },
+                "type": "value"
+              }
+            ],
+            "noValue": "No data",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 8,
+          "x": 0,
+          "y": 10
+        },
+        "id": 7,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "last"
+            ],
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_endpoint_identity{job=\"teras-live\",port=\"8080\"}",
+            "instant": true,
+            "legendFormat": "{{family}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Verified endpoint identity",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "An unavailable or expired revision marks all probes stale. Integrity errors also suppress data.",
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "0": {
+                    "color": "green",
+                    "text": "Fresh"
+                  },
+                  "1": {
+                    "color": "gray",
+                    "text": "Stale / unavailable"
+                  }
+                },
+                "type": "value"
+              }
+            ],
+            "noValue": "No data",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 16,
+          "x": 8,
+          "y": 10
+        },
+        "id": 8,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "last"
+            ],
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_probe_result_stale{job=\"teras-live\",environment=\"live\"}",
+            "instant": true,
+            "legendFormat": "{{family}} {{probe}} {{port}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Observation freshness",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "Successful echo RTT for IPv4 and IPv6. Gaps represent unavailable or unsuccessful observations.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "spanNulls": false
+            },
+            "mappings": [],
+            "noValue": "No data",
+            "unit": "ms"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 15
+        },
+        "id": 9,
+        "options": {},
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_probe_rtt_milliseconds{job=\"teras-live\",environment=\"live\"}",
+            "instant": false,
+            "legendFormat": "{{family}}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "ICMP RTT",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "teras-prometheus"
+        },
+        "description": "Monotonic elapsed time since the most recent probe completion. Unvalidated revisions have no age.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "spanNulls": false
+            },
+            "mappings": [],
+            "noValue": "No data",
+            "unit": "s"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 15
+        },
+        "id": 10,
+        "options": {},
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "teras-prometheus"
+            },
+            "expr": "teras_live_observation_age_seconds{job=\"teras-live\"}",
+            "instant": false,
+            "legendFormat": "{{family}} {{probe}} {{port}}",
+            "range": true,
+            "refId": "A"
+          }
+        ],
+        "title": "Observation age",
+        "type": "timeseries"
+      }
+    ],
+    "refresh": "5s",
+    "schemaVersion": 41,
+    "tags": [
+      "teras",
+      "c5",
+      "live"
+    ],
+    "time": {
+      "from": "now-15m",
+      "to": "now"
+    },
+    "title": "Teras Hub C5 Live Monitoring",
+    "uid": "teras-c5-live",
+    "version": 1
+  }
+}

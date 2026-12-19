@@ -1,0 +1,11 @@
+﻿ConnectionRefusedError: [Errno 111] Connection refused
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+Live exporter failed with exit 1
+    + CategoryInfo          : OperationStopped: (Live exporter failed with exit 1:String) [], RuntimeException
+    + FullyQualifiedErrorId : Live exporter failed with exit 1
+teras-phase2bc-35c104-lab
+teras-phase2bc-35c104-lab
+teras-phase2bc-35c104-exporter
+teras-phase2bc-35c104-exporter
+teras-phase2bc-35c104-monitor

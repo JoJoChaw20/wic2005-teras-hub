@@ -1,0 +1,5 @@
+Branch feature/c5-c6-integration
+HEAD 64ce90362c73e4746f81d836405e969b08e4acaf
+Remote feature 64ce90362c73e4746f81d836405e969b08e4acaf
+Remote main fefa765332776575df027e4abccd550153c9d708
+Preflight working tree and index clean.

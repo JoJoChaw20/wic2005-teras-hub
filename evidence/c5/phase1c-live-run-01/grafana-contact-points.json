@@ -1,0 +1,13 @@
+[
+  {
+    "uid": "teras-live-webhook",
+    "name": "teras-local-webhook",
+    "type": "webhook",
+    "settings": {
+      "httpMethod": "POST",
+      "url": "http://127.0.0.1:9876/alerts"
+    },
+    "disableResolveMessage": false,
+    "provenance": "file"
+  }
+]

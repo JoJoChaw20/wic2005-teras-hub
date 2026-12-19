@@ -12,12 +12,15 @@ import tempfile
 import threading
 import time
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 import yaml
 
 from automation.c4 import model
+from automation.c4.auth import OPERATOR
 from automation.validate import fingerprint, validate
+from automation.c4.deadline import operation_end, remaining
 from comparison.policy import check_supported
 from topology.model import compile_plan
 from topology.routing import expected_fabric, read_fabric
@@ -37,7 +40,7 @@ def now():
 
 class Engine:
     def __init__(self, driver, catalog, layout, fabric_check=None, modes_file=None,
-                 apply_timeout=180, settle=10, store=None):
+                 apply_timeout=180, settle=10, store=None, lab_generation=None):
         self.driver = driver
         self.catalog = dict(catalog)          # intent name -> path, fixed at startup
         self.layout = layout                  # physical layout C4 cannot change
@@ -53,6 +56,17 @@ class Engine:
             for kind in ("plans", "operations"):
                 (self.store / kind).mkdir(parents=True, exist_ok=True)
         self.active_intent = None
+        self.lab_generation = lab_generation or uuid.uuid4().hex
+        self.last_write_ns = 0
+
+    @contextmanager
+    def coherent(self):
+        if not self.lock.acquire(blocking=False):
+            raise Rejected("writer_busy")
+        try:
+            yield
+        finally:
+            self.lock.release()
 
     # ----------------------------------------------------------------- intent
     def check_intent(self, name):
@@ -63,7 +77,8 @@ class Engine:
         with tempfile.TemporaryDirectory(prefix="teras-c4-") as directory:
             snapshot = Path(directory) / "intent.yaml"
             snapshot.write_bytes(data)
-            ok, message, digest = validate(snapshot)
+            options = {"timeout": remaining(25)} if operation_end.get() is not None else {}
+            ok, message, digest = validate(snapshot, **options)
         if not ok:
             raise Rejected("invalid_intent", str(message)[-2000:], status=422)
         intent = yaml.safe_load(data)
@@ -130,12 +145,17 @@ class Engine:
 
     # ------------------------------------------------------------------- plan
     def plan(self, name):
+        with self.coherent():
+            return self._plan_locked(name)
+
+    def _plan_locked(self, name):
         writes_before = len(self.driver.writes)
         intent, digest, c2 = self.check_intent(name)
         desired = self.desired(intent, c2)
         observed = self.observe(desired)
         changes = model.delta(desired, observed)
         plan = dict(id="plan-" + uuid.uuid4().hex[:12], created=now(), intent=name,
+                    principal=OPERATOR,
                     intent_fingerprint=digest,
                     observed_fingerprint=self.observed_fingerprint(observed),
                     status="planned", changes=changes, summary=self._summary(changes),
@@ -157,6 +177,10 @@ class Engine:
 
     # ------------------------------------------------------------------ state
     def state(self, name="baseline"):
+        with self.coherent():
+            return self._state_locked(name or (self.active_intent or ("baseline",))[0])
+
+    def _state_locked(self, name):
         intent, digest, c2 = self.check_intent(name)
         desired = self.desired(intent, c2)
         observed = self.observe(desired)
@@ -169,26 +193,24 @@ class Engine:
                     managed={k: v for k, v in sorted(observed.items())})
 
     # ------------------------------------------------------------------ apply
-    def _modes_block(self):
-        if not self.modes_file or not self.modes_file.exists():
-            return None
-        modes = json.loads(self.modes_file.read_text())
-        for flag in ("maintenance", "experiment"):
-            if modes.get(flag) is True:
-                return flag
-        return None
-
-    def apply(self, plan_id, origin="operator"):
-        if not self.lock.acquire(blocking=False):
-            raise Rejected("writer_busy", "another apply holds the single-writer lock")
-        try:
-            op = self._apply_locked(plan_id, origin)
-            self._save("operations", op)
-            return op
-        finally:
-            if plan_id in self.plans:
-                self._save("plans", self.plans[plan_id]["plan"])
-            self.lock.release()
+    def apply(self, plan_id, origin=OPERATOR, *, principal=None):
+        if origin != OPERATOR or principal not in (None, OPERATOR):
+            raise Rejected("authorization_failed", status=403)
+        with self.coherent():
+            if principal is not None and self.load_for("plans", plan_id, principal) is None:
+                raise Rejected("unknown_plan", status=404)
+            plan = self.plans.get(plan_id, {}).get("plan")
+            status = plan["status"] if plan is not None else None
+            writes_before = len(self.driver.writes)
+            try:
+                op = self._apply_locked(plan_id, origin)
+                self._save("operations", op)
+                return op
+            finally:
+                if len(self.driver.writes) != writes_before:
+                    self.last_write_ns = time.monotonic_ns()
+                if plan is not None and plan["status"] != status:
+                    self._save("plans", plan)
 
     def _apply_locked(self, plan_id, origin):
         record = self.plans.get(plan_id)
@@ -200,16 +222,6 @@ class Engine:
         plan = record["plan"]
         if plan["status"] != "planned":
             raise Rejected("plan_already_used", f"plan status is {plan['status']}")
-        if origin == "c5":
-            blocked = self._modes_block()
-            if blocked:
-                raise Rejected("recovery_blocked", f"{blocked} mode is on")
-            # ADR-005: C5 may only re-add the approved missing rule 10 of the baseline.
-            flows = [c for c in plan["changes"] if c["kind"] == "flows"]
-            if (plan["intent"] != "baseline" or len(flows) != 1 or len(plan["changes"]) != 1
-                    or flows[0]["before"]["extra"]
-                    or not all("cookie=0xc300000a" in x for x in flows[0]["before"]["missing"])):
-                raise Rejected("recovery_scope", "C5 may only re-add missing baseline rule 10")
         writes_before = len(self.driver.writes)
         # Re-check both fingerprints under the lock. Stale -> refuse, zero writes.
         try:
@@ -227,7 +239,7 @@ class Engine:
             raise Rejected("stale_plan", "device configuration changed since plan")
         assert len(self.driver.writes) == writes_before
         plan["status"] = "applying"
-        op = dict(id="op-" + uuid.uuid4().hex[:12], plan_id=plan_id, origin=origin,
+        op = dict(id="op-" + uuid.uuid4().hex[:12], plan_id=plan_id, origin=origin, principal=origin,
                   intent=plan["intent"], intent_fingerprint=digest, started=now(),
                   status="running", steps=[], verification=None, rollback=None)
         self.operations[op["id"]] = op
@@ -356,17 +368,29 @@ class Engine:
 
     def load(self, kind, record_id):
         """A plan or operation from memory, else from the on-disk history."""
+        prefix = {"plans": "plan", "operations": "op"}.get(kind)
+        if prefix is None or not re.fullmatch(rf"{prefix}-[0-9a-f]{{12}}", record_id):
+            return None
         live = self.plans.get(record_id, {}).get("plan") if kind == "plans" else \
             self.operations.get(record_id)
         if live is not None:
             return live
-        if self.store and re.fullmatch(r"(plan|op)-[0-9a-f]{12}", record_id):
+        if self.store:
             path = self.store / kind / f"{record_id}.json"
             if path.exists():
                 record = json.loads(path.read_text())
                 if kind == "plans" and record.get("status") == "planned":
                     record["status"] = "expired"
                 return record
+        return None
+
+    def load_for(self, kind, record_id, principal):
+        if principal != OPERATOR:
+            return None
+        record = self.load(kind, record_id)
+        # Pre-2A history is operator-readable; its plans still expire on restart.
+        if record is not None and record.get("principal", OPERATOR) == principal:
+            return record
         return None
 
     def operation(self, op_id):
