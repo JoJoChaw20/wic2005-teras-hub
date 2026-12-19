@@ -1,0 +1,14 @@
+﻿test_live_mode_does_not_load_probe_configuration (monitoring.tests.test_live_exporter.ExporterCliTests.test_live_mode_does_not_load_probe_configuration) ... 2026-12-19 07:16:41,195 INFO Exporter listening on 127.0.0.1 port <Mock name='mock.server_port' id='140350757872768'> (live, source a1)
+ok
+test_atomic_replacement_requires_current_session_and_keeps_labels_bounded (monitoring.tests.test_live_exporter.LiveExporterTests.test_atomic_replacement_requires_current_session_and_keeps_labels_bounded) ... ok
+test_eviction_and_process_permissions (monitoring.tests.test_live_exporter.LiveExporterTests.test_eviction_and_process_permissions) ... ok
+test_expired_absent_malformed_and_inconsistent_data_do_not_retain_success (monitoring.tests.test_live_exporter.LiveExporterTests.test_expired_absent_malformed_and_inconsistent_data_do_not_retain_success) ... ok
+test_fresh_values_units_and_expected_policy_denial (monitoring.tests.test_live_exporter.LiveExporterTests.test_fresh_values_units_and_expected_policy_denial) ... ok
+test_policy_violation_wrong_identity_and_infrastructure_are_distinct (monitoring.tests.test_live_exporter.LiveExporterTests.test_policy_violation_wrong_identity_and_infrastructure_are_distinct) ... ok
+test_share_refuses_other_writer_and_clears_session_on_close (monitoring.tests.test_live_exporter.LiveExporterTests.test_share_refuses_other_writer_and_clears_session_on_close) ... ok
+test_terminal_worker_listener_and_stream_failures (monitoring.tests.test_live_exporter.LiveExporterTests.test_terminal_worker_listener_and_stream_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.080s
+
+OK

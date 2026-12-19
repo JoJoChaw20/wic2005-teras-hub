@@ -1,0 +1,32 @@
+/monitor/status.json mtime_ns 1797663619513654788
+/proc/uptime mtime_ns 1797664187743084630
+3634.04 56684.27
+/proc/self/cgroup mtime_ns 1797664237676366408
+15:name=systemd:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+14:misc:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+13:rdma:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+12:pids:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+11:hugetlb:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+10:net_prio:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+9:perf_event:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+8:net_cls:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+7:freezer:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+6:devices:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+5:memory:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+4:blkio:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+3:cpuacct:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+2:cpu:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+1:cpuset:/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+0::/docker/d41dea8ad7e569164bd66355e7f0520d4ec4f9845f46881ea32729d6158ba759
+/sys/fs/cgroup/cpu/cpu.stat mtime_ns 1797660803378043141
+nr_periods 0
+nr_throttled 0
+throttled_time 0
+dmesg exit 0
+[    0.000000] clocksource: hyperv_clocksource_tsc_page: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns
+[    0.036011] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.132838] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1e718049bae, max_idle_ns: 440795311094 ns
+[    0.153044] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.164816] clocksource: Switched to clocksource tsc-early
+[    1.404654] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1e718049bae, max_idle_ns: 440795311094 ns
+[    1.407881] clocksource: Switched to clocksource tsc

@@ -1,4 +1,5 @@
 import errno
+import io
 import json
 import os
 import signal
@@ -18,8 +19,8 @@ from comparison.probes import HTTP, services
 from monitoring.live_history import HistoryError, read_history
 from monitoring.live_monitor import LiveMonitor, ObservationStream
 from monitoring.live_probe import (
-    MAX_FRAME, PIPE_BACKPRESSURE_EXIT, PROBES, Probe, Result, clock_sample, encode, main,
-    observe_icmp, request_identity,
+    CLOCK_TOLERANCE_NS, MAX_FRAME, PIPE_BACKPRESSURE_EXIT, PROBES, ObservationRejected,
+    Probe, Result, clock_sample, encode, main, observe_icmp, request_identity,
 )
 
 
@@ -63,8 +64,32 @@ class StreamTests(unittest.TestCase):
     def test_rejects_completed_timestamp_before_monitor_started(self):
         frame = self.frame()
         self.stream.previous = clock_sample()
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ObservationRejected, "timestamp order"):
             self.stream.feed(frame)
+
+    def test_clock_tolerance_and_rejection_intervals(self):
+        previous = (1_000_000_000, 10_000_000_000)
+        started = (2_000_000_000, 11_000_000_000)
+        completed = (3_000_000_000, 12_000_000_000)
+        now = (4_000_000_000, 13_000_000_000)
+        for interval, offset, expected in (
+            ("probe", CLOCK_TOLERANCE_NS, None),
+            ("probe", CLOCK_TOLERANCE_NS + 1, "during probe"),
+            ("validation", CLOCK_TOLERANCE_NS + 1, "at validation"),
+            ("previous", CLOCK_TOLERANCE_NS + 1, "between probes"),
+        ):
+            prior = (previous[0], previous[1] - offset) if interval == "previous" else previous
+            end = (completed[0], completed[1] + offset) if interval == "probe" else completed
+            read = (now[0], now[1] + offset) if interval == "validation" else now
+            stream = ObservationStream(LAB, WORKER, prior)
+            frame = encode(PROBES[0], Result("success", 0.5), 1, LAB, WORKER, started=started, completed=end)
+            with self.subTest(interval=interval, offset=offset), patch("monitoring.live_probe.clock_sample", return_value=read):
+                if expected is None:
+                    self.assertTrue(stream.feed(frame))
+                else:
+                    with self.assertRaisesRegex(ObservationRejected, expected):
+                        stream.feed(frame)
+                    self.assertEqual(stream.sequence, 0)
 
 
 class ProbeTests(unittest.TestCase):
@@ -319,11 +344,23 @@ time.sleep(20)
                 unrelated.terminate()
 
     def test_malformed_pipe_invalidates_stream(self):
-        self.worker_code = "import os, time; os.write(1, b'invalid\\n'); time.sleep(20)"
-        with LiveMonitor(self.lab, LAB) as monitor:
-            failed = self.read_status(monitor, "failed")
+        self.worker_code = self.worker_code.replace(
+            "time.sleep(20)", "os.write(1, b'untrusted-frame-content\\n'); time.sleep(20)"
+        )
+        log = io.StringIO()
+        with patch("monitoring.live_monitor.sys.stderr", log), LiveMonitor(self.lab, LAB) as monitor:
+            failed = self.read_status(monitor, "failed", reaped=True)
             self.assertEqual(failed["reason"], "invalid_observation")
             self.assert_invalid_history(monitor, failed)
+            monitor.collector.join(timeout=5)
+        self.assertEqual(json.loads(log.getvalue()), {
+            "event": "observation_rejected",
+            "reason": "invalid observation encoding",
+            "last_sequence": 6,
+            "expected_sequence": 7,
+            "expected_probe": PROBES[0].labels()["probe"],
+            "worker_generation": monitor.worker_generation,
+        })
 
     def test_pipe_backpressure_has_distinct_terminal_reason(self):
         self.worker_code = self.worker_code.replace("time.sleep(20)", "sys.exit(3)")

@@ -136,21 +136,30 @@ def encode(probe, result, sequence, lab_generation, worker_generation, *, starte
     return frame
 
 
+class ObservationRejected(ValueError):
+    """A fixed diagnostic that contains no data from the worker frame."""
+
+
 def unique_fields(pairs):
     fields = dict(pairs)
     if len(fields) != len(pairs):
-        raise ValueError("duplicate observation field")
+        raise ObservationRejected("duplicate observation field")
     return fields
 
 
 def decode(frame, sequence, lab_generation, worker_generation, previous, parallel_after=None):
     if not 0 < len(frame) < MAX_FRAME:
-        raise ValueError("invalid observation size")
-    record = json.loads(frame.decode("ascii"), object_pairs_hook=unique_fields)
+        raise ObservationRejected("invalid observation size")
+    try:
+        record = json.loads(frame.decode("ascii"), object_pairs_hook=unique_fields)
+    except ObservationRejected:
+        raise
+    except (ValueError, RecursionError):
+        raise ObservationRejected("invalid observation encoding") from None
     now = clock_sample()
     validate_observation(record, sequence, lab_generation, worker_generation, previous, now, parallel_after)
     if now[0] - record["completed_monotonic_ns"] >= MAX_AGE_NS:
-        raise ValueError("stale pipe observation")
+        raise ObservationRejected("stale pipe observation")
     return record
 
 
@@ -178,40 +187,46 @@ def validate_observation(record, sequence, lab_generation, worker_generation, pr
     additional = {"outcome", "rtt_ms", "identity", "connected", "duration_ns",
                   "started_unix_ns", "started_monotonic_ns", "completed_unix_ns", "completed_monotonic_ns"}
     if type(record) is not dict or record.keys() != expected.keys() | additional:
-        raise ValueError("invalid observation fields")
+        raise ObservationRejected("invalid observation fields")
     if any(type(record[key]) is not type(value) or record[key] != value for key, value in expected.items()):
-        raise ValueError("invalid observation stream")
+        raise ObservationRejected("invalid observation stream")
     started = record["started_monotonic_ns"], record["started_unix_ns"]
     completed = completion(record)
     # The guarded worker can overlap the two expected-denial probes. Only the
     # final IPv6 8081 observation can overlap the preceding entries of a round.
     if any(type(stamp) is not int for stamp in (*started, *completed)):
-        raise ValueError("invalid observation timestamp")
+        raise ObservationRejected("invalid observation timestamp type")
     overlaps_denial = (probe == PROBES[-1] and previous is not None
                        and all(prior - start < 7 * 1_000_000_000 for start, prior in zip(started, previous))
                        and (parallel_after is None or all(start >= earliest for start, earliest in
                             zip(started, parallel_after))))
-    if (any(not 0 < start <= end <= current for start, end, current in zip(started, completed, now))
-            or previous is not None and not overlaps_denial and any(start < prior or end <= prior
-                                            for start, end, prior in zip(started, completed, previous))
-            or type(record["duration_ns"]) is not int or record["duration_ns"] != completed[0] - started[0]
-            or not clocks_agree(started, completed) or not clocks_agree(completed, now)
-            or previous is not None and not clocks_agree(previous, started)):
-        raise ValueError("invalid observation timestamp")
+    if any(not 0 < start <= end <= current for start, end, current in zip(started, completed, now)):
+        raise ObservationRejected("invalid observation timestamp range")
+    if previous is not None and not overlaps_denial and any(
+            start < prior or end <= prior for start, end, prior in zip(started, completed, previous)):
+        raise ObservationRejected("invalid observation timestamp order")
+    if type(record["duration_ns"]) is not int or record["duration_ns"] != completed[0] - started[0]:
+        raise ObservationRejected("invalid observation timestamp duration")
+    if not clocks_agree(started, completed):
+        raise ObservationRejected("invalid observation timestamp: clocks disagree during probe")
+    if not clocks_agree(completed, now):
+        raise ObservationRejected("invalid observation timestamp: clocks disagree at validation")
+    if previous is not None and not clocks_agree(previous, started):
+        raise ObservationRejected("invalid observation timestamp: clocks disagree between probes")
     outcome, rtt, identity = (record[key] for key in ("outcome", "rtt_ms", "identity"))
     if type(outcome) is not str or outcome not in OUTCOMES:
-        raise ValueError("invalid observation outcome")
+        raise ObservationRejected("invalid observation outcome")
     connected = record["connected"]
     if probe.port is None:
         if connected is not None:
-            raise ValueError("unexpected TCP connection state")
+            raise ObservationRejected("unexpected TCP connection state")
     elif type(connected) is not bool or (outcome in {"success", "unexpected_identity", "invalid"} and not connected):
-        raise ValueError("invalid TCP connection state")
+        raise ObservationRejected("invalid TCP connection state")
     if probe.port is None and outcome == "success":
         if type(rtt) not in (int, float) or not 0 <= rtt <= PROBE_TIMEOUT * 1000 or not math.isfinite(rtt):
-            raise ValueError("invalid ICMP RTT")
+            raise ObservationRejected("invalid ICMP RTT")
     elif rtt is not None:
-        raise ValueError("unexpected RTT")
+        raise ObservationRejected("unexpected RTT")
     if probe.port is not None and outcome == "success":
         valid_identity = identity == "a2"
     elif probe.port is not None and outcome == "unexpected_identity":
@@ -219,7 +234,7 @@ def validate_observation(record, sequence, lab_generation, worker_generation, pr
     else:
         valid_identity = identity is None and outcome != "unexpected_identity"
     if not valid_identity:
-        raise ValueError("invalid observation identity")
+        raise ObservationRejected("invalid observation identity")
 
 
 def terminate(signum, frame):

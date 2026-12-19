@@ -1,5 +1,6 @@
 """Lifecycle-owned listeners and management-side collection for the C4 lab."""
 
+import json
 import os
 import selectors
 import subprocess
@@ -16,7 +17,7 @@ from monitoring.live_history import HISTORY_CAPACITY, SCHEMA_VERSION, publish_sn
 from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE
 from monitoring.live_probe import (
     ADDRESSES, MAX_AGE_NS, MAX_FRAME, PIPE_BACKPRESSURE_EXIT, PORTS, PROBES,
-    advance_completion, clock_sample, completion, decode,
+    ObservationRejected, advance_completion, clock_sample, completion, decode,
 )
 
 
@@ -34,7 +35,7 @@ class ObservationStream:
         lines = (self.pending + chunk).split(b"\n")
         self.pending = lines.pop()
         if len(self.pending) >= MAX_FRAME:
-            raise ValueError("oversized observation")
+            raise ObservationRejected("oversized partial observation")
         for line in lines:
             earlier = completion(self.entries[-4]) if self.sequence % len(PROBES) == 5 else None
             entry = decode(line, self.sequence + 1, self.lab_generation, self.worker_generation,
@@ -169,12 +170,17 @@ class LiveMonitor:
 
     def collect(self):
         reason = "collector_error"
+        rejection = None
         try:
             with self.worker.stdout as pipe, selectors.DefaultSelector() as selector:
                 selector.register(pipe, selectors.EVENT_READ)
                 reason = self.collect_until_stopped(selector, pipe)
+        except ObservationRejected as exc:
+            reason = "invalid_observation"
+            rejection = str(exc)
         except (ValueError, RecursionError):
             reason = "invalid_observation"
+            rejection = "unclassified observation validation error"
         except OSError:
             pass
         # Invalidate before waiting. The collector owns process cleanup once
@@ -193,6 +199,19 @@ class LiveMonitor:
         if reason in ("worker_exited", "pipe_closed") and self.worker.returncode == PIPE_BACKPRESSURE_EXIT:
             reason = "pipe_backpressure"
         self.publish_terminal(reason)
+        if rejection is not None:
+            sequence = self.stream.sequence
+            try:
+                print(json.dumps({
+                    "event": "observation_rejected",
+                    "reason": rejection,
+                    "last_sequence": sequence,
+                    "expected_sequence": sequence + 1,
+                    "expected_probe": PROBES[sequence % len(PROBES)].labels()["probe"],
+                    "worker_generation": self.worker_generation,
+                }), file=sys.stderr, flush=True)
+            except OSError:
+                pass  # A logging failure cannot change the terminal status.
 
     def publish_terminal(self, reason):
         if self.stop.is_set():

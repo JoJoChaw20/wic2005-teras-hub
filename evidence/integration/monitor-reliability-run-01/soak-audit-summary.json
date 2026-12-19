@@ -1,0 +1,1 @@
+﻿{"first_read_utc": "2026-12-19T07:16:37.320818+00:00", "last_read_utc": "2026-12-19T08:03:55.386636+00:00", "by_route": {"/recovery/state": 1422}, "by_event": {"c4_service_started": 1, "c4_request_admitted": 1422, "c4_recovery_read_rejected": 2}, "reasons": {"writer_busy": 2}}
