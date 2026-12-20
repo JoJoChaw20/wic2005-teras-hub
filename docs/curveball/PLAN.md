@@ -1,4 +1,4 @@
-# Curveball plan: research service unavailable while the dashboard stays green
+# C7 curveball plan (ADR-007): research service unavailable while the dashboard stays green
 
 Implementation record for the Curveball branch based on `0d6cb08` on `main`.
 The 14:00 incident is an example scenario; the isolated lab reproduces the

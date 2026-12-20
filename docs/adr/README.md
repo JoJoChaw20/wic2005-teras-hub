@@ -9,7 +9,7 @@ Suggested ownership:
 - ADR-004 (C4): Yap Zhe Cheng — safe automation pipeline/API.
 - ADR-005 (C5): Chaw Yen Hua — metrics and recovery strategy.
 - ADR-006 (C6): Chaw Yen Hua — security threat and protection.
-- ADR-007 (Curveball): Cheong Li Hua — trustworthy service monitoring and safe automatic repair.
+- ADR-007 (C7, Week 10 curveball): Cheong Li Hua — trustworthy service monitoring and safe automatic repair.
 
 Record decisions when made. Do not backdate ADRs. If a decision changes, update its status and create a new ADR or superseding note rather than silently rewriting history.
 

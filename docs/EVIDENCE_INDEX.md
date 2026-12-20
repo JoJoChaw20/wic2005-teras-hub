@@ -19,7 +19,7 @@ Use the [Phase 5 acceptance matrix](../evidence/integration/phase5-run-01/accept
 
 For the report or presentation, use the [manual Phase 4 restored Grafana screenshot](../evidence/c5-c6/phase4-manual-run-01/grafana-restored.png) for dual-stack service and expected denial. Pair it with the [verified operation record](../evidence/c5-c6/phase4-manual-run-01/operations.json) to establish actual recovery. The banner is static dashboard copy. Use the [Phase 1C unavailable screenshot](../evidence/c5/phase1c-dashboard-polish/unavailable-1920x1080.png) only to illustrate display behavior, and the [manual final state](../evidence/c5-c6/phase4-manual-run-01/final-state.json) to establish admission was disabled.
 
-## Week 10 curveball
+## C7 · Week 10 curveball (ADR-007)
 
 | Requirement | Evidence |
 |---|---|
