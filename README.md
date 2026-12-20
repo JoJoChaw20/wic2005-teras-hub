@@ -14,6 +14,7 @@ Teras Hub is a programmable network for a co-working building in Cyberjaya. It s
 | C4 | Read, plan, serialize, apply, verify and audit managed changes. [Change service](automation/) | Yap Zhe Cheng (4982) |
 | C5 | Collect genuine A1 namespace probes, expose metrics, and evaluate or request guarded recovery through C4. [Monitoring](monitoring/) · [Recovery](recovery/) | Chaw Yen Hua (5019) |
 | C6 | Validate management intent requests, authenticate separate roles and restrict the management interface. [Security](security/) | Chaw Yen Hua (5019) |
+| C7 (Curveball, ADR-007) | Research service health monitoring and safe automatic repair. [ADR-007](docs/adr/ADR-007.md) · [Evidence](evidence/curveball/README.md) | Cheong Li Hua (4903) |
 
 Start-up and research share `10.3.1.0/24` and `fd00:4903:1::/64` on VLAN/VNI `10/100` and `20/200`. BMS uses `10.3.2.0/24` and `fd00:4903:2::/64` on `30/300`. The OpenFlow policy at A1 allows the approved TCP 8080 path and drops TCP 8081. C4 alone writes managed configuration. C6 supplies the authentication boundary, and Grafana sends notifications to a local receiver. [Architecture diagrams](docs/architecture/ARCHITECTURE_OVERVIEW.md) · [Addressing](docs/architecture/ADDRESSING_PLAN.md) · [ADRs](docs/adr/)
 
@@ -59,6 +60,6 @@ The Phase 3 observer reads validated history and protected C4 state without subm
 
 The Phase 5 spine outage confirmed surviving paths and restoration of equal-cost next hops. The comprehensive packet comparison is archived and independently revalidated; the current integration run exercised scoped live isolation controls. Management authorization and loopback isolation were tested in the lab. SSH forwarding is documented in the security guide; the isolated lab uses `--network none` with loopback-only management. The two successful recovery runs are recorded individually. The C4 unit tests were run in the documented Docker/Linux image: 49 passed with no failures or skips ([full command and output](evidence/curveball/c4-unit-tests.txt)). Sampled readback can miss transient out-of-band changes between samples, and guarded recovery is limited to the exact approved missing rule 10.
 
-## Week 10 curveball: research service outage with a green dashboard
+## C7 · Week 10 curveball (ADR-007): research service outage with a green dashboard
 
 The dashboard only measured the start-up tenant (A1 to A2), so a research (B1 to B2) outage stayed green. The fix adds a research observer, tenant-scoped metrics, Down/Unknown alerts and a C4 refusal when research evidence is unhealthy. See [ADR-007](docs/adr/ADR-007.md), [plan and status](docs/curveball/PLAN.md) and [accepted evidence](evidence/curveball/README.md). Live Grafana acceptance is in run 11. The automated acceptance in [run 12](evidence/curveball/run-12-automated/README.md) passed the full sequence twice (Up, Down, alert, restored Up, Unknown, alert, cleanup), demonstrating repeatability in the isolated lab configuration.
