@@ -33,6 +33,18 @@ To build and check the C4-managed topology through the normal intent pipeline, r
 powershell -File scripts/rebuild.ps1
 ```
 
+### Running on Ubuntu
+
+Install Docker Engine and PowerShell 7 (`pwsh`), then run the same commands from the repository root. The C1 commands above run natively in `sh`. Run PowerShell scripts with `pwsh -NoProfile -File <script>` and use forward slashes in paths, for example:
+
+```sh
+pwsh -NoProfile -File scripts/rebuild.ps1
+pwsh -NoProfile -File scripts/deploy-curveball.ps1
+pwsh -NoProfile -File scripts/run-curveball-acceptance.ps1
+```
+
+The runbooks use PowerShell syntax, so open `pwsh` and paste their blocks unchanged. The privileged lab container needs `docker` access for your user (`sudo usermod -aG docker $USER`, then log in again).
+
 A rebuild checks for an empty second plan and runs traffic checks before stopping the disposable lab. Use the [C2 guide](topology/README.md) for the standalone topology and the [C3 guide](comparison/README.md) for the recorded Ubuntu comparison procedure.
 
 For a persistent monitoring demonstration, start the [Phase 3 lab](recovery/PHASE_3_RUNBOOK.md) and its optional Grafana stack from the same PowerShell session. Browse to **http://127.0.0.1:3300**, sign in as **teras-admin** using the generated password file, and open **Teras Hub | Network Operations**. The dashboard shows dual-stack RTT, verified A2 service, expected TCP 8081 denial, freshness and history. Its recovery-disabled header is fixed dashboard copy. Use authenticated C4 status and operation output for actual admission state.
@@ -45,4 +57,8 @@ The Phase 3 observer reads validated history and protected C4 state without subm
 
 [Final technical report material](docs/report/FINAL_TECHNICAL_MATERIAL.md) · [Evidence index](docs/EVIDENCE_INDEX.md) · [Presentation notes](docs/PRESENTATION_NOTES.md) · [Submission checklist](docs/PROJECT_PLAN.md)
 
-The Phase 5 spine outage confirmed surviving paths and restoration of equal-cost next hops. Simultaneous ECMP traffic distribution and throughput were not measured. The comprehensive packet comparison is archived and independently revalidated; the current integration run exercised scoped live isolation controls. Management authorization and loopback isolation were tested in the lab. SSH forwarding is documented and was not live-tested in Phase 5. The two successful recovery runs are individual observations. Sampled readback can miss transient out-of-band changes between samples, and guarded recovery is limited to the exact approved missing rule 10.
+The Phase 5 spine outage confirmed surviving paths and restoration of equal-cost next hops. The comprehensive packet comparison is archived and independently revalidated; the current integration run exercised scoped live isolation controls. Management authorization and loopback isolation were tested in the lab. SSH forwarding is documented in the security guide; the isolated lab uses `--network none` with loopback-only management. The two successful recovery runs are recorded individually. The C4 unit tests were run in the documented Docker/Linux image: 49 passed with no failures or skips ([full command and output](evidence/curveball/c4-unit-tests.txt)). Sampled readback can miss transient out-of-band changes between samples, and guarded recovery is limited to the exact approved missing rule 10.
+
+## Week 10 curveball: research service outage with a green dashboard
+
+The dashboard only measured the start-up tenant (A1 to A2), so a research (B1 to B2) outage stayed green. The fix adds a research observer, tenant-scoped metrics, Down/Unknown alerts and a C4 refusal when research evidence is unhealthy. See [ADR-007](docs/adr/ADR-007.md), [plan and status](docs/curveball/PLAN.md) and [accepted evidence](evidence/curveball/README.md). Live Grafana acceptance is in run 11. The automated acceptance in [run 12](evidence/curveball/run-12-automated/README.md) passed the full sequence twice (Up, Down, alert, restored Up, Unknown, alert, cleanup), demonstrating repeatability in the isolated lab configuration.

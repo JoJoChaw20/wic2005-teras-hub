@@ -1,0 +1,58 @@
+Date (UTC): 2026-12-20T03:14:12.027Z
+Command: docker run --rm --pull never --network none --cap-drop ALL -e PYTHONPATH=/lab -e PYTHONDONTWRITEBYTECODE=1 -v C:\wic2005-teras-hub:/lab:ro -w /lab --entrypoint python3 teras-c3:dev -B -m unittest discover -s tests -p test_c4_*.py -v
+
+test_busy_read_retries_and_logs_without_credentials (test_c4_acceptance_http.ReadbackTests.test_busy_read_retries_and_logs_without_credentials) ... ok
+test_malformed_response_is_not_retried (test_c4_acceptance_http.ReadbackTests.test_malformed_response_is_not_retried) ... ok
+test_other_errors_are_returned_without_retry (test_c4_acceptance_http.ReadbackTests.test_other_errors_are_returned_without_retry) ... ok
+test_other_get_routes_are_not_retried (test_c4_acceptance_http.ReadbackTests.test_other_get_routes_are_not_retried) ... ok
+test_persistent_contention_stops_at_deadline (test_c4_acceptance_http.ReadbackTests.test_persistent_contention_stops_at_deadline) ... ok
+test_posts_are_never_retried (test_c4_acceptance_http.ReadbackTests.test_posts_are_never_retried) ... ok
+test_recovery_readback_can_retry (test_c4_acceptance_http.ReadbackTests.test_recovery_readback_can_retry) ... ok
+test_transport_errors_propagate_without_retry (test_c4_acceptance_http.ReadbackTests.test_transport_errors_propagate_without_retry) ... ok
+test_build_is_ordered_and_second_plan_empty (test_c4_engine.EngineTests.test_build_is_ordered_and_second_plan_empty) ... ok
+test_concurrent_apply_is_refused (test_c4_engine.EngineTests.test_concurrent_apply_is_refused) ... ok
+test_drift_detected_and_repaired (test_c4_engine.EngineTests.test_drift_detected_and_repaired) ... ok
+test_extra_owned_objects_are_removed (test_c4_engine.EngineTests.test_extra_owned_objects_are_removed) ... ok
+test_failed_fresh_build_returns_to_empty (test_c4_engine.EngineTests.test_failed_fresh_build_returns_to_empty) ... ok
+test_failure_rolls_back_and_verifies (test_c4_engine.EngineTests.test_failure_rolls_back_and_verifies) ... ok
+test_general_apply_denies_recovery_origin_with_zero_writes (test_c4_engine.EngineTests.test_general_apply_denies_recovery_origin_with_zero_writes) ... ok
+test_history_survives_restart (test_c4_engine.EngineTests.test_history_survives_restart) ... ok
+test_intent_change_touches_policy_only_and_reverts (test_c4_engine.EngineTests.test_intent_change_touches_policy_only_and_reverts) ... ok
+test_invalid_intent_zero_writes (test_c4_engine.EngineTests.test_invalid_intent_zero_writes) ... ok
+test_physical_change_rejected (test_c4_engine.EngineTests.test_physical_change_rejected) ... ok
+test_policy_writes_are_gated_and_admitted_after_readback (test_c4_engine.EngineTests.test_policy_writes_are_gated_and_admitted_after_readback) ... ok
+test_single_use_and_lock (test_c4_engine.EngineTests.test_single_use_and_lock) ... ok
+test_stale_device_state_refused_with_zero_writes (test_c4_engine.EngineTests.test_stale_device_state_refused_with_zero_writes) ... ok
+test_stale_intent_refused (test_c4_engine.EngineTests.test_stale_intent_refused) ... ok
+test_unknown_intent_name_rejected (test_c4_engine.EngineTests.test_unknown_intent_name_rejected) ... ok
+test_distinct_credentials_and_disabled_recovery (test_c4_engine.PrincipalTests.test_distinct_credentials_and_disabled_recovery) ... ok
+test_owner_only_credential_file (test_c4_engine.PrincipalTests.test_owner_only_credential_file) ... ok
+test_failed_admission_audit_blocks_engine_and_never_echoes_credentials (test_c4_engine.ServiceTests.test_failed_admission_audit_blocks_engine_and_never_echoes_credentials) ... ok
+test_foreign_owner_never_enters_locked_mutation (test_c4_engine.ServiceTests.test_foreign_owner_never_enters_locked_mutation) ... ok
+test_invalid_or_ambiguous_authorization (test_c4_engine.ServiceTests.test_invalid_or_ambiguous_authorization) ... ok
+test_legacy_disk_plan_is_operator_readable_and_expired (test_c4_engine.ServiceTests.test_legacy_disk_plan_is_operator_readable_and_expired) ... ok
+test_malformed_framing_json_methods_and_routes (test_c4_engine.ServiceTests.test_malformed_framing_json_methods_and_routes) ... ok
+test_plan_apply_operation_roundtrip (test_c4_engine.ServiceTests.test_plan_apply_operation_roundtrip) ... ok
+test_recovery_state_and_endpoint_denials_never_reach_mutation (test_c4_engine.ServiceTests.test_recovery_state_and_endpoint_denials_never_reach_mutation) ... ok
+test_refuses_non_loopback (test_c4_engine.ServiceTests.test_refuses_non_loopback) ... ok
+test_rejects_paths_and_bad_bodies (test_c4_engine.ServiceTests.test_rejects_paths_and_bad_bodies) ... ok
+test_requires_token (test_c4_engine.ServiceTests.test_requires_token) ... ok
+test_role_and_origin_spoofing (test_c4_engine.ServiceTests.test_role_and_origin_spoofing) ... ok
+test_admission_audit_failure_and_failed_journal_produce_zero_writes (test_c4_protected_recovery.ProtectedRecoveryTests.test_admission_audit_failure_and_failed_journal_produce_zero_writes) ... ok
+test_ambiguous_and_stale_readback (test_c4_protected_recovery.ProtectedRecoveryTests.test_ambiguous_and_stale_readback) ... ok
+test_deadline_and_writer_contention (test_c4_protected_recovery.ProtectedRecoveryTests.test_deadline_and_writer_contention) ... ok
+test_exact_scope_and_correlation (test_c4_protected_recovery.ProtectedRecoveryTests.test_exact_scope_and_correlation) ... ok
+test_failure_after_execution_and_store_restart (test_c4_protected_recovery.ProtectedRecoveryTests.test_failure_after_execution_and_store_restart) ... ok
+test_http_roles_and_lost_response_recovery (test_c4_protected_recovery.ProtectedRecoveryTests.test_http_roles_and_lost_response_recovery) ... ok
+test_ineligible_deltas (test_c4_protected_recovery.ProtectedRecoveryTests.test_ineligible_deltas) ... ok
+test_modes_and_disabled_adapter (test_c4_protected_recovery.ProtectedRecoveryTests.test_modes_and_disabled_adapter) ... ok
+test_research_health_is_rechecked_after_durable_admission (test_c4_protected_recovery.ProtectedRecoveryTests.test_research_health_is_rechecked_after_durable_admission) ... ok
+test_research_interlock_distinguishes_fresh_down_from_stale_unknown (test_c4_protected_recovery.ProtectedRecoveryTests.test_research_interlock_distinguishes_fresh_down_from_stale_unknown) ... ok
+test_restart_distinguishes_admitted_and_executing (test_c4_protected_recovery.ProtectedRecoveryTests.test_restart_distinguishes_admitted_and_executing) ... ok
+test_stale_post_operation_observations_halt (test_c4_protected_recovery.ProtectedRecoveryTests.test_stale_post_operation_observations_halt) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 16.435s
+
+OK
+Exit code: 0

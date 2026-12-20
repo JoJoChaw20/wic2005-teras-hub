@@ -67,6 +67,8 @@ try {
     "Evidence: $out"
 } finally {
     if ($ownedLab) {
+        docker exec $lab sh -c 'find /tmp -type f \( -name research-status.json -o -name research-worker.log \) -print -exec cat {} \;' *>&1 |
+            Set-Content -LiteralPath (Join-Path $out 'research-diagnostics.txt')
         $labels = docker inspect --format '{{json .Config.Labels}}' $lab | ConvertFrom-Json
         if ($labels.$label -ne $lab) { throw 'Lab ownership mismatch' }
         docker stop --timeout 32 $lab | Out-Null

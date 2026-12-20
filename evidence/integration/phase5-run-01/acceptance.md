@@ -32,3 +32,12 @@ Baseline `126fabc684f6a8c02632fb1c0e17517c20affb80` on `feature/c5-c6-integratio
 The user-facing monitoring runbook now builds the exporter and notification receiver's common image once, then starts Compose with `--no-build`. This resolves the observed shared-tag build race without changing the service configuration. [Runbook](../../../recovery/PHASE_3_RUNBOOK.md)
 
 The live lab completed the fabric and management checks before a PowerShell quoting error interrupted the exporter shell probe. The targeted retest passed using Python sent on stdin. It used a fresh healthy lab without another spine outage, guarded recovery fault, or C4 acceptance repetition. Both labs stopped with exit code 0. The final Docker inventory matches preflight and generated credentials were removed. [First live transcript](live-transcript.txt) · [Monitoring retest](monitor-retest-transcript.txt) · [Cleanup](cleanup.txt)
+
+## Post-Phase-5 C3 follow-up — 20 December 2026
+
+The `NOT RUN` C3 row above records the original Phase 5 campaign. A later
+current-source C3 campaign passed five alternating nftables/OpenFlow rounds,
+10 trials and 2,684 independently checked packet cases. See
+[run 05](../../c3/run-05/README.md). This closes the fresh C3 paired-campaign
+gap; it is a C3 lab follow-up, not a rerun of the full C1–C6 Phase 5
+acceptance. Saturation throughput remains unmeasured.

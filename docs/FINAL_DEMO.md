@@ -61,3 +61,5 @@ If state is stale, unavailable or uncertain, or the scheduler halts, stop the fa
 Stop the scheduler with Ctrl+C. Then run the [scoped Phase 4 cleanup block](../recovery/PHASE_4_RUNBOOK.md#manual-guarded-recovery-demonstration) in the original terminal. It removes only this project's Compose resources, lab, snapshot volume, image tags and password file. Missing-resource messages are expected when the same cleanup has already completed.
 
 **Backup evidence:** [restored Grafana screenshot](../evidence/c5-c6/phase4-manual-run-01/grafana-restored.png), [manual scheduler decisions](../evidence/c5-c6/phase4-manual-run-01/manual-scheduler.jsonl), [verified operation](../evidence/c5-c6/phase4-manual-run-01/operations.json) and [Phase 5 acceptance](../evidence/integration/phase5-run-01/acceptance.md).
+
+**Curveball backup evidence:** [pre-fix green dashboard](../evidence/curveball/run-01-baseline-04/README.md), [live Grafana Up/Down/Unknown](../evidence/curveball/run-11-live-grafana/README.md), [C4 refusal then repair](../evidence/integration/readback-retry-run-03/README.md) and [ADR-007](adr/ADR-007.md).

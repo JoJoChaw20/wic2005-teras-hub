@@ -6,11 +6,17 @@ import time
 from prometheus_client.core import GaugeMetricFamily
 
 from monitoring.live_history import (
-    HISTORY_CAPACITY, SCHEMA_VERSION, SNAPSHOT_FIELDS, HistoryError, HistoryUnavailable,
-    load_snapshot, validate_history,
+    HISTORY_CAPACITY, MAX_SNAPSHOT_BYTES, SCHEMA_VERSION, SNAPSHOT_FIELDS,
+    HistoryError, HistoryUnavailable, load_snapshot, validate_history,
 )
-from monitoring.live_probe import GENERATION, PROBES
-from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE
+from monitoring.live_probe import GENERATION, MAX_AGE_NS, PROBES
+from monitoring.live_share import (
+    READER_GID, RESEARCH_SESSION_FILE, RESEARCH_STATUS_FILE, SESSION_FILE, STATUS_FILE,
+)
+from monitoring.research_history import (
+    RESEARCH_PROBES, RESEARCH_REPORT_FIELDS, ResearchHistoryError,
+    observation_state, service_state, validate_report,
+)
 
 
 UNKNOWN = -1
@@ -64,8 +70,33 @@ class LiveCollector:
             return None, 0, UNKNOWN, UNKNOWN
         return history, 1, 1, 1
 
+    def read_research(self):
+        try:
+            session = load_snapshot(self.directory / RESEARCH_SESSION_FILE,
+                                    shared_gid=READER_GID, max_bytes=512)
+            if (type(session) is not dict or session.keys() != {"lab_generation", "worker_generation"}
+                    or not all(type(value) is str and GENERATION.fullmatch(value)
+                               for value in session.values())):
+                raise ResearchHistoryError("invalid research monitor session")
+            report = load_snapshot(self.directory / RESEARCH_STATUS_FILE,
+                                   shared_gid=READER_GID, max_bytes=MAX_SNAPSHOT_BYTES)
+            if session != load_snapshot(self.directory / RESEARCH_SESSION_FILE,
+                                        shared_gid=READER_GID, max_bytes=512):
+                raise ResearchHistoryError("research session changed during scrape")
+            _, rows = validate_report(report, **session)
+            if report["status"] != "running":
+                return report["status"], UNKNOWN, {}
+            now = time.monotonic_ns()
+            status = "fresh" if report["expires_monotonic_ns"] > now else "stale"
+            return status, 1 if status == "fresh" else UNKNOWN, rows
+        except HistoryUnavailable:
+            return "unavailable", UNKNOWN, {}
+        except (HistoryError, ResearchHistoryError):
+            return "invalid", 0, {}
+
     def collect(self):
         history, validity, worker, listeners = self.read()
+        research_status, research_collector, research_rows = self.read_research()
         now = time.monotonic_ns()
         if history is not None and now >= history.expires_monotonic_ns:
             history, validity, worker, listeners = None, UNKNOWN, UNKNOWN, UNKNOWN
@@ -123,4 +154,79 @@ class LiveCollector:
                                    0 if failure or outcome == "invalid" else UNKNOWN)
             else:
                 policy.add_metric([*labels, port], 0 if connected else 1 if outcome == "timeout" else UNKNOWN)
-        yield from (link, rtt, tcp, service, policy, identity, age, timestamp, stale)
+        research_service = GaugeMetricFamily(
+            "teras_research_service_up",
+            "B1 → B2 HTTP identity check: 1 expected B2, 0 confirmed failure, -1 stale or unknown.",
+            labels=[*LABELS, "port"],
+        )
+        research_tcp = GaugeMetricFamily(
+            "teras_research_tcp_up", "B1 → B2 TCP diagnostic: 1 connected, 0 failed, -1 unknown.",
+            labels=[*LABELS, "port"],
+        )
+        research_identity = GaugeMetricFamily(
+            "teras_research_endpoint_identity", "1 verified B2, 0 wrong identity, -1 unknown.",
+            labels=[*LABELS, "port"],
+        )
+        research_age = GaugeMetricFamily(
+            "teras_research_observation_age_seconds", "Monotonic age of the latest B1 → B2 observation.",
+            labels=[*LABELS, "probe", "port"],
+        )
+        research_timestamp = GaugeMetricFamily(
+            "teras_research_observation_timestamp_seconds", "Unix completion time of B1 → B2 observation.",
+            labels=[*LABELS, "probe", "port"],
+        )
+        research_stale = GaugeMetricFamily(
+            "teras_research_observation_stale", "1 when a fresh B1 → B2 observation is unavailable.",
+            labels=[*LABELS, "probe", "port"],
+        )
+        research_health = GaugeMetricFamily(
+            "teras_research_service_health",
+            "Aggregate research service state: 1 Up, 0 Down, -1 Unknown.",
+            labels=["environment", "source", "tenant", "target"],
+        )
+        research_collector_metric = GaugeMetricFamily(
+            "teras_research_collector_up", "1 fresh research evidence, 0 invalid, -1 unavailable or stale.",
+            labels=["environment"],
+        )
+        research_collector_metric.add_metric(["live"], research_collector)
+        for probe in RESEARCH_PROBES:
+            row = research_rows.get(probe["probe"])
+            labels = ["live", probe["source"], probe["tenant"], probe["destination"],
+                      probe["address"], f"ipv{probe['family']}"]
+            result_labels = [*labels, "tcp-8080", "8080"]
+            state = observation_state(row, now) if row is not None else "unknown"
+            is_fresh = state != "unknown" or (row is not None and
+                                               now < row["completed_monotonic_ns"] + MAX_AGE_NS)
+            research_service.add_metric(
+                [*labels, "8080"],
+                {"up": 1, "down": 0, "unknown": UNKNOWN}[state] if is_fresh else UNKNOWN,
+            )
+            tcp_value = UNKNOWN
+            identity_value = UNKNOWN
+            if row is not None and is_fresh:
+                if row["outcome"] not in ("unknown", "infrastructure_failure"):
+                    tcp_value = 1 if row["connected"] else 0
+                if row["outcome"] == "success" and row["identity"] == "b2":
+                    identity_value = 1
+                elif row["outcome"] == "unexpected_identity":
+                    identity_value = 0
+            research_tcp.add_metric([*labels, "8080"], tcp_value)
+            research_identity.add_metric([*labels, "8080"], identity_value)
+            research_age.add_metric(
+                result_labels,
+                (now - row["completed_monotonic_ns"]) / 1e9 if row is not None else math.nan,
+            )
+            research_timestamp.add_metric(
+                result_labels, row["completed_unix_ns"] / 1e9 if row is not None else math.nan,
+            )
+            research_stale.add_metric(result_labels, int(not is_fresh))
+        aggregate = service_state(research_rows, now)
+        research_health.add_metric(
+            ["live", "b1", "research", "b2"],
+            {"up": 1, "down": 0, "unknown": UNKNOWN}[aggregate],
+        )
+        yield from (
+            link, rtt, tcp, service, policy, identity, age, timestamp, stale,
+            research_service, research_tcp, research_identity, research_age,
+            research_timestamp, research_stale, research_health, research_collector_metric,
+        )

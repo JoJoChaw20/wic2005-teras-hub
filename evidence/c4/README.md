@@ -40,6 +40,15 @@ Produced by `sh tests/run_c4_tests.sh /evidence/data` inside `teras-c3:dev` (see
 
 ## Runs
 
+### Latest guarded live acceptance
+
+The [post-Curveball C4/C5 acceptance](../integration/readback-retry-run-03/README.md)
+records a combined B2 outage and rule-10 fault. C4 refused with
+`research_service_not_healthy`, zero writes and no protected operation; after
+the research service recovered, exactly one verified rule-10 write completed.
+The [live Grafana observation run](../curveball/run-11-live-grafana/README.md)
+separately verifies real Up/Down/Unknown states and alerts.
+
 ### [run-02](run-02/run.txt) — 17 Dec 2026, Docker Desktop (WSL2 kernel 6.18), image `teras-c3:dev` (current version)
 
 All passed: 20 unit tests, the rebuild and all 17 demo checks (11:50–11:52 UTC).

@@ -1,0 +1,6 @@
+{"timestamp_utc":"2026-12-20T02:14:25.7241365Z","stage":"healthy","detail":"Both live B1-to-B2 address-family observations are present."}
+{"timestamp_utc":"2026-12-20T02:14:26.1851019Z","stage":"fault_injected","detail":"Drop TCP 8080 ingress in B2 network namespace only; C4 recovery disabled."}
+{"timestamp_utc":"2026-12-20T02:15:19.2598687Z","stage":"down_observed","detail":"Both per-family service_up series equal 0 and Grafana Down alert is active."}
+{"timestamp_utc":"2026-12-20T02:15:19.4060912Z","stage":"fault_removed","detail":"B2-only TCP 8080 drop removed."}
+{"timestamp_utc":"2026-12-20T02:15:23.6182052Z","stage":"worker_stopped","detail":"Stopped research probe worker; parent C4 monitor remains running."}
+{"timestamp_utc":"2026-12-20T02:16:18.2967211Z","stage":"unknown_observed","detail":"Missing/stale research evidence is Unknown and Grafana Unknown alert is active."}

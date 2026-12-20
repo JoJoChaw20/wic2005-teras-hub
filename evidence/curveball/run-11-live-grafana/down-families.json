@@ -1,0 +1,42 @@
+{
+  "stage": "down",
+  "expression": "teras_research_service_up{tenant=\"research\",port=\"8080\"}",
+  "series": [
+    {
+      "metric": {
+        "__name__": "teras_research_service_up",
+        "address": "10.3.1.20",
+        "environment": "live",
+        "family": "ipv4",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "source": "b1",
+        "target": "b2",
+        "tenant": "research"
+      },
+      "value": [
+        1797732874.353,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "teras_research_service_up",
+        "address": "fd00:4903:1::20",
+        "environment": "live",
+        "family": "ipv6",
+        "instance": "exporter:9108",
+        "job": "teras-live",
+        "port": "8080",
+        "source": "b1",
+        "target": "b2",
+        "tenant": "research"
+      },
+      "value": [
+        1797732874.353,
+        "0"
+      ]
+    }
+  ]
+}

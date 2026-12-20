@@ -33,6 +33,14 @@ function Find-Notification([string]$State) {
     return [bool]($lines | Select-String -SimpleMatch "webhook_$State")
 }
 
+function Active-Alert([string]$Title) {
+    $ErrorActionPreference = 'Stop'
+    $alerts = Invoke-RestMethod "$grafana/api/alertmanager/grafana/api/v2/alerts" -Headers $headers -TimeoutSec 5
+    return @($alerts | Where-Object {
+        $_.labels.alertname -eq $Title -and $_.status.state -in @('active', 'firing')
+    }).Count -gt 0
+}
+
 try {
     $acl = Get-Acl -LiteralPath $secretDirectory.FullName
     $acl.SetAccessRuleProtection($true, $false)
@@ -55,6 +63,10 @@ try {
     $headers = @{ Authorization = "Basic $basic" }
     $grafana = "http://127.0.0.1:$Port"
 
+    docker build --no-cache -f monitoring/exporter/Dockerfile.live -t $Image .
+    if ($LASTEXITCODE -ne 0) { throw 'Could not build the current live exporter image' }
+    docker @compose pull prometheus grafana
+    if ($LASTEXITCODE -ne 0) { throw 'Could not pull the pinned Prometheus/Grafana test images' }
     docker volume create $env:C5_LIVE_VOLUME | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Could not create test volume' }
     $volumeCreated = $true
@@ -67,11 +79,13 @@ try {
     Wait-For 'Grafana authenticated dashboard provisioning' {
         try {
             $script:dashboard = (Invoke-RestMethod "$grafana/api/dashboards/uid/teras-c5-live" -Headers $headers -TimeoutSec 3).dashboard
-            return $dashboard.panels.Count -eq 10
+            return $dashboard.panels.Count -eq 13
         } catch { return $false }
     }
     $rules = Invoke-RestMethod "$grafana/api/v1/provisioning/alert-rules" -Headers $headers -TimeoutSec 5
-    if (@($rules | Where-Object { $_.uid -like 'teras-live-*' }).Count -ne 6) { throw 'Expected six provisioned Grafana rules' }
+    if (@($rules | Where-Object { $_.uid -like 'teras-live-*' -or $_.uid -like 'teras-research-*' }).Count -ne 8) {
+        throw 'Expected eight provisioned Grafana rules'
+    }
 
     function Query([string]$Expression) {
         $escaped = [uri]::EscapeDataString($Expression)
@@ -90,16 +104,27 @@ try {
 
     $publish = @'
 import time
+import json
+from collections import deque
 from pathlib import Path
 from uuid import uuid4
 from monitoring.live_monitor import ObservationStream
 from monitoring.live_probe import PROBES, Result, clock_sample, encode
 from monitoring.live_history import SCHEMA_VERSION, publish_snapshot
-from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE, snapshot_share
+from monitoring.live_share import (
+    READER_GID, RESEARCH_SESSION_FILE, RESEARCH_STATUS_FILE, SESSION_FILE, STATUS_FILE, snapshot_share,
+)
+from monitoring.research_history import HISTORY_CAPACITY, MAX_AGE_NS, RESEARCH_PROBES, SCHEMA_VERSION as RESEARCH_SCHEMA_VERSION
+from monitoring.research_probe import encode as encode_research
 directory = Path('/monitor')
 ids = dict(lab_generation=uuid4().hex, worker_generation=uuid4().hex)
+rids = dict(lab_generation=ids['lab_generation'], worker_generation=uuid4().hex)
+research_history = deque(maxlen=HISTORY_CAPACITY)
+research_sequence = 0
+started_at = time.monotonic()
 with snapshot_share(directory):
     publish_snapshot(directory / SESSION_FILE, ids, shared_gid=READER_GID)
+    publish_snapshot(directory / RESEARCH_SESSION_FILE, rids, shared_gid=READER_GID)
     stream = ObservationStream(**ids, started=clock_sample())
     while True:
         for probe in PROBES:
@@ -118,6 +143,24 @@ with snapshot_share(directory):
             namespace_pids=dict(a1=81, a2=82, b1=83, b2=84), history=stream.history('running'),
             observations=list(stream.latest.values()), expires_monotonic_ns=stream.expires_ns(), last_sequence=stream.sequence,
         ), shared_gid=READER_GID)
+        elapsed = time.monotonic() - started_at
+        research_result = (Result('timeout', connected=False)
+                           if 35 <= elapsed < 80 else Result('success', identity='b2', connected=True))
+        if elapsed < 80:
+            for probe in RESEARCH_PROBES:
+                start = clock_sample()
+                time.sleep(.003)
+                research_sequence += 1
+                research_history.append(json.loads(encode_research(
+                    probe['family'], research_result, research_sequence, **rids,
+                    started=start, completed=clock_sample())))
+            latest = {row['probe']: row for row in research_history}
+            publish_snapshot(directory / RESEARCH_STATUS_FILE, dict(
+                schema_version=RESEARCH_SCHEMA_VERSION, status='running', reason=None,
+                **rids, worker_pid=112, worker_returncode=None, last_sequence=research_sequence,
+                expires_monotonic_ns=min(row['completed_monotonic_ns'] for row in latest.values()) + MAX_AGE_NS,
+                history=list(research_history),
+            ), shared_gid=READER_GID)
         time.sleep(2)
 '@
     $runArgs = @('run','-d','--pull=never','--name',$fixture,'--network','none','--user','0:0',
@@ -130,6 +173,12 @@ with snapshot_share(directory):
 
     Wait-For 'validated synthetic history is scraped' {
         try { return (Query 'teras_live_history_valid').value[1] -eq '1' } catch { return $false }
+    }
+    Wait-For 'fresh research service reports Up' {
+        try {
+            return (Query 'teras_research_service_health{tenant="research"}').value[1] -eq '1' -and
+                   (Query 'teras_research_collector_up').value[1] -eq '1'
+        } catch { return $false }
     }
     docker @compose exec -T exporter sh -ec 'test $(id -u) = 65534 && test -r /monitor/status.json && test ! -w /monitor/status.json'
     if ($LASTEXITCODE -ne 0) { throw 'Exporter identity or read-only snapshot mount differs from the contract' }
@@ -144,6 +193,18 @@ with snapshot_share(directory):
         throw 'Expected policy denial in both families'
     }
     'PASS all dashboard queries return data and both IP families show expected denial'
+    Wait-For 'Grafana research Down alert from fresh HTTP failures' {
+        try {
+            return (Query 'teras:research_service_down').value[1] -eq '1' -and
+                   (Active-Alert 'Research service down')
+        } catch { return $false }
+    } 100
+    Wait-For 'Grafana research Unknown alert from stale observations' {
+        try {
+            return (Query 'teras:research_observations_unknown').value[1] -eq '1' -and
+                   (Active-Alert 'Research observations unknown or stale')
+        } catch { return $false }
+    } 100
     Wait-For 'Grafana resolved notification reached the local receiver' { Find-Notification resolved }
     docker @compose exec -T notifications cat /tmp/alerts.jsonl
     if ($LASTEXITCODE -ne 0) { throw 'Unable to read local notification evidence' }

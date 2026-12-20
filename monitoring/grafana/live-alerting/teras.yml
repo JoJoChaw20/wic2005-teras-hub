@@ -103,3 +103,21 @@ groups:
           - <<: *prom-query
             model: {<<: *prom-model, expr: "teras:live_identity_mismatch"}
           - *condition
+      - <<: *dependent-rule
+        uid: teras-research-service
+        title: Research service down
+        labels: {category: service}
+        annotations: {summary: Fresh B1 → B2 HTTP evidence confirms the research service is unavailable or has the wrong identity.}
+        data:
+          - <<: *prom-query
+            model: {<<: *prom-model, expr: "teras:research_service_down"}
+          - *condition
+      - <<: *dependent-rule
+        uid: teras-research-observations
+        title: Research observations unknown or stale
+        labels: {category: infrastructure}
+        annotations: {summary: Fresh correctly scoped B1 → B2 research observations are missing, stale or invalid.}
+        data:
+          - <<: *prom-query
+            model: {<<: *prom-model, expr: "teras:research_observations_unknown"}
+          - *condition

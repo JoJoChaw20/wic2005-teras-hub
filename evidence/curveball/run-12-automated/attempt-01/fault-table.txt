@@ -1,0 +1,6 @@
+table inet teras_cb_c8846f6d {
+	chain input {
+		type filter hook input priority -100; policy accept;
+		tcp dport 8080 drop
+	}
+}

@@ -22,6 +22,7 @@ from monitoring.live_probe import (
     CLOCK_TOLERANCE_NS, MAX_FRAME, PIPE_BACKPRESSURE_EXIT, PROBES, ObservationRejected,
     Probe, Result, clock_sample, encode, main, observe_icmp, request_identity,
 )
+from monitoring.research_history import validate_report
 
 
 LAB = uuid4().hex
@@ -170,6 +171,7 @@ class LifecycleTests(unittest.TestCase):
         self.nodes = {name: SimpleNamespace(pid=100 + index)
                       for index, name in enumerate(("a1", "a2", "b1", "b2"))}
         self.nodes["a1"].popen = self.spawn_worker
+        self.nodes["b1"].popen = self.spawn_research_worker
         self.attachments = [
             {"id": "a1", "tenant": "startup"},
             {"id": "a2", "tenant": "startup", "ipv4": "10.3.1.20", "ipv6": "fd00:4903:1::20"},
@@ -186,6 +188,17 @@ for sequence, probe in enumerate(PROBES, 1):
     os.write(1, encode(probe, result, sequence, *sys.argv[1:], started=started, completed=clock_sample()))
 time.sleep(20)
 """
+        self.research_worker_code = """
+import os, sys, time
+from monitoring.live_probe import Result, clock_sample
+from monitoring.research_probe import encode
+ids = sys.argv[1:]
+for sequence, family in enumerate((4, 6), 1):
+    started = clock_sample()
+    result = Result('timeout', connected=False)
+    os.write(1, encode(family, result, sequence, *ids, started, clock_sample()))
+time.sleep(20)
+"""
 
     def spawn_listener(self, name, argv, log):
         self.assertIn(name, ("a2", "b2"))
@@ -199,6 +212,10 @@ time.sleep(20)
     def spawn_worker(self, argv, **kwargs):
         self.assertEqual(argv[:4], [sys.executable, "-u", "-m", "monitoring.live_probe"])
         return subprocess.Popen([sys.executable, "-B", "-c", self.worker_code, *argv[4:]], **kwargs)
+
+    def spawn_research_worker(self, argv, **kwargs):
+        self.assertEqual(argv[:4], [sys.executable, "-u", "-m", "monitoring.research_probe"])
+        return subprocess.Popen([sys.executable, "-B", "-c", self.research_worker_code, *argv[4:]], **kwargs)
 
     def read_status(self, monitor, wanted, reaped=False):
         deadline = time.monotonic() + 5
@@ -217,8 +234,20 @@ time.sleep(20)
             self.assertEqual(report["lab_generation"], LAB)
             self.assertEqual(report["worker_generation"], monitor.worker_generation)
             self.assertEqual(len(set(self.listeners)), 8)
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                research = json.loads(monitor.research.path.read_text())
+                if research["status"] == "running":
+                    break
+                time.sleep(0.02)
+            self.assertEqual(research["status"], "running")
             history = read_history(monitor.path, lab_generation=LAB, worker_generation=monitor.worker_generation)
             self.assertEqual(history.last_sequence, 6)
+            research = json.loads(monitor.research.path.read_text())
+            research_history, rows = validate_report(
+                research, lab_generation=LAB, worker_generation=monitor.research.worker_generation)
+            self.assertEqual(len(research_history), 2)
+            self.assertEqual(set(rows), {"b1-b2-v4-tcp-8080", "b1-b2-v6-tcp-8080"})
             monitor.worker.terminate()
             failed = self.read_status(monitor, "failed", reaped=True)
             self.assertIn(failed["reason"], ("worker_exited", "pipe_closed"))

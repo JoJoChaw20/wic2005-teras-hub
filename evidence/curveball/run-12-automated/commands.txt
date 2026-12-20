@@ -1,0 +1,3 @@
+docker volume create --label "org.teras-hub.acceptance=teras-curveball-auto-4680e97d-observations" teras-curveball-auto-4680e97d-observations
+docker run -d --init --name teras-curveball-auto-4680e97d-lab --label "org.teras-hub.acceptance=teras-curveball-auto-4680e97d-lab" --privileged --network none --pull never -e PYTHONPATH=/lab -e PYTHONDONTWRITEBYTECODE=1 -v "C:\wic2005-teras-hub:/lab:ro" -v "teras-curveball-auto-4680e97d-observations:/monitor" -w /lab --entrypoint python3 teras-c3:dev -B /lab/evidence/c5-c6/phase4-run-01/bootstrap.py
+pwsh -NoProfile -File scripts/deploy-curveball.ps1

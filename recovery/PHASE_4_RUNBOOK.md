@@ -23,7 +23,12 @@ docker logs --follow $lab
 
 When C4 reports its loopback listener, leave the log view with Ctrl+C. For the optional Grafana stack, use the [Grafana section of the Phase 3 runbook](PHASE_3_RUNBOOK.md#optional-existing-grafana-dashboard) with the current `$project` and `$volume`. Browse to **http://127.0.0.1:3300**, sign in as **teras-admin** with the generated password file and open **Teras Hub | Network Operations**.
 
-The recovery-disabled header is fixed dashboard copy. Use `docker @demo status` to check actual C4 admission and `docker @demo operations` to inspect recorded outcomes.
+The dashboard header describes the evidence-gated repair contract; it does not
+assert the live admission state. Use `docker @demo status` to check actual C4
+admission and `docker @demo operations` to inspect recorded outcomes. The live
+dashboard now separates startup A1 → A2 and research B1 → B2 HTTP identity,
+family status and observation freshness. Research Down, Unknown or stale
+evidence blocks the protected rule-10 repair; see [ADR-007](../docs/adr/ADR-007.md).
 
 In this terminal prepare the operator commands and the isolated scheduler command.
 

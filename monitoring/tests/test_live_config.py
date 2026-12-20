@@ -17,6 +17,10 @@ class LiveConfigTests(unittest.TestCase):
         dashboard = json.loads((ROOT / "grafana/live-dashboards/teras-c5-live.json").read_text())
         uid = load("grafana/provisioning/datasources/prometheus.yml")["datasources"][0]["uid"]
         self.assertEqual(dashboard["uid"], "teras-c5-live")
+        self.assertEqual(len(dashboard["panels"]), 13)
+        expressions = [target["expr"] for panel in dashboard["panels"] for target in panel["targets"]]
+        self.assertTrue(any("teras_research_service_health" in expr for expr in expressions))
+        self.assertTrue(any("teras_research_observation_age_seconds" in expr for expr in expressions))
         for panel in dashboard["panels"]:
             self.assertTrue(panel["description"])
             for target in panel["targets"]:
@@ -30,7 +34,7 @@ class LiveConfigTests(unittest.TestCase):
         config = load("grafana/live-alerting/teras.yml")
         recording = {row["record"] for row in load("prometheus/live-rules.yml")["groups"][0]["rules"]}
         rules = config["groups"][0]["rules"]
-        self.assertEqual(len(rules), 6)
+        self.assertEqual(len(rules), 8)
         self.assertEqual({alert["data"][0]["model"]["expr"] for alert in rules}, recording)
         self.assertEqual({alert["labels"]["category"] for alert in rules}, {"infrastructure", "service", "policy"})
         self.assertTrue(all(alert["for"] == "30s" for alert in rules))

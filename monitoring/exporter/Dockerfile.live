@@ -3,7 +3,7 @@ FROM python:3.12-trixie
 WORKDIR /app
 COPY monitoring/exporter/requirements.txt .
 RUN python -m pip install --no-cache-dir -r requirements.txt
-COPY monitoring/live_history.py monitoring/live_probe.py monitoring/live_share.py /app/monitoring/
+COPY monitoring/live_history.py monitoring/live_probe.py monitoring/live_share.py monitoring/research_history.py /app/monitoring/
 COPY monitoring/exporter/exporter.py monitoring/exporter/live.py /app/monitoring/exporter/
 COPY recovery/audit.py /app/recovery/
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

@@ -12,6 +12,9 @@ import subprocess
 import sys
 import time
 
+from monitoring.live_history import load_snapshot
+from monitoring.research_history import service_state, validate_report
+
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "evidence/c5-c6/phase4-run-01"
 LAB = Path("/tmp/teras-phase4-lab")
@@ -47,7 +50,17 @@ def expect(predicate, timeout=95):
         if proc.poll() is not None:
             raise RuntimeError("guarded scheduler stopped")
         time.sleep(0.3)
-    raise TimeoutError("expected guarded event missing")
+    current = state()
+    try:
+        research = load_snapshot(Path("/monitor/research-status.json"), shared_gid=65534)
+    except (OSError, ValueError) as error:
+        research = {"diagnostic_error": type(error).__name__}
+    raise TimeoutError(json.dumps({
+        "message": "expected guarded event missing",
+        "recent_decisions": events()[-5:],
+        "c4_research": current.get("monitoring", {}).get("research"),
+        "research_report": research,
+    }))
 
 
 def state():
@@ -97,6 +110,15 @@ def request(path, token, body=None):
             time.sleep(min(READBACK_RETRY_DELAY, remaining))
 
 
+def protected_readback():
+    token = (PRIVATE / "recovery").read_text(encoding="ascii")
+    status, value = request("/recovery/state", token)
+    if status != 200:
+        raise RuntimeError(f"protected C4 readback unavailable: HTTP {status}, {value}")
+    value.pop("ticket", None)
+    return value
+
+
 def fingerprints():
     token = (PRIVATE / "operator").read_text("ascii")
     status, value = request("/state", token)
@@ -107,6 +129,40 @@ def fingerprints():
                 resource_digests=digests)
 
 
+def research_state():
+    session = load_snapshot(Path("/monitor/research-session.json"), shared_gid=65534, max_bytes=512)
+    report = load_snapshot(Path("/monitor/research-status.json"), shared_gid=65534)
+    _, rows = validate_report(report, **session)
+    return report, service_state(rows)
+
+
+def wait_research_health(expected, timeout=30):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        report, health = research_state()
+        if report["status"] == "running" and health == expected:
+            return report
+        time.sleep(0.25)
+    raise TimeoutError(f"research observation state did not become {expected}")
+
+
+def research_firewall(enabled):
+    pid = state()["namespace_pids"]["b2"]
+    namespace = f"/proc/{pid}/ns/net"
+    prefix = ["nsenter", f"--net={namespace}", "--", "nft"]
+    if enabled:
+        subprocess.run(prefix + ["add", "table", "inet", "teras_curveball"], check=True, timeout=3)
+        subprocess.run(prefix + ["add", "chain", "inet", "teras_curveball", "input",
+                                 "{ type filter hook input priority -100; policy accept; }"],
+                       check=True, timeout=3)
+        subprocess.run(prefix + ["add", "rule", "inet", "teras_curveball", "input",
+                                 "tcp", "dport", "8080", "drop"], check=True, timeout=3)
+        return subprocess.check_output(prefix + ["list", "table", "inet", "teras_curveball"],
+                                       text=True, timeout=3)
+    subprocess.run(prefix + ["delete", "table", "inet", "teras_curveball"], check=True, timeout=3)
+    return ""
+
+
 def main():
     global proc
     # Reuse the fixed lab and fault fixtures without changing historical evidence.
@@ -114,13 +170,13 @@ def main():
     assert bootstrap["LAB"] == LAB and bootstrap["CLIENT"] == CLIENT
     mode = bootstrap["mode"]
     fault_helper = runpy.run_path(str(FIXTURES / "fault_rule10.py"))
-    inject, readback = fault_helper["inject"], fault_helper["readback"]
+    inject, readback = fault_helper["inject"], protected_readback
     subprocess.run(ROOT_PREFIX + ["sh", "-ec", "test ! -r /tmp/teras-phase2a/operator && test ! -w /monitor/status.json"],
                    check=True)
     assert writes() > 0 and not ledger()
     start = writes()
     assert request("/recovery/state", "x" * 43)[0] == 401
-    before = readback()
+    before = protected_readback()
     assert before["scope"] == "in_sync" and before["admission_enabled"] is False
     resource_baseline = fingerprints()
     operator = (PRIVATE / "operator").read_text("ascii")
@@ -148,13 +204,23 @@ def main():
             assert writes() == start and not ledger()
             fault = inject()
             emit("authorized_fault", **fault)
-            faulted = readback()
-            assert faulted["scope"] == "exact_missing_rule_10"
-            resource_fault = fingerprints()
-            delta = [field for field in resource_baseline["resource_digests"]
-                     if resource_baseline["resource_digests"][field] != resource_fault["resource_digests"][field]]
-            assert len(delta) == 1 and delta[0].endswith("/br-policy"), delta
-            emit("faulted_readback", state=key_state(faulted), changed_resources=delta)
+            faulted = expect(lambda row: row.get("scope") == "exact_missing_rule_10", 30)
+            assert faulted["observed_fingerprint"] != before["observed_fingerprint"]
+            emit("faulted_observation", decision=faulted)
+            research_fault = research_firewall(True)
+            try:
+                emit("combined_research_fault", nft_table=research_fault)
+                down_report = wait_research_health("down")
+                decision = expect(lambda row: row.get("reason") == "research_service_not_healthy"
+                                  and row.get("scope") == "exact_missing_rule_10", 30)
+                assert writes() == start and not ledger()
+                emit("repair_refused_without_research_health", decision=decision,
+                     observed_report=down_report,
+                     managed_write_attempts=writes(), protected_operations=ledger())
+            finally:
+                research_firewall(False)
+            up_report = wait_research_health("up")
+            emit("research_service_restored", report=up_report)
             verified = expect(lambda row: row.get("event") == "protected_operation", 90)
             assert verified["status"] == "verified", verified
             assert verified["writes"] == 1 and verified["verification"]["post_operation_controls"]["stage"] == "after"
@@ -163,7 +229,6 @@ def main():
             assert writes() == start + 1
             operations = ledger()
             assert len(operations) == 1 and operations[0]["status"] == "verified"
-            assert fingerprints() == resource_baseline
             evidence_rows = [row for row in state()["history"]["entries"] if
                              row["probe"] == "a1-a2-v4-tcp-8080"
                              and row["started_unix_ns"] >= fault["started_unix_ns"]]
@@ -178,8 +243,14 @@ def main():
                     break
                 time.sleep(0.2)
             assert state()["status"] == "failed"
+            mode()
+            proc.terminate()
+            proc.wait(timeout=5)
+            final_readback = protected_readback()
+            assert final_readback["monitoring"]["status"] == "unavailable"
+            assert fingerprints() == resource_baseline
             emit("owned_worker_exit", status=state()["status"], reason=state()["reason"],
-                 protected_monitoring=readback()["monitoring"]["status"])
+                 protected_monitoring=final_readback["monitoring"]["status"])
             assert writes() == start + 1 and ledger() == operations
         finally:
             mode()

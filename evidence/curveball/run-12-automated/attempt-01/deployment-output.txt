@@ -1,0 +1,79 @@
+Compose now can delegate build to bake for better performances
+Just set COMPOSE_BAKE=true
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [exporter internal] load build definition from Dockerfile.live
+#1 transferring dockerfile: 629B 0.0s done
+#1 DONE 0.0s
+
+#2 [exporter internal] load metadata for docker.io/library/python:3.12-trixie
+#2 DONE 2.0s
+
+#3 [exporter internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [exporter internal] load build context
+#4 transferring context: 473B done
+#4 DONE 0.0s
+
+#5 [exporter 1/7] FROM docker.io/library/python:3.12-trixie@sha256:6a5147c10864953ec4f0bfb231392018cf6eef451f6226a1355f8009864d4a31
+#5 resolve docker.io/library/python:3.12-trixie@sha256:6a5147c10864953ec4f0bfb231392018cf6eef451f6226a1355f8009864d4a31 0.0s done
+#5 DONE 0.0s
+
+#6 [exporter 4/7] RUN python -m pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+
+#7 [exporter 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [exporter 3/7] COPY monitoring/exporter/requirements.txt .
+#8 CACHED
+
+#9 [exporter 6/7] COPY monitoring/exporter/exporter.py monitoring/exporter/live.py /app/monitoring/exporter/
+#9 CACHED
+
+#10 [exporter 5/7] COPY monitoring/live_history.py monitoring/live_probe.py monitoring/live_share.py monitoring/research_history.py /app/monitoring/
+#10 CACHED
+
+#11 [exporter 7/7] COPY recovery/audit.py /app/recovery/
+#11 CACHED
+
+#12 [exporter] exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:2a72ae7ad70fbb932971a0fd432ab83f699b78c106fee91279b1fb6f142fcf23 0.0s done
+#12 exporting config sha256:83b30b37bf2776f70630b36f06d88f750dad7ce4f6054b1144c68dc4a73c84ff 0.0s done
+#12 exporting attestation manifest sha256:7376d251b77bf43bd266bb79ffd7d07922ab5e658702937dc01b3981d4f8b7aa 0.0s done
+#12 exporting manifest list sha256:c709fe0da31a8540ddcc5f7d155816a6f6179a3f25e40210a9a6f91cbe385527 0.0s done
+#12 naming to docker.io/library/teras-c5-live:curveball-c8846f6d done
+#12 unpacking to docker.io/library/teras-c5-live:curveball-c8846f6d 0.0s done
+#12 DONE 0.1s
+
+#13 [exporter] resolving provenance for metadata file
+#13 DONE 0.0s
+ exporter  Built
+ Network teras-curveball-auto-c8846f6d_dashboard  Creating
+ Network teras-curveball-auto-c8846f6d_dashboard  Created
+ Network teras-curveball-auto-c8846f6d_management  Creating
+ Network teras-curveball-auto-c8846f6d_management  Created
+ Volume "teras-curveball-auto-c8846f6d_prometheus-data"  Creating
+ Volume "teras-curveball-auto-c8846f6d_prometheus-data"  Created
+ Container teras-curveball-auto-c8846f6d-prometheus-1  Creating
+ Container teras-curveball-auto-c8846f6d-grafana-1  Creating
+ Container teras-curveball-auto-c8846f6d-exporter-1  Creating
+ Container teras-curveball-auto-c8846f6d-prometheus-1  Created
+ Container teras-curveball-auto-c8846f6d-exporter-1  Created
+ Container teras-curveball-auto-c8846f6d-grafana-1  Created
+ Container teras-curveball-auto-c8846f6d-notifications-1  Creating
+ Container teras-curveball-auto-c8846f6d-notifications-1  Created
+ Container teras-curveball-auto-c8846f6d-grafana-1  Starting
+ Container teras-curveball-auto-c8846f6d-prometheus-1  Starting
+ Container teras-curveball-auto-c8846f6d-exporter-1  Starting
+ Container teras-curveball-auto-c8846f6d-exporter-1  Started
+ Container teras-curveball-auto-c8846f6d-prometheus-1  Started
+ Container teras-curveball-auto-c8846f6d-grafana-1  Started
+ Container teras-curveball-auto-c8846f6d-notifications-1  Starting
+ Container teras-curveball-auto-c8846f6d-notifications-1  Started
+PASS current Grafana dashboard provisioned.
+PASS Prometheus config and recording/alert rules validated.
+Live stack: teras-curveball-auto-c8846f6d

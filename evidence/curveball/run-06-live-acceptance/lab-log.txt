@@ -1,0 +1,4 @@
+C5 monitoring status: /monitor/status.json
+*** Error setting resource limits. Mininet's performance may be affected.
+Research monitor rejected observation (ResearchHistoryError): research observation timestamps are not increasing
+C4 listening on [127.0.0.1]:8767

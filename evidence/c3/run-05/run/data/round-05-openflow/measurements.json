@@ -1,0 +1,268 @@
+{
+  "http_seconds": {
+    "4": [
+      0.012556219000089186,
+      0.038831242000014754,
+      0.014979200999960085,
+      0.01770639400001528,
+      0.015016751000075601,
+      0.013946481000175481,
+      0.01339579499995125,
+      0.011758295999925394,
+      0.011941233000015927,
+      0.011832641999944826
+    ],
+    "6": [
+      0.014007143000071665,
+      0.013479401000040525,
+      0.013104096000006393,
+      0.012606713000195668,
+      0.013867811999944024,
+      0.013741419999860227,
+      0.025273599000001923,
+      0.013129058000004079,
+      0.012020875999951386,
+      0.012296010999989448
+    ]
+  },
+  "http_curl_seconds": {
+    "4": [
+      0.002056,
+      0.004299,
+      0.003112,
+      0.002988,
+      0.002428,
+      0.002704,
+      0.002287,
+      0.001967,
+      0.001973,
+      0.001783
+    ],
+    "6": [
+      0.00284,
+      0.003699,
+      0.001734,
+      0.003102,
+      0.003777,
+      0.003077,
+      0.005157,
+      0.002695,
+      0.00178,
+      0.002015
+    ]
+  },
+  "http_samples": {
+    "4": [
+      {
+        "index": 0,
+        "source_port": 24000,
+        "wall_seconds": 0.012556219000089186,
+        "curl_seconds": 0.002056,
+        "scheduled_offset_seconds": 0.0,
+        "actual_offset_seconds": 0.001115237000021807,
+        "lateness_seconds": 0.001115237000021807
+      },
+      {
+        "index": 1,
+        "source_port": 24001,
+        "wall_seconds": 0.038831242000014754,
+        "curl_seconds": 0.004299,
+        "scheduled_offset_seconds": 0.25,
+        "actual_offset_seconds": 0.25052001499989274,
+        "lateness_seconds": 0.0005200149998927373
+      },
+      {
+        "index": 2,
+        "source_port": 24002,
+        "wall_seconds": 0.014979200999960085,
+        "curl_seconds": 0.003112,
+        "scheduled_offset_seconds": 0.5,
+        "actual_offset_seconds": 0.5001856619999216,
+        "lateness_seconds": 0.0001856619999216491
+      },
+      {
+        "index": 3,
+        "source_port": 24003,
+        "wall_seconds": 0.01770639400001528,
+        "curl_seconds": 0.002988,
+        "scheduled_offset_seconds": 0.75,
+        "actual_offset_seconds": 0.7502098229999774,
+        "lateness_seconds": 0.00020982299997740483
+      },
+      {
+        "index": 4,
+        "source_port": 24004,
+        "wall_seconds": 0.015016751000075601,
+        "curl_seconds": 0.002428,
+        "scheduled_offset_seconds": 1.0,
+        "actual_offset_seconds": 1.0001267769998776,
+        "lateness_seconds": 0.00012677699987762026
+      },
+      {
+        "index": 5,
+        "source_port": 24005,
+        "wall_seconds": 0.013946481000175481,
+        "curl_seconds": 0.002704,
+        "scheduled_offset_seconds": 1.25,
+        "actual_offset_seconds": 1.2501082869998754,
+        "lateness_seconds": 0.00010828699987541768
+      },
+      {
+        "index": 6,
+        "source_port": 24006,
+        "wall_seconds": 0.01339579499995125,
+        "curl_seconds": 0.002287,
+        "scheduled_offset_seconds": 1.5,
+        "actual_offset_seconds": 1.500095635999969,
+        "lateness_seconds": 9.563599996909034e-05
+      },
+      {
+        "index": 7,
+        "source_port": 24007,
+        "wall_seconds": 0.011758295999925394,
+        "curl_seconds": 0.001967,
+        "scheduled_offset_seconds": 1.75,
+        "actual_offset_seconds": 1.7500734860000193,
+        "lateness_seconds": 7.348600001932937e-05
+      },
+      {
+        "index": 8,
+        "source_port": 24008,
+        "wall_seconds": 0.011941233000015927,
+        "curl_seconds": 0.001973,
+        "scheduled_offset_seconds": 2.0,
+        "actual_offset_seconds": 2.000100391999922,
+        "lateness_seconds": 0.00010039199992206704
+      },
+      {
+        "index": 9,
+        "source_port": 24009,
+        "wall_seconds": 0.011832641999944826,
+        "curl_seconds": 0.001783,
+        "scheduled_offset_seconds": 2.25,
+        "actual_offset_seconds": 2.2500886410000476,
+        "lateness_seconds": 8.864100004757347e-05
+      }
+    ],
+    "6": [
+      {
+        "index": 0,
+        "source_port": 26000,
+        "wall_seconds": 0.014007143000071665,
+        "curl_seconds": 0.00284,
+        "scheduled_offset_seconds": 0.0,
+        "actual_offset_seconds": 0.0001127460000134306,
+        "lateness_seconds": 0.0001127460000134306
+      },
+      {
+        "index": 1,
+        "source_port": 26001,
+        "wall_seconds": 0.013479401000040525,
+        "curl_seconds": 0.003699,
+        "scheduled_offset_seconds": 0.25,
+        "actual_offset_seconds": 0.2501186360000247,
+        "lateness_seconds": 0.00011863600002470776
+      },
+      {
+        "index": 2,
+        "source_port": 26002,
+        "wall_seconds": 0.013104096000006393,
+        "curl_seconds": 0.001734,
+        "scheduled_offset_seconds": 0.5,
+        "actual_offset_seconds": 0.5000998959999379,
+        "lateness_seconds": 9.989599993787124e-05
+      },
+      {
+        "index": 3,
+        "source_port": 26003,
+        "wall_seconds": 0.012606713000195668,
+        "curl_seconds": 0.003102,
+        "scheduled_offset_seconds": 0.75,
+        "actual_offset_seconds": 0.7501147319999291,
+        "lateness_seconds": 0.00011473199992906302
+      },
+      {
+        "index": 4,
+        "source_port": 26004,
+        "wall_seconds": 0.013867811999944024,
+        "curl_seconds": 0.003777,
+        "scheduled_offset_seconds": 1.0,
+        "actual_offset_seconds": 1.0001620620000722,
+        "lateness_seconds": 0.00016206200007218285
+      },
+      {
+        "index": 5,
+        "source_port": 26005,
+        "wall_seconds": 0.013741419999860227,
+        "curl_seconds": 0.003077,
+        "scheduled_offset_seconds": 1.25,
+        "actual_offset_seconds": 1.2504152839999279,
+        "lateness_seconds": 0.00041528399992785126
+      },
+      {
+        "index": 6,
+        "source_port": 26006,
+        "wall_seconds": 0.025273599000001923,
+        "curl_seconds": 0.005157,
+        "scheduled_offset_seconds": 1.5,
+        "actual_offset_seconds": 1.500120790999972,
+        "lateness_seconds": 0.00012079099997208687
+      },
+      {
+        "index": 7,
+        "source_port": 26007,
+        "wall_seconds": 0.013129058000004079,
+        "curl_seconds": 0.002695,
+        "scheduled_offset_seconds": 1.75,
+        "actual_offset_seconds": 1.7501482499999383,
+        "lateness_seconds": 0.00014824999993834354
+      },
+      {
+        "index": 8,
+        "source_port": 26008,
+        "wall_seconds": 0.012020875999951386,
+        "curl_seconds": 0.00178,
+        "scheduled_offset_seconds": 2.0,
+        "actual_offset_seconds": 2.0001582459999554,
+        "lateness_seconds": 0.00015824599995539756
+      },
+      {
+        "index": 9,
+        "source_port": 26009,
+        "wall_seconds": 0.012296010999989448,
+        "curl_seconds": 0.002015,
+        "scheduled_offset_seconds": 2.25,
+        "actual_offset_seconds": 2.2501032370000758,
+        "lateness_seconds": 0.00010323700007575098
+      }
+    ]
+  },
+  "ping": {
+    "4": "PING 10.3.1.20 (10.3.1.20) 56(84) bytes of data.\n64 bytes from 10.3.1.20: icmp_seq=1 ttl=64 time=0.633 ms\n64 bytes from 10.3.1.20: icmp_seq=2 ttl=64 time=0.618 ms\n64 bytes from 10.3.1.20: icmp_seq=3 ttl=64 time=1.44 ms\n64 bytes from 10.3.1.20: icmp_seq=4 ttl=64 time=0.803 ms\n64 bytes from 10.3.1.20: icmp_seq=5 ttl=64 time=0.516 ms\n64 bytes from 10.3.1.20: icmp_seq=6 ttl=64 time=0.843 ms\n64 bytes from 10.3.1.20: icmp_seq=7 ttl=64 time=0.996 ms\n64 bytes from 10.3.1.20: icmp_seq=8 ttl=64 time=1.11 ms\n64 bytes from 10.3.1.20: icmp_seq=9 ttl=64 time=2.74 ms\n64 bytes from 10.3.1.20: icmp_seq=10 ttl=64 time=0.665 ms\n\n--- 10.3.1.20 ping statistics ---\n10 packets transmitted, 10 received, 0% packet loss, time 1828ms\nrtt min/avg/max/mdev = 0.516/1.035/2.735/0.623 ms\n",
+    "6": "PING fd00:4903:1::20 (fd00:4903:1::20) 56 data bytes\n64 bytes from fd00:4903:1::20: icmp_seq=1 ttl=64 time=0.628 ms\n64 bytes from fd00:4903:1::20: icmp_seq=2 ttl=64 time=1.14 ms\n64 bytes from fd00:4903:1::20: icmp_seq=3 ttl=64 time=0.734 ms\n64 bytes from fd00:4903:1::20: icmp_seq=4 ttl=64 time=0.769 ms\n64 bytes from fd00:4903:1::20: icmp_seq=5 ttl=64 time=1.20 ms\n64 bytes from fd00:4903:1::20: icmp_seq=6 ttl=64 time=1.20 ms\n64 bytes from fd00:4903:1::20: icmp_seq=7 ttl=64 time=0.769 ms\n64 bytes from fd00:4903:1::20: icmp_seq=8 ttl=64 time=0.557 ms\n64 bytes from fd00:4903:1::20: icmp_seq=9 ttl=64 time=0.652 ms\n64 bytes from fd00:4903:1::20: icmp_seq=10 ttl=64 time=0.592 ms\n\n--- fd00:4903:1::20 ping statistics ---\n10 packets transmitted, 10 received, 0% packet loss, time 1846ms\nrtt min/avg/max/mdev = 0.557/0.823/1.201/0.242 ms\n"
+  },
+  "ping_summary": {
+    "4": {
+      "transmitted": 10,
+      "received": 10,
+      "packet_loss_percent": 0.0,
+      "rtt_min_ms": 0.516,
+      "rtt_mean_ms": 1.035,
+      "rtt_max_ms": 2.735,
+      "rtt_mdev_ms": 0.623
+    },
+    "6": {
+      "transmitted": 10,
+      "received": 10,
+      "packet_loss_percent": 0.0,
+      "rtt_min_ms": 0.557,
+      "rtt_mean_ms": 0.823,
+      "rtt_max_ms": 1.201,
+      "rtt_mdev_ms": 0.242
+    }
+  },
+  "warmup_requests_per_family": 5,
+  "request_interval_seconds": 0.25,
+  "request_window_seconds_per_family": 2.5,
+  "passed": true
+}

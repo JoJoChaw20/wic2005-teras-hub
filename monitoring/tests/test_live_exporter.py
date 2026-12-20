@@ -13,7 +13,11 @@ from monitoring.exporter.live import LiveCollector
 from monitoring.live_history import HISTORY_CAPACITY, SCHEMA_VERSION, publish_snapshot
 from monitoring.live_monitor import ObservationStream
 from monitoring.live_probe import MAX_AGE_NS, PROBES, Result, clock_sample, encode
-from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE, snapshot_share
+from monitoring.live_share import (
+    READER_GID, RESEARCH_SESSION_FILE, RESEARCH_STATUS_FILE, SESSION_FILE, STATUS_FILE, snapshot_share,
+)
+from monitoring.research_history import RESEARCH_PROBES, SCHEMA_VERSION as RESEARCH_SCHEMA_VERSION
+from monitoring.research_probe import encode as encode_research
 
 
 def build_snapshot(ids, *, age=0, rounds=1, overrides=None):
@@ -62,6 +66,29 @@ class LiveExporterTests(unittest.TestCase):
 
     def publish(self, report):
         publish_snapshot(self.directory / STATUS_FILE, report, shared_gid=READER_GID)
+
+    def write_research(self, *, overrides=None, age=0):
+        worker = uuid4().hex
+        ids = {"lab_generation": self.ids["lab_generation"], "worker_generation": worker}
+        publish_snapshot(self.directory / RESEARCH_SESSION_FILE, ids, shared_gid=READER_GID)
+        now = clock_sample()
+        history = []
+        for sequence, probe in enumerate(RESEARCH_PROBES, 1):
+            completed = tuple(value - age * 1_000_000_000 - 1_000_000
+                              + (sequence - 1) * 100_000 for value in now)
+            started = (completed[0] - 100_000, completed[1] - 100_000)
+            result = (overrides or {}).get(probe["family"], Result("success", identity="b2", connected=True))
+            frame = encode_research(probe["family"], result, sequence, **ids,
+                                    started=started, completed=completed)
+            history.append(json.loads(frame))
+        report = {
+            "schema_version": RESEARCH_SCHEMA_VERSION, "status": "running", "reason": None,
+            **ids, "worker_pid": 111, "worker_returncode": None, "last_sequence": len(history),
+            "expires_monotonic_ns": min(row["completed_monotonic_ns"] for row in history) + MAX_AGE_NS,
+            "history": history,
+        }
+        publish_snapshot(self.directory / RESEARCH_STATUS_FILE, report, shared_gid=READER_GID)
+        return report
 
     def values(self, name, **labels):
         return [sample.value for family in self.registry.collect() for sample in family.samples
@@ -150,6 +177,29 @@ class LiveExporterTests(unittest.TestCase):
         self.assertEqual(self.values("teras_live_history_size"), [96])
         (self.directory / STATUS_FILE).chmod(0o644)
         self.assertEqual(self.values("teras_live_history_valid"), [0])
+
+    def test_research_identity_health_and_tcp_diagnostic_are_tenant_scoped(self):
+        self.write()
+        self.write_research(overrides={4: Result("timeout", connected=False)})
+        self.assertEqual(self.values("teras_research_service_health"), [0])
+        self.assertEqual(self.values("teras_research_service_up", family="ipv4"), [0])
+        self.assertEqual(self.values("teras_research_service_up", family="ipv6"), [1])
+        self.assertEqual(self.values("teras_research_tcp_up", family="ipv4"), [0])
+        self.assertEqual(self.values("teras_research_endpoint_identity", family="ipv6"), [1])
+        self.assertEqual(self.values("teras_research_collector_up"), [1])
+
+    def test_research_stale_missing_or_wrong_identity_is_unknown_or_down(self):
+        self.write()
+        self.write_research(age=25)
+        self.assertEqual(self.values("teras_research_service_health"), [-1])
+        self.assertEqual(self.values("teras_research_service_up"), [-1, -1])
+        self.assertEqual(self.values("teras_research_observation_stale"), [1, 1])
+        self.write_research(overrides={6: Result("unexpected_identity", connected=True)})
+        self.assertEqual(self.values("teras_research_service_health"), [0])
+        self.assertEqual(self.values("teras_research_endpoint_identity", family="ipv6"), [0])
+        (self.directory / RESEARCH_STATUS_FILE).unlink()
+        self.assertEqual(self.values("teras_research_service_health"), [-1])
+        self.assertEqual(self.values("teras_research_observation_stale"), [1, 1])
 
     def test_share_refuses_other_writer_and_clears_session_on_close(self):
         self.write()

@@ -19,6 +19,11 @@ from automation.c4.engine import Rejected
 from automation.c4.protected_recovery import OPERATION, ProtectedRecovery
 from automation.c4.recovery_store import RecoveryStore
 from automation.c4.service import Audit, ChangeServer
+from monitoring.live_history import MAX_AGE_NS, publish_snapshot
+from monitoring.live_probe import Result, clock_sample
+from monitoring.live_share import RESEARCH_SESSION_FILE, RESEARCH_STATUS_FILE
+from monitoring.research_history import RESEARCH_PROBES, SCHEMA_VERSION as RESEARCH_SCHEMA_VERSION
+from monitoring.research_probe import encode as encode_research
 from recovery.c4_adapter import OutcomeUnknown, ProtectedC4
 from recovery.models import RecoveryTrafficProof
 from test_c4_engine import make_engine
@@ -148,6 +153,70 @@ class ProtectedRecoveryTests(unittest.TestCase):
             self.legacy.write_text(json.dumps(dict(maintenance=False, experiment=False) | {flag: True}),
                                    encoding="utf-8")
             self.refused(flag)
+
+    def test_research_interlock_distinguishes_fresh_down_from_stale_unknown(self):
+        worker_generation = uuid.uuid4().hex
+        share = self.root / "research"
+        share.mkdir()
+        research_path = share / RESEARCH_STATUS_FILE
+        worker = type("Worker", (), {"pid": 111})()
+        research = type("Research", (), {"path": research_path,
+                                           "worker_generation": worker_generation,
+                                           "worker": worker})()
+        self.contract.monitor = type("Monitor", (), {"research": research, "share": None})()
+        revision = {"lab_generation": self.engine.lab_generation}
+        ids = {"lab_generation": self.engine.lab_generation, "worker_generation": worker_generation}
+
+        def publish(*, age_seconds=0, failed_family=None):
+            now = clock_sample()
+            history = []
+            for sequence, probe in enumerate(RESEARCH_PROBES, 1):
+                started = tuple(value - age_seconds * 1_000_000_000 - 2_000_000
+                                + (sequence - 1) * 500_000 for value in now)
+                completed = (started[0] + 250_000, started[1] + 250_000)
+                result = (Result("timeout", connected=False)
+                          if probe["family"] == failed_family
+                          else Result("success", identity="b2", connected=True))
+                history.append(json.loads(encode_research(
+                    probe["family"], result, sequence, **ids, started=started, completed=completed)))
+            publish_snapshot(share / RESEARCH_SESSION_FILE, ids)
+            publish_snapshot(research_path, {
+                "schema_version": RESEARCH_SCHEMA_VERSION, "status": "running", "reason": None,
+                **ids, "worker_pid": worker.pid, "worker_returncode": None,
+                "last_sequence": len(history),
+                "expires_monotonic_ns": min(row["completed_monotonic_ns"] for row in history) + MAX_AGE_NS,
+                "history": history,
+            })
+
+        publish()
+        self.assertEqual(self.contract._research_summary(revision)["health"], "up")
+        publish(failed_family=4)
+        down = self.contract._research_summary(revision)
+        self.assertEqual((down["status"], down["health"]), ("fresh", "down"))
+        publish(age_seconds=25)
+        stale = self.contract._research_summary(revision)
+        self.assertEqual((stale["status"], stale["health"]), ("unavailable", "unknown"))
+
+    def test_research_health_is_rechecked_after_durable_admission(self):
+        self.contract.guarded = True
+        self.modes.chmod(0o600)
+        revision, entry = self.contract._inspect()
+        ticket = uuid.uuid4().hex
+        self.contract.tickets[ticket] = (revision, time.monotonic_ns())
+        data = {"ticket": ticket}
+        end = time.monotonic_ns() + 20_000_000_000
+        for research in (
+            {"status": "fresh", "health": "down"},
+            {"status": "unavailable", "health": "unknown"},
+        ):
+            with self.subTest(research=research):
+                with (patch.object(self.contract, "_research_summary", return_value=research),
+                      patch.object(self.contract, "_require_live_evidence") as live_evidence,
+                      patch.object(self.contract, "_controls_fresh", return_value=True)):
+                    with self.assertRaisesRegex(Rejected, "research_service_not_healthy"):
+                        self.contract._admission_after_record(data, end, entry)
+                live_evidence.assert_not_called()
+                self.assertEqual(len(self.driver.writes), self.writes)
 
     def test_deadline_and_writer_contention(self):
         request = dict(self.payload(), budget_ms="1")

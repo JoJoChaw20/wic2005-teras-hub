@@ -18,7 +18,7 @@
       "id": 11,
       "type": "text",
       "title": "",
-      "description": "Start-up tenant monitoring context and operating mode.",
+      "description": "Tenant monitoring scope and guarded-recovery operating mode.",
       "targets": [],
       "transparent": true,
       "gridPos": {
@@ -29,7 +29,7 @@
       },
       "options": {
         "mode": "html",
-        "content": "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:0 14px;border-left:3px solid #47d5e8\"><div><div style=\"color:#f2f6fb;font-size:21px;font-weight:650;line-height:23px\">Teras Hub <span style=\"font-size:14px;color:#9baac0;font-weight:500\">/ Network Operations</span></div><div style=\"font-size:12px;color:#c0cddd;line-height:15px;margin-top:1px\">Start-up tenant · A1 → A2 · IPv4 + IPv6</div></div><div style=\"text-align:right\"><div style=\"color:#47d5e8;font-size:12px;font-weight:650;letter-spacing:.05em;line-height:18px\">LIVE MONITORING ONLY</div><div style=\"font-size:12px;color:#c0cddd;line-height:15px;margin-top:0\">Automatic recovery disabled</div></div></div>"
+        "content": "<div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:0 14px;border-left:3px solid #47d5e8\"><div><div style=\"color:#f2f6fb;font-size:21px;font-weight:650;line-height:23px\">Teras Hub <span style=\"font-size:14px;color:#9baac0;font-weight:500\">/ Network Operations</span></div><div style=\"font-size:12px;color:#c0cddd;line-height:15px;margin-top:1px\">Start-up A1 → A2 · Research B1 → B2 · IPv4 + IPv6</div></div><div style=\"text-align:right\"><div style=\"color:#47d5e8;font-size:12px;font-weight:650;letter-spacing:.05em;line-height:18px\">LIVE MONITORING · REPAIR GUARDED</div><div style=\"font-size:12px;color:#c0cddd;line-height:15px;margin-top:0\">Repair requires fresh, scoped evidence</div></div></div>"
       }
     },
     {
@@ -1055,8 +1055,197 @@
           "range": false
         }
       ]
+    },
+    {
+      "id": 15,
+      "title": "Research service · B1 → B2",
+      "description": "Expected B2 HTTP identity from the research tenant. Down is fresh failure evidence; Unknown is missing, invalid or stale evidence.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 8,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "Unknown",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "Unknown",
+                  "color": "#8a96a8"
+                },
+                "0": {
+                  "text": "Down",
+                  "color": "#ff6875"
+                },
+                "1": {
+                  "text": "Up",
+                  "color": "#53c58a"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "teras_research_service_health{job=\"teras-live\",tenant=\"research\"} or on() vector(-1)",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Research service by family",
+      "description": "Separate tenant-scoped B1 → B2 HTTP identity results. A failed family takes precedence in the overall service summary.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 18,
+        "w": 8,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "Unknown",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "Unknown",
+                  "color": "#8a96a8"
+                },
+                "0": {
+                  "text": "Down",
+                  "color": "#ff6875"
+                },
+                "1": {
+                  "text": "Up",
+                  "color": "#53c58a"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "teras_research_service_up{job=\"teras-live\",tenant=\"research\"}",
+          "legendFormat": "{{family}}",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Research observation age",
+      "description": "Age of each B1 → B2 HTTP observation. Research evidence expires after 20 seconds; stale or missing readings become Unknown.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "teras-prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 18,
+        "w": 8,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No data",
+          "custom": {
+            "spanNulls": false,
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "teras-prometheus"
+          },
+          "expr": "teras_research_observation_age_seconds{job=\"teras-live\",tenant=\"research\"}",
+          "legendFormat": "{{family}}",
+          "instant": false,
+          "range": true
+        }
+      ]
     }
   ],
   "version": 1,
-  "description": "Live Start-up tenant observations from A1 to A2. Monitoring only, with automatic recovery disabled."
+  "description": "Live tenant observations from A1 to A2 and B1 to B2, with freshness-aware guarded recovery."
 }

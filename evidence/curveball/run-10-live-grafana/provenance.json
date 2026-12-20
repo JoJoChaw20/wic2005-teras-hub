@@ -1,0 +1,8 @@
+{
+  "revision": "c98938a7a24ef1431699a9f9aa6446de001b457d",
+  "run_script_sha256": "B3D41B804574FD1E36E17160D154226CC53996A8545C818E63C1C306B74A6431",
+  "lab_image": "teras-c3:dev",
+  "grafana_image": "teras-c5-live:curveball-test",
+  "started_utc": "2026-12-20T02:08:04.6038402Z",
+  "lab_image_id": "sha256:13e3e90c39b80eecb88c49eff58cfd6642b3efaf1e34110a482109baa0d85a79"
+}

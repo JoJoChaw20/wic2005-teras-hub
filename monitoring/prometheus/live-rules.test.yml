@@ -36,7 +36,7 @@ tests:
   - name: exporter available with stale or invalid history
     interval: 5s
     input_series:
-      - {series: 'up{job="teras-live"}', values: '1+0x4'}
+      - {series: 'up{job="teras-live"}', values: '1 1 1 1 0'}
       - {series: 'teras_live_collector_up{job="teras-live"}', values: '1 0 0 0 1'}
       - {series: 'teras_live_history_valid{job="teras-live"}', values: '1 -1 -1 0 1'}
       - {series: 'teras_live_service_up{job="teras-live",port="8080"}', values: '1 -1 -1 -1 1'}
@@ -47,9 +47,9 @@ tests:
       - expr: 'teras:live_history_invalid'
         eval_time: 15s
         exp_samples: [{labels: 'teras:live_history_invalid', value: 1}]
-      - expr: 'sum({__name__=~"teras:live_.*"})'
+      - expr: 'teras:live_exporter_unavailable'
         eval_time: 20s
-        exp_samples: [{labels: '{}', value: 0}]
+        exp_samples: [{labels: 'teras:live_exporter_unavailable', value: 1}]
   - name: distinct service and policy failures
     interval: 5s
     input_series:
@@ -70,3 +70,28 @@ tests:
       - expr: 'teras:live_identity_mismatch'
         eval_time: 10s
         exp_samples: [{labels: 'teras:live_identity_mismatch', value: 1}]
+  - name: research down is distinct from unknown evidence
+    interval: 5s
+    input_series:
+      - {series: 'up{job="teras-live"}', values: '1+0x4'}
+      - {series: 'teras_research_collector_up{job="teras-live"}', values: '1 1 1 0 -1'}
+      - {series: 'teras_research_service_health{job="teras-live",tenant="research"}', values: '1 0 -1 -1 -1'}
+    promql_expr_test:
+      - expr: 'teras:research_service_down'
+        eval_time: 5s
+        exp_samples: [{labels: 'teras:research_service_down', value: 1}]
+      - expr: 'teras:research_observations_unknown'
+        eval_time: 5s
+        exp_samples: [{labels: 'teras:research_observations_unknown', value: 0}]
+      - expr: 'teras:research_service_down'
+        eval_time: 10s
+        exp_samples: [{labels: 'teras:research_service_down', value: 0}]
+      - expr: 'teras:research_observations_unknown'
+        eval_time: 10s
+        exp_samples: [{labels: 'teras:research_observations_unknown', value: 1}]
+      - expr: 'teras:research_observations_unknown'
+        eval_time: 15s
+        exp_samples: [{labels: 'teras:research_observations_unknown', value: 1}]
+      - expr: 'teras:research_observations_unknown'
+        eval_time: 20s
+        exp_samples: [{labels: 'teras:research_observations_unknown', value: 1}]

@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "outage_seconds": 360,
+  "sample_interval_seconds": 5,
+  "research_only_fault": "B2 namespace inet input TCP/8080 drop",
+  "startup_dashboard_projection_at_end_of_outage": 1,
+  "research_dashboard_series_before_fix": "absent",
+  "managed_writes_during_outage": 0,
+  "recovery_after_fault_removal": "both tenant HTTP identities verified",
+  "dashboard_projection_source": "current exporter mapping applied to its generation-validated status.json"
+}
