@@ -16,6 +16,9 @@ from automation.c4.deadline import bounded
 from automation.c4.engine import Rejected
 from monitoring.live_history import MAX_SNAPSHOT_BYTES, load_snapshot, validate_history
 from monitoring.live_share import READER_GID
+from monitoring.research_history import (
+    RESEARCH_PROBES, ResearchHistoryError, service_state, validate_report,
+)
 from recovery.models import FORWARD, REPLY, Rule
 from recovery.safeguards import attempt_issue, load_settings
 from recovery.verifier import protected_traffic_verified
@@ -145,7 +148,7 @@ class ProtectedRecovery:
     def _monitor_summary(self, revision):
         monitor = self.monitor
         if monitor is None:
-            return {"status": "unavailable"}
+            return {"status": "unavailable", "research": self._research_summary(revision)}
         try:
             args = {"lab_generation": revision["lab_generation"], "worker_generation": monitor.worker_generation}
             report = load_snapshot(monitor.path, shared_gid=READER_GID if monitor.share else None,
@@ -158,9 +161,59 @@ class ProtectedRecovery:
                     "worker_generation": args["worker_generation"], "last_sequence": history.last_sequence,
                     "revision_attested": False,
                     "observations": [{key: row[key] for key in ("probe", "outcome", "connected", "identity",
-                                      "completed_unix_ns")} for row in history.observations]}
+                                      "completed_unix_ns")} for row in history.observations],
+                    "research": self._research_summary(revision)}
         except (OSError, ValueError):
-            return {"status": "unavailable"}
+            return {"status": "unavailable", "research": self._research_summary(revision)}
+
+    def _research_summary(self, revision):
+        monitor = self.monitor
+        research = getattr(monitor, "research", None) if monitor is not None else None
+        if research is None:
+            return {"status": "unavailable", "health": "unknown", "observations": []}
+        try:
+            session = load_snapshot(
+                research.path.parent / "research-session.json",
+                shared_gid=READER_GID if monitor.share else None,
+                max_bytes=512,
+            )
+            if (type(session) is not dict or session.keys() != {"lab_generation", "worker_generation"}
+                    or session != {"lab_generation": revision["lab_generation"],
+                                   "worker_generation": research.worker_generation}):
+                raise ResearchHistoryError("research session mismatch")
+            report = load_snapshot(
+                research.path,
+                shared_gid=READER_GID if monitor.share else None,
+                max_bytes=MAX_SNAPSHOT_BYTES,
+            )
+            _, rows = validate_report(report, **session)
+            if research.worker is None or report["worker_pid"] != research.worker.pid:
+                raise ResearchHistoryError("research worker changed")
+            now = time.monotonic_ns()
+            fresh = (report["status"] == "running" and report["expires_monotonic_ns"] > now
+                     and len(rows) == len(RESEARCH_PROBES)
+                     and all(row["started_monotonic_ns"] > self.engine.last_write_ns
+                             for row in rows.values()))
+            health = service_state(rows, now) if fresh else "unknown"
+            observations = []
+            if fresh:
+                observations = [{
+                    "family": row["family"],
+                    "outcome": row["outcome"],
+                    "connected": row["connected"],
+                    "identity": row["identity"],
+                    "sequence": row["sequence"],
+                    "completed_unix_ns": row["completed_unix_ns"],
+                } for row in (rows[probe["probe"]] for probe in RESEARCH_PROBES)]
+            return {
+                "status": "fresh" if fresh else "unavailable",
+                "health": health,
+                "lab_generation": session["lab_generation"],
+                "worker_generation": session["worker_generation"],
+                "observations": observations,
+            }
+        except (OSError, ValueError, TypeError, KeyError, IndexError):
+            return {"status": "unavailable", "health": "unknown", "observations": []}
 
     def _guarded_evidence(self, data):
         from recovery.live_observer import Readback
@@ -250,7 +303,9 @@ class ProtectedRecovery:
                     self.control_probe = (self.monitor.worker_generation, revision["observed_fingerprint"],
                                           self.candidate["tcp_probe_sequence"])
                     self._collect_pre_controls(revision)
-                response["guarded_candidate_ready"] = (self.candidate is not None and
+                research = response["monitoring"]["research"]
+                response["guarded_candidate_ready"] = (research["status"] == "fresh"
+                       and research["health"] == "up" and self.candidate is not None and
                        self.candidate["reason"] == "verification_evidence_unavailable"
                        and self._controls_fresh(revision, reserve_ns=1_500_000_000))
             return response
@@ -323,6 +378,9 @@ class ProtectedRecovery:
             reason = self.observation_safety()
             if reason:
                 raise Rejected(reason)
+            research = self._research_summary(revision)
+            if research["status"] != "fresh" or research["health"] != "up":
+                raise Rejected("research_service_not_healthy")
             failures = self._require_live_evidence(revision)
             if end - time.monotonic_ns() < 9_000_000_000:
                 raise Rejected("deadline_insufficient")
@@ -401,6 +459,9 @@ class ProtectedRecovery:
         if end - time.monotonic_ns() < MIN_WRITE_NS:
             raise Rejected("deadline_insufficient")
         if self.guarded:
+            research = self._research_summary(revision)
+            if research["status"] != "fresh" or research["health"] != "up":
+                raise Rejected("research_service_not_healthy")
             self._require_live_evidence(revision)
             if not self._controls_fresh(revision):
                 raise Rejected("pre_operation_controls_unverified")

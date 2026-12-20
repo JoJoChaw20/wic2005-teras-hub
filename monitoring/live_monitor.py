@@ -15,6 +15,7 @@ from uuid import uuid4
 from comparison.probes import HTTP, listener_ready
 from monitoring.live_history import HISTORY_CAPACITY, SCHEMA_VERSION, publish_snapshot
 from monitoring.live_share import READER_GID, SESSION_FILE, STATUS_FILE
+from monitoring.research_monitor import ResearchMonitor
 from monitoring.live_probe import (
     ADDRESSES, MAX_AGE_NS, MAX_FRAME, PIPE_BACKPRESSURE_EXIT, PORTS, PROBES,
     ObservationRejected, advance_completion, clock_sample, completion, decode,
@@ -87,6 +88,7 @@ class LiveMonitor:
         self.listeners = []
         self.worker = None
         self.collector = None
+        self.research = None
         self.stop = threading.Event()
         self.path = None
         self.cleanup_failed = False
@@ -131,6 +133,8 @@ class LiveMonitor:
         self.publish("starting")
         self.collector = threading.Thread(target=self.collect, name="teras-monitoring-collector")
         self.collector.start()
+        self.research = ResearchMonitor(self.lab, self.lab_generation, directory, self.share)
+        self.research.start()
 
     def start_listeners(self, directory):
         logs = []
@@ -245,12 +249,22 @@ class LiveMonitor:
 
     def close(self):
         self.stop.set()
+        research_error = None
+        if self.research is not None:
+            try:
+                self.research.close()
+            except RuntimeError as error:
+                research_error = error
         if self.collector is None or self.collector.ident is None:
             self.stop_owned_processes()
+            if research_error is not None:
+                raise research_error
             return
         self.collector.join(timeout=2 * PROCESS_STOP_SECONDS + EOF_GRACE_SECONDS + 2)
         if self.collector.is_alive() or self.cleanup_failed:
             raise RuntimeError("monitoring processes did not shut down cleanly")
+        if research_error is not None:
+            raise research_error
 
     def stop_owned_processes(self):
         processes = list(reversed(self.listeners))

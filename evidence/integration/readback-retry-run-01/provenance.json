@@ -1,0 +1,14 @@
+{
+  "image_id": "sha256:13e3e90c39b80eecb88c49eff58cfd6642b3efaf1e34110a482109baa0d85a79",
+  "revision": "0d6cb08002c689faa0a7cab2446a847870a2f2ef",
+  "started_utc": "2026-12-19T17:27:06.6796162Z",
+  "runner_sha256": "363DF9D9519D2DA02EAE0E514A790A96CFEBAFC561E9306007945643A376309D",
+  "working_tree": [
+    " M tests/README.md",
+    "?? docs/curveball/",
+    "?? scripts/check-integration.ps1",
+    "?? tests/phase4_live_acceptance.py",
+    "?? tests/test_c4_acceptance_http.py"
+  ],
+  "image": "teras-c3:dev"
+}

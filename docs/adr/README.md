@@ -9,6 +9,7 @@ Suggested ownership:
 - ADR-004 (C4): Yap Zhe Cheng — safe automation pipeline/API.
 - ADR-005 (C5): Chaw Yen Hua — metrics and recovery strategy.
 - ADR-006 (C6): Chaw Yen Hua — security threat and protection.
+- ADR-007 (Curveball): Cheong Li Hua — trustworthy service monitoring and safe automatic repair.
 
 Record decisions when made. Do not backdate ADRs. If a decision changes, update its status and create a new ADR or superseding note rather than silently rewriting history.
 
@@ -21,3 +22,7 @@ The one-page design diagram shows how the six decisions fit together: the change
 ![Teras Hub network design: change path, network fabric, access rules, monitoring and security](../architecture/design-review/teras-hub-topology.png)
 
 The C2 topology on its own (links 1 to 6 and their subnets) is in [ADR-002](ADR-002.md).
+
+[ADR-007](ADR-007.md) records the curveball's lab-proven monitoring gap, tenant-specific
+HTTP identity/freshness decision and the fail-closed repair boundary without
+rewriting ADR-001–006.

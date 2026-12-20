@@ -175,6 +175,13 @@ class Observer:
             if self.guarded and not raw["admission_enabled"]:
                 self.history.reset()
                 return self.record("recovery_disabled", current)
+            if self.guarded:
+                monitoring = raw.get("monitoring")
+                research = monitoring.get("research") if type(monitoring) is dict else None
+                if (type(research) is not dict or research.get("status") != "fresh"
+                        or research.get("health") != "up"):
+                    self.history.reset()
+                    return self.record("research_service_not_healthy", current)
             report = self.read_history()
             if type(report) is not dict:
                 raise HistoryError("invalid_history")

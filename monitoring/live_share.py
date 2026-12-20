@@ -6,6 +6,8 @@ from contextlib import contextmanager
 READER_GID = 65534
 SESSION_FILE = "session.json"
 STATUS_FILE = "status.json"
+RESEARCH_SESSION_FILE = "research-session.json"
+RESEARCH_STATUS_FILE = "research-status.json"
 LOCK_FILE = ".writer"
 
 
@@ -16,7 +18,7 @@ def snapshot_share(directory):
 
     if not directory.is_absolute() or directory.is_symlink() or not directory.is_dir():
         raise ValueError("monitor share must be a dedicated, existing absolute directory")
-    allowed = {SESSION_FILE, STATUS_FILE, LOCK_FILE}
+    allowed = {SESSION_FILE, STATUS_FILE, RESEARCH_SESSION_FILE, RESEARCH_STATUS_FILE, LOCK_FILE}
     if any(entry.name not in allowed and not entry.name.startswith(".status-")
            for entry in directory.iterdir()):
         raise ValueError("monitor share contains unrelated files")
@@ -29,6 +31,8 @@ def snapshot_share(directory):
         # Clear the previous session before the new lab is built.
         (directory / SESSION_FILE).unlink(missing_ok=True)
         (directory / STATUS_FILE).unlink(missing_ok=True)
+        (directory / RESEARCH_SESSION_FILE).unlink(missing_ok=True)
+        (directory / RESEARCH_STATUS_FILE).unlink(missing_ok=True)
         for leftover in directory.glob(".status-*"):
             leftover.unlink()
         try:
@@ -36,5 +40,7 @@ def snapshot_share(directory):
         finally:
             (directory / SESSION_FILE).unlink(missing_ok=True)
             (directory / STATUS_FILE).unlink(missing_ok=True)
+            (directory / RESEARCH_SESSION_FILE).unlink(missing_ok=True)
+            (directory / RESEARCH_STATUS_FILE).unlink(missing_ok=True)
     finally:
         os.close(fd)

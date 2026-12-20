@@ -1,0 +1,69 @@
+{
+  "event": "baseline",
+  "revision": "not-recorded",
+  "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+  "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "managed_write_attempts": 125,
+  "requests": [
+    {
+      "source": "a1",
+      "tenant": "startup",
+      "destination": "a2",
+      "family": 4,
+      "port": 8080,
+      "started_unix_ns": 1797703795584092262,
+      "completed_unix_ns": 1797703795719842919,
+      "result": {
+        "outcome": "success",
+        "rtt_ms": null,
+        "identity": "a2",
+        "connected": true
+      }
+    },
+    {
+      "source": "a1",
+      "tenant": "startup",
+      "destination": "a2",
+      "family": 6,
+      "port": 8080,
+      "started_unix_ns": 1797703795586020406,
+      "completed_unix_ns": 1797703795714512380,
+      "result": {
+        "outcome": "success",
+        "rtt_ms": null,
+        "identity": "a2",
+        "connected": true
+      }
+    },
+    {
+      "source": "b1",
+      "tenant": "research",
+      "destination": "b2",
+      "family": 4,
+      "port": 8080,
+      "started_unix_ns": 1797703795587278153,
+      "completed_unix_ns": 1797703795718549390,
+      "result": {
+        "outcome": "success",
+        "rtt_ms": null,
+        "identity": "b2",
+        "connected": true
+      }
+    },
+    {
+      "source": "b1",
+      "tenant": "research",
+      "destination": "b2",
+      "family": 6,
+      "port": 8080,
+      "started_unix_ns": 1797703795588936714,
+      "completed_unix_ns": 1797703795714064391,
+      "result": {
+        "outcome": "success",
+        "rtt_ms": null,
+        "identity": "b2",
+        "connected": true
+      }
+    }
+  ]
+}

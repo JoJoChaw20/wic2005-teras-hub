@@ -6,7 +6,9 @@ Owner: Cheong Li Hua (23004903). Both adapters implement the A1 access-control e
 
 The image is `teras-c3:dev`, derived from `teras-c2:clean`: OVS 3.3.9, OpenFlow 1.3, FRR 8.4.4, Mininet 2.3.0 and nftables 1.0.9. **Both backends passed five paired rounds on Ubuntu kernel 6.8.0-155-generic**, with 2,684 independently validated packet cases. The C2 regression passed 812 checks. See [run 04 and the measured recommendation](../evidence/c3/run-04/README.md). OpenFlow remains the integration baseline. Windows/WSL2's kernel still lacks bridge-family nftables support; use the dedicated Ubuntu VM for both-backend runs.
 
-Use a compatible Linux VM/host to reproduce both-backend tests and measurements. Run the capability probe there first; a package installation is insufficient. Detailed results and remaining limitations belong in [C3 evidence](../evidence/c3/README.md). The [implementation plan](../docs/architecture/C3_IMPLEMENTATION_PLAN.md) records the original review and acceptance gates.
+The [current-source follow-up, run 05](../evidence/c3/run-05/README.md), also passed five alternating paired rounds on revision `c98938a`: 10 trials and 2,684 independently checked packet cases. It includes the current service-readiness code and reports fixed-schedule HTTP latency, ping RTT/loss, and rule-install/admission timings.
+
+Use a compatible Linux VM/host to reproduce both-backend tests and measurements. Run the capability probe there first; a package installation is insufficient. Detailed results and measurement scope are recorded in [C3 evidence](../evidence/c3/README.md). The [implementation plan](../docs/architecture/C3_IMPLEMENTATION_PLAN.md) records the original review and acceptance gates.
 
 ## Build and run from PowerShell
 
@@ -42,7 +44,7 @@ For an OpenFlow-only integration check on the current machine, add `--backend op
 python -B -m comparison.evidence "$out/data" --minimum-rounds 1 --allow-single-backend
 ```
 
-This diagnostic is explicitly not a completed traditional/programmatic comparison. An unavailable backend is a failure, never a skipped pass. Preserve each output directory and its exit status. Do not run other benchmarks concurrently with measured trials.
+This command exercises an OpenFlow-only integration diagnostic. Use the complete comparison command above for both backends. Every requested backend must complete for a comparison result to be accepted. Preserve each output directory and its exit status. Do not run other benchmarks concurrently with measured trials.
 
 ## How the implementation fits the ADRs
 
@@ -67,12 +69,12 @@ Transport rules remain stateless: reverse traffic matches ingress, endpoint addr
 
 ## Readback and evidence
 
-OpenFlow readback uses OVS's normalized `diff-flows` against the rendered file, checking cookies, matches, priorities and actions, plus bridge membership/fail mode and current ofports. nftables saves normalized kernel JSON after its checked transaction and detects later changes to ordered expressions, chain configuration or membership; handles/counters are excluded from comparisons. Independent live packet validation of both backends passed on Ubuntu in run 04. The exported semantic mapping is supplied only after successful verification, not accepted as proof merely because it was intended.
+OpenFlow readback uses OVS's normalized `diff-flows` against the rendered file, checking cookies, matches, priorities and actions, plus bridge membership/fail mode and current ofports. nftables saves normalized kernel JSON after its checked transaction and detects later changes to ordered expressions, chain configuration or membership; handles/counters are excluded from comparisons. Independent live packet validation of both backends passed on Ubuntu in run 04. The adapters export semantic mappings only after successful readback and verification.
 
 Each live trial calibrates persistent A2/B2 services and both 8080/8081 listeners before filtering in a separate unrestricted lab. Filtered trials exercise cold ARP/ND, overlapping A/B identities, same-tenant pings, MTU, crafted TCP/UDP/ARP/ND, spoofed endpoints, wrong ingress, tags, fragments, and cross-tenant/BMS non-delivery. Seven endpoint captures contain unique markers with positive controls. Raw policy counters must record drops. The offline checker independently parses PCAP records and rejects incomplete captures, missing controls or mismatched counts.
 
-Timing separates installation/readback, admission to first usable service, and steady HTTP request samples. HTTP wall timings include curl and namespace-command overhead; curl time_total is recorded separately. Fault timings are software observations. Full paired measurement and the measured recommendation are complete in run 04. Live C4/C5/C6 integration remains pending.
+Timing separates installation/readback, admission to first usable service, and steady HTTP request samples. HTTP wall timings include curl and namespace-command overhead; curl time_total is recorded separately. Fault timings are software observations. Full paired measurement and the measured recommendation are complete in run 04, with current-source revalidation in run 05. Managed C4/C5/C6 integration is recorded in the [Phase 5 acceptance](../evidence/integration/phase5-run-01/acceptance.md) and [Curveball acceptance](../evidence/integration/readback-retry-run-03/README.md).
 
-Measurement suite 2 makes the controls explicit: fixed endpoint MACs (only in C3/calibration labs), fixed TCP source ports, `--warmup 5` requests per family, and `--interval 0.25` seconds between the scheduled starts of `--samples` requests. Each family gets the same `samples * interval` request window in both variants. Late or overrun workloads fail instead of being silently compared. Preserve `measurements.json` even for a failed trial. The manifest records cgroup CPU/memory/cpuset limits; avoid concurrent workloads when comparing performance.
+Measurement suite 2 makes the controls explicit: fixed endpoint MACs (only in C3/calibration labs), fixed TCP source ports, `--warmup 5` requests per family, and `--interval 0.25` seconds between the scheduled starts of `--samples` requests. Each family gets the same `samples * interval` request window in both variants. Only in-window workloads enter the comparison, and `measurements.json` is preserved for every trial. The manifest records cgroup CPU/memory/cpuset limits; avoid concurrent workloads when comparing performance.
 
 The summary includes compilation, policy-stage setup, rendering, policy installation/readback, preparation, admission-to-service, request wall time, curl `time_total`, ping RTT and packet loss. Raw observations and start-time deviations are retained. Suite 1's old install timer included stage construction, so its numbers are not directly interchangeable with suite 2's separated fields. Descriptive spread is not a claim of statistical significance or hardware speed.

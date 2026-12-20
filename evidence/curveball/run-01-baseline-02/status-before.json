@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "status": "starting",
+  "reason": null,
+  "lab_generation": "8c1e0f228d7d49209b4d457deac88858",
+  "worker_generation": "265c9c378da04ac49cbaf8e9b29694f6",
+  "worker_pid": 927,
+  "listener_pids": [
+    919,
+    920,
+    921,
+    922,
+    923,
+    924,
+    925,
+    926
+  ],
+  "worker_returncode": null,
+  "listener_returncodes": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "cleanup_failed": false,
+  "namespace_pids": {
+    "a1": 26,
+    "a2": 35,
+    "b1": 29,
+    "b2": 38
+  },
+  "last_sequence": 0,
+  "expires_monotonic_ns": 4848470222068,
+  "observations": [],
+  "history": {
+    "valid": false,
+    "capacity": 96,
+    "first_sequence": null,
+    "evicted_through_sequence": 0,
+    "entries": []
+  }
+}

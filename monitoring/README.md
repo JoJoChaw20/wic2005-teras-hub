@@ -84,6 +84,45 @@ After C2 confirms the topology, configure the live probes.
 
 The exporter and dashboard operate independently of C4. The [recovery implementation](../recovery/README.md) covers the simulator. Live recovery depends on the C4 read, check, plan, apply and verify contract so probe failures can be checked against live policy state before approved changes.
 
+## Live tenant service monitoring
+
+The live C4 monitor retains the original A1 → A2 startup stream and runs a
+separate IPv4/IPv6 B1 → B2 HTTP worker for the research tenant. Each research
+observation must receive HTTP 200 and the expected B2 identity. Producer
+generation, sequence, completion time, TCP handshake and observation age are
+validated independently of Prometheus scrape and Grafana refresh times.
+
+The dashboard reports **Up** only with fresh expected-identity evidence,
+**Down** for a fresh HTTP failure or identity mismatch, and **Unknown** for
+missing, stale, invalid or unavailable evidence. The 20-second observation
+expiry and separate tenant labels prevent a fresh A1 → A2 success from being
+treated as research health. The guarded C4 repair additionally requires both
+research families to be fresh and Up; otherwise it refuses the operation
+before a managed write.
+
+For deployment, follow the dedicated-volume and credential steps in the
+[Phase 4 runbook](../recovery/PHASE_4_RUNBOOK.md), start C4 with both
+`--monitor` and `--monitor-share /monitor`, then set `C5_LIVE_VOLUME` to that existing volume
+and `C5_GRAFANA_PASSWORD_FILE` to the generated secret file. Run
+`pwsh -NoProfile -File scripts/deploy-curveball.ps1` from the repository root.
+The deployment builds the exporter, starts the existing Prometheus/Grafana
+stack, validates the Prometheus rules and confirms authenticated dashboard
+provisioning. It does not enable automatic recovery; C4's guarded mode remains
+an explicit separate opt-in.
+
+The isolated regression command is
+`pwsh -NoProfile -File monitoring/tests/check-live-stack.ps1`. It uses a
+disposable synthetic snapshot publisher to prove Up, Down and stale Unknown
+dashboard and alert states; it does not replace the live C4 combined-fault
+acceptance or serve as evidence of actual tenant traffic.
+
+The integrated real-observation acceptance evidence is in
+[`run-11-live-grafana`](../evidence/curveball/run-11-live-grafana/README.md).
+It verifies both research address families through the deployed exporter and
+Prometheus data source, confirms Down/Unknown alert state, and records the
+observation and alert timing separately. The test uses an isolated C4 lab and
+leaves automatic recovery disabled.
+
 ## Tests
 
 Use Python 3.12 or later. Install the dependencies from the repository root.

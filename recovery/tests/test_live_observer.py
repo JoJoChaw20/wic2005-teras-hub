@@ -92,6 +92,34 @@ class LiveObserverTests(unittest.TestCase):
                          ("healthy", 12, 2))
         self.assertEqual(record["observed_fingerprint"], OBSERVED)
 
+    def test_guarded_recovery_refuses_down_or_unknown_research_evidence(self):
+        for status, health in (("fresh", "down"), ("fresh", "unknown"), ("unavailable", "unknown")):
+            with self.subTest(status=status, health=health):
+                raw = self.readback() | {
+                    "admission_enabled": True,
+                    "monitoring": {"research": {"status": status, "health": health}},
+                }
+                read_history = Mock()
+                observer = Observer(self.settings, self.baseline, Mock(return_value=raw), read_history,
+                                    guarded=True)
+                now = self.mono + int(1.01 * NS)
+                with patch("recovery.live_observer.time.monotonic_ns", return_value=now):
+                    result = observer.decide()
+                self.assertEqual(result["reason"], "research_service_not_healthy")
+                read_history.assert_not_called()
+
+    def test_guarded_recovery_disabled_precedes_missing_research_observations(self):
+        raw = self.readback() | {
+            "admission_enabled": False,
+            "monitoring": {"research": {"status": "unavailable", "health": "unknown"}},
+        }
+        read_history = Mock()
+        observer = Observer(self.settings, self.baseline, Mock(return_value=raw), read_history, guarded=True)
+        with patch("recovery.live_observer.time.monotonic_ns", return_value=self.mono + int(1.01 * NS)):
+            result = observer.decide()
+        self.assertEqual(result["reason"], "recovery_disabled")
+        read_history.assert_not_called()
+
     def test_three_distinct_attested_failures_and_duplicate_poll(self):
         self.assertEqual(self.establish()["eligible_failures"], 1)
         self.assertEqual(self.decision(4.5)["eligible_failures"], 1)

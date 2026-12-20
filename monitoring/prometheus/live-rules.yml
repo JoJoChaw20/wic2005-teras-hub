@@ -13,3 +13,7 @@ groups:
         expr: (max(teras_live_collector_up{job="teras-live"}) or vector(0)) * (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_policy_denial{job="teras-live",port="8081"} == bool 0) or vector(0))
       - record: teras:live_identity_mismatch
         expr: (max(teras_live_collector_up{job="teras-live"}) or vector(0)) * (max(up{job="teras-live"}) or vector(0)) * (max(teras_live_endpoint_identity{job="teras-live"} == bool 0) or vector(0))
+      - record: teras:research_service_down
+        expr: (max(up{job="teras-live"}) or vector(0)) * (max(teras_research_service_health{job="teras-live",tenant="research"} == bool 0) or vector(0))
+      - record: teras:research_observations_unknown
+        expr: (max(up{job="teras-live"}) or vector(0)) * clamp_max((1 - (max(teras_research_collector_up{job="teras-live"} == bool 1) or vector(0))) + (max(teras_research_service_health{job="teras-live",tenant="research"} == bool -1) or vector(0)), 1)

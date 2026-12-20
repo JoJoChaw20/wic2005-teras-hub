@@ -1,0 +1,81 @@
+{
+  "intent_sha256": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+  "experiment": true,
+  "live_recovery": false,
+  "kernel": "6.8.0-155-generic",
+  "rounds": 5,
+  "samples": 10,
+  "backend": "both",
+  "faults": true,
+  "packet_suite": 2,
+  "measurement_suite": 2,
+  "warmup": 5,
+  "interval_seconds": 0.25,
+  "endpoint_macs": {
+    "a1": "02:00:00:03:00:01",
+    "a2": "02:00:00:03:00:02",
+    "b1": "02:00:00:03:00:03",
+    "b2": "02:00:00:03:00:04",
+    "cctv": "02:00:00:03:00:05",
+    "door": "02:00:00:03:00:06",
+    "sensor": "02:00:00:03:00:07"
+  },
+  "resources": {
+    "cpu.max": "max 100000",
+    "memory.max": "max",
+    "cpuset.cpus.effective": "0"
+  },
+  "passed": true,
+  "trials": [
+    {
+      "directory": "round-01-nftables",
+      "backend": "nftables",
+      "passed": true
+    },
+    {
+      "directory": "round-01-openflow",
+      "backend": "openflow",
+      "passed": true
+    },
+    {
+      "directory": "round-02-openflow",
+      "backend": "openflow",
+      "passed": true
+    },
+    {
+      "directory": "round-02-nftables",
+      "backend": "nftables",
+      "passed": true
+    },
+    {
+      "directory": "round-03-nftables",
+      "backend": "nftables",
+      "passed": true
+    },
+    {
+      "directory": "round-03-openflow",
+      "backend": "openflow",
+      "passed": true
+    },
+    {
+      "directory": "round-04-openflow",
+      "backend": "openflow",
+      "passed": true
+    },
+    {
+      "directory": "round-04-nftables",
+      "backend": "nftables",
+      "passed": true
+    },
+    {
+      "directory": "round-05-nftables",
+      "backend": "nftables",
+      "passed": true
+    },
+    {
+      "directory": "round-05-openflow",
+      "backend": "openflow",
+      "passed": true
+    }
+  ]
+}
