@@ -1,4 +1,4 @@
-# Curveball evidence
+# C7 curveball evidence (ADR-007)
 
 Use these runs for the accepted proof. They preserve the pre-fix comparison,
 post-fix Grafana observations and the guarded-repair decision.
