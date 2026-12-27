@@ -1,0 +1,7 @@
+{
+  "revision": "f8850f9df664d4beb11bcd51cb1f4348830ac547",
+  "lab_image": "teras-c3:dev",
+  "project": "teras-curveball-shots-ffd072a0",
+  "recovery_enabled": false,
+  "capture": "Edge headless via Playwright, 1920x1080 viewport, full page"
+}

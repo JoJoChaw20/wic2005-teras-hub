@@ -12,8 +12,11 @@ post-fix Grafana observations and the guarded-repair decision.
    writes, then made one verified repair after research recovered.
 3. [Live Grafana observations](run-11-live-grafana/README.md) — both research
    families transitioned Up → Down → Up; missing observations became Unknown.
-4. [Decision](../../docs/adr/ADR-007.md) ·
+4. [Grafana screenshots](run-13-screenshots/README.md): research Up, then Down
+   with its alert while the start-up panels stay green, then Up again, then Unknown
+   with its alert.
+5. [Decision](../../docs/adr/ADR-007.md) ·
    [Implementation and acceptance status](../../docs/curveball/PLAN.md).
 
-Accepted evidence: run 11 (live Grafana) and run 12 (automated, two passing
-runs). Earlier runs are retained as development history.
+Accepted evidence: run 11 (live Grafana), run 12 (automated, three passing
+runs) and run 13 (Grafana screenshots). Earlier runs are retained as development history.

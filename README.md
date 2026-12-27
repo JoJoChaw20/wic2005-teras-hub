@@ -69,7 +69,9 @@ Alerts go to a local receiver. [recovery/](recovery/) repairs exactly one fault:
 
 Live tests showed that unauthorized and spoofed requests were rejected with no writes. All seven tenant namespaces were refused access to the management service, and no credential appeared in any log.
 
-**C7 · Curveball (Week 10).** Research users lost service while the dashboard stayed green, because monitoring only measured the start-up tenant. The fix adds research HTTP probes that require the B2 identity, with freshness checks and separate Up, Down and Unknown states. It adds alerts for Down and for missing evidence. C4 refuses any automatic repair while research health is not Up. A recurrence check in the pipeline refuses to start monitoring if any tenant is left unprobed or a probe points at the wrong tenant. See [ADR-007](docs/adr/ADR-007.md) and the [curveball evidence](evidence/curveball/README.md).
+**C7 · Curveball (Week 10).** Research users lost service while the dashboard stayed green, because monitoring only measured the start-up tenant. The fix adds research HTTP probes that require the B2 identity, with freshness checks and separate Up, Down and Unknown states. It adds alerts for Down and for missing evidence. C4 refuses any automatic repair while research health is not Up. A recurrence check in the pipeline refuses to start monitoring if any tenant is left unprobed or a probe points at the wrong tenant. See [ADR-007](docs/adr/ADR-007.md), the [curveball evidence](evidence/curveball/README.md) and the [Grafana screenshots](evidence/curveball/run-13-screenshots/README.md).
+
+![Research Down while the start-up panels stay green](evidence/curveball/run-13-screenshots/02-b2-fault-down-dashboard.png)
 
 ## Design decisions
 

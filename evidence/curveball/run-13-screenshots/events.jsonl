@@ -1,0 +1,15 @@
+{"timestamp_utc":"2026-12-27T17:51:31.2388023+00:00","stage":"lab_ready"}
+{"timestamp_utc":"2026-12-27T17:52:03.2828375+00:00","stage":"state_Up"}
+{"timestamp_utc":"2026-12-27T17:52:45.1254289+00:00","stage":"screenshot","name":"01-healthy-up"}
+{"timestamp_utc":"2026-12-27T17:52:45.6807298+00:00","stage":"fault_injected","table":"teras_cb_ffd072a0","port":8080}
+{"timestamp_utc":"2026-12-27T17:52:53.8614627+00:00","stage":"state_Down"}
+{"timestamp_utc":"2026-12-27T17:53:40.4800719+00:00","stage":"alert_active","alert":"Research service down"}
+{"timestamp_utc":"2026-12-27T17:53:58.9205773+00:00","stage":"screenshot","name":"02-b2-fault-down"}
+{"timestamp_utc":"2026-12-27T17:53:59.0538559+00:00","stage":"fault_removed"}
+{"timestamp_utc":"2026-12-27T17:54:03.1749142+00:00","stage":"state_Up"}
+{"timestamp_utc":"2026-12-27T17:54:29.2867606+00:00","stage":"screenshot","name":"03-restored-up"}
+{"timestamp_utc":"2026-12-27T17:54:29.4962102+00:00","stage":"research_worker_stopped"}
+{"timestamp_utc":"2026-12-27T17:54:33.5772085+00:00","stage":"state_Unknown"}
+{"timestamp_utc":"2026-12-27T17:55:18.0459356+00:00","stage":"alert_active","alert":"Research observations unknown or stale"}
+{"timestamp_utc":"2026-12-27T17:55:35.3380654+00:00","stage":"screenshot","name":"04-worker-stopped-unknown"}
+{"timestamp_utc":"2026-12-27T17:55:35.3398094+00:00","stage":"capture_complete"}
