@@ -85,9 +85,9 @@ curl -i -H 'Content-Type: application/json' -d '{"status":"firing"}' http://127.
 
 The receiver accepts Grafana-style `firing` and `resolved` status payloads and appends an alert to the local log. It binds to loopback for the standalone demonstration. Engine-generated alerts are logged directly, even when the webhook receiver is absent. Phase 5 verified provisioned Grafana alert rules and a synthetic resolved notification through the live local receiver. The receiver is notification-only. [Phase 5 monitoring evidence](../evidence/integration/phase5-run-01/grafana.txt)
 
-## Live integration
+## Phase 2 integration requirements
 
-The checkout contains C4's intent validator. [C4's README](../automation/README.md) describes the planned change service. The engine rejects live operation at construction.
+**Status:** these requirements were open when Phase 2 was written. [Phase 4 guarded recovery](PHASE_4.md) implemented them for the single approved rule-10 repair in the dedicated lab. Phase 5 rechecked two committed recovery runs: each made one restoration write and passed 17 checks before and 17 after. [Phase 5 acceptance](../evidence/integration/phase5-run-01/acceptance.md) The Phase 2 simulator engine described above still rejects live operation at construction.
 
 - **C2 and monitoring.** Confirm the A1 network namespace and probe identity, A2 IPv4 address, approved scrape path and clocks. Establish complete probe history and independently verify A1-to-A2 TCP 8080 and 8081 behavior and tenant isolation.
 - **C4.** Agree on the verified read, check, plan, apply and verify contract. Supply ordered policy readback, observed revision and approved intent identity, along with operation-correlated, individually timestamped evidence. Under its writer lock, C4 must atomically enforce maintenance and experiment admission, revision and intent checks, and single-use approval. It must honor deadlines and provide a way to reconcile a lost acknowledgement against authoritative operation and device state. These guarantees remain unimplemented for live operation. A local recheck leaves a race before a remote write.
