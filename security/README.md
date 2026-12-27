@@ -70,14 +70,14 @@ On the management host, check `ss -ltn 'sport = :8766'` on Linux or `Get-NetTCPC
 
 The local audit log records UTC timestamps and fixed event names for startup and shutdown, authentication, requests rejected by the allowlists, validation and unavailable C4 work. It excludes HTTP request text, headers, request bodies, C1 diagnostics and raw exceptions. Log storage depends on host permissions and available disk. It provides no tamper protection or centralized retention. Incoming operations fail closed if the service cannot record their audit events.
 
-| Threat | Impact | Implemented control | Tested evidence | Pending integration or residual risk |
+| Threat | Impact | Implemented control | Tested evidence | Residual risk |
 |---|---|---|---|---|
 | Missing or stolen token | High, unauthorized management | Required bearer header, generated token and constant-time comparison | Missing, incorrect, duplicate, query-only and valid authentication tests | A stolen valid token can be reused wherever the listener is reachable. Rotate by restarting with a new token. |
-| Unauthorized device | High, access outside approved scope | Fixed allowlist from declared device IDs | Unknown device refusal and allowlist-to-intent comparison | C4 must enforce device scope independently when it gains a write path. |
+| Unauthorized device | High, access outside approved scope | Fixed allowlist from declared device IDs | Unknown device refusal and allowlist-to-intent comparison | C4 also limits writes to resources declared in the validated intent. |
 | Unauthorized operation | High, unapproved changes | Validation-only dispatch on C6. Separate operator and C5 roles on C4 | Unknown operation and role or origin refusal without managed writes | Rotate compromised credentials and keep management loopback-only. |
 | Arbitrary command execution | High, host compromise | Exact request fields, immutable intent catalog and fixed C1 adapter | Command and executable fields refused. Real integration observes only the existing fixed C1 helper. | Python, the C1 toolchain and the checkout are trusted. |
-| Tenant access to management | High, unauthorized administration | Explicit loopback listeners, with SSH forwarding documented for remote use | IPv4 and IPv6 listener tests, wildcard refusal and Phase 5 tenant-loopback refusals | Live SSH deployment remains unverified. |
-| Invalid intent | High, misconfiguration | Existing C1 schema and semantic checks through a private snapshot | Real baseline acceptance and invalid fixture rejection, path and symlink rejection | Future C4 apply must be bound to the exact validated intent. |
+| Tenant access to management | High, unauthorized administration | Explicit loopback listeners, with SSH forwarding documented for remote use | IPv4 and IPv6 listener tests, wildcard refusal and Phase 5 tenant-loopback refusals | Remote SSH access is documented; the lab itself uses loopback-only management. |
+| Invalid intent | High, misconfiguration | Existing C1 schema and semantic checks through a private snapshot | Real baseline acceptance and invalid fixture rejection, path and symlink rejection | C4 binds every plan and apply to the exact validated intent fingerprint. |
 | Secret leakage | High, credential compromise | Environment token, fixed replies and structured event-only audit | Dummy token and raw exception redaction, placeholder check | Protect shell sessions, secret storage and the trusted host. |
 | Fake VXLAN traffic and tenant-to-BMS access | High, isolation bypass or building-system access | C2 port and VNI isolation plus the A1 policy stage | Archived topology and packet coverage, plus scoped Phase 5 identity and BMS route checks | A1 filtering and scoped recovery controls cover specific paths. |
 

@@ -15,12 +15,12 @@ The integrated implementation is accepted at `2ac09f21f264ffdda81134bc50c8509156
 
 ## Submission items for the group to confirm
 
-The official assignment brief and marking rubric were unavailable in the tracked repository and supplied attachments reviewed for Phase 6. Confirm the official deadline, submission channel and files, naming rules, report template and page limit, presentation or recording format and duration, participation requirements, and any curveball, individual reflection, peer rating or AI declaration requirements. The checklist below is a planning aid.
+The [mini-project brief](https://firdaussahran.github.io/wic2005/mini-project/) sets the deliverables: the repository link, a report of at most 8 pages, a recorded presentation of at most 10 minutes with a live demo, and each member's reflection and peer rating. Everything is submitted on Spectrum by Friday 1 January 2027.
 
 - Review and assemble the group report using the report-ready Markdown. Review final figures, authorship and citations, then export the required submission format.
 - Agree on the presentation format, speaker allocation, evidence selections and backup plan. Existing accepted manual evidence supports the live demo fallback.
 - Confirm repository visibility and any lecturer access requirements. The team owns the merge, final review and submission.
-- Each team member supplies any required individual reflection, peer ratings and declaration. Confirm any lecturer-issued curveball separately.
+- Each team member supplies any required individual reflection, peer ratings and declaration.
 
 ## AI assistance record for owner review
 
