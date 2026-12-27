@@ -1,0 +1,11 @@
+{"timestamp_utc":"2026-12-27T17:09:58.1415414+00:00","stage":"lab_ready","image":"teras-c3:dev","recovery_enabled":false,"image_id":"sha256:c168a1e74ee3a7530b3c71d89b8e52ca1ecb40f1fe5bb1d8e64b96b633adb359"}
+{"timestamp_utc":"2026-12-27T17:10:21.4265258+00:00","stage":"healthy_observed","timeout_seconds":150,"state":"Up","ipv4_ipv6":"both"}
+{"timestamp_utc":"2026-12-27T17:10:22.1425326+00:00","stage":"fault_injected","b2_namespace_pid":46,"table":"teras_cb_19ace7d9","port":8080,"protocol":"tcp"}
+{"timestamp_utc":"2026-12-27T17:10:32.4150455+00:00","stage":"outage_observed","timeout_seconds":150,"state":"Down","ipv4_ipv6":"both"}
+{"timestamp_utc":"2026-12-27T17:11:08.9029608+00:00","stage":"outage_alert_observed","alert":"Research service down"}
+{"timestamp_utc":"2026-12-27T17:11:09.0677314+00:00","stage":"fault_removed","b2_namespace_pid":46,"table":"teras_cb_19ace7d9"}
+{"timestamp_utc":"2026-12-27T17:11:13.2006460+00:00","stage":"restored_observed","timeout_seconds":150,"state":"Up","ipv4_ipv6":"both"}
+{"timestamp_utc":"2026-12-27T17:11:13.4841026+00:00","stage":"research_worker_stopped","worker_pid":982}
+{"timestamp_utc":"2026-12-27T17:11:17.6735327+00:00","stage":"missing_observations_observed","timeout_seconds":150,"state":"Unknown","ipv4_ipv6":"both"}
+{"timestamp_utc":"2026-12-27T17:11:58.1334000+00:00","stage":"missing_observations_alert_observed","alert":"Research observations unknown or stale"}
+{"timestamp_utc":"2026-12-27T17:11:58.1346780+00:00","stage":"acceptance_passed","checks":["Up_ipv4_ipv6_identity","Down_ipv4_ipv6","Down_alert","Up_after_fault_removal","Unknown_ipv4_ipv6_stale","Unknown_alert"]}

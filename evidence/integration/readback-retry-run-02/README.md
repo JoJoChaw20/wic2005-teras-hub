@@ -3,7 +3,7 @@
 Recorded 2026-12-20 from revision `0d6cb08002c689faa0a7cab2446a847870a2f2ef`
 using `teras-c3:dev` image ID
 `sha256:13e3e90c39b80eecb88c49eff58cfd6642b3efaf1e34110a482109baa0d85a79`.
-The run used the maintained [acceptance runner](../../../../tests/phase4_live_acceptance.py)
+The run used the maintained [acceptance runner](../../../tests/phase4_live_acceptance.py)
 and the uncommitted retry implementation described by its provenance.
 
 ## Results

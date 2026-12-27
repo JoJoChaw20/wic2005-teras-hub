@@ -1,6 +1,6 @@
 # Automated C4-to-Grafana acceptance (run 12)
 
-**Result:** Pass, twice (`attempt-01` and `attempt-02`).
+**Result:** Pass, three times (`attempt-01`, `attempt-02` and `attempt-03`).
 
 Run the combined acceptance from the repository root with:
 
@@ -21,6 +21,9 @@ No password value is stored in this evidence.
 - A second run of the corrected runner is in [`attempt-02`](attempt-02/). It
   finished at `2026-12-20T03:50:46.5232721Z` with result **PASS** and no
   cleanup errors.
+- A third run on revision `91a6cc7` (final `main`, including the C4 service
+  inventory check) is in [`attempt-03`](attempt-03/). It finished at
+  `2026-12-27T17:12:17.7029384Z` with result **PASS** and no cleanup errors.
 
 ## Successful attempt results
 
@@ -42,6 +45,15 @@ After stopping only the research worker, they became Unknown at
 `2026-12-20T03:49:42.2532595Z`; the Unknown alert was active at
 `2026-12-20T03:50:28.9034804Z`. Cleanup completed with no resources remaining.
 
+The third successful run observed both families Down at
+`2026-12-27T17:10:32.4150455Z`, 10.3 seconds after fault injection. Its Down
+alert was active at `2026-12-27T17:11:08.9029608Z`, 46.8 seconds after
+injection. Both families returned Up at `2026-12-27T17:11:13.2006460Z`, 4.1
+seconds after the fault was removed. After stopping only the research worker,
+they became Unknown at `2026-12-27T17:11:17.6735327Z`; the Unknown alert was
+active at `2026-12-27T17:11:58.1334000Z`, 44.6 seconds after the worker
+stopped. Cleanup completed with no resources remaining.
+
 The timestamps for service-state detection and alert observation are separate.
 The alert observation time is when the alert API reported an active alert; it
 is not a notification-delivery measurement.
@@ -60,6 +72,7 @@ is not a notification-delivery measurement.
 - `attempt-02/provenance.json`, `events.jsonl`, `queries.jsonl`,
   `fault-table.txt`, `result.json` and `runner.log`: second successful run
   measurements and cleanup output.
+- `attempt-03/`: the same file set as `attempt-01` for the third run.
 
-The two successful full runs demonstrate repeatability in the isolated lab
+The three successful full runs demonstrate repeatability in the isolated lab
 configuration.
