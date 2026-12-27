@@ -65,6 +65,9 @@ def yang_check(data, *, timeout=None):
             cmd += ["-p", str(p)]
     try:
         p = subprocess.run(cmd + [str(MODULE), f.name], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # A slow check is a failed check: report it, never an unhandled exception.
+        return False, f"yanglint did not finish within {timeout} s"
     finally:
         pathlib.Path(f.name).unlink()
     lines = [line for line in (p.stdout + p.stderr).splitlines() if not line.startswith("YANGLINT[E]")]

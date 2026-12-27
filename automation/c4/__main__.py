@@ -99,6 +99,13 @@ def serve(args, parser):
         extra[name] = Path(path).resolve()
     if args.monitor and (not args.build or "baseline" in extra or args.inject_failure):
         parser.error("--monitor requires --build with the built-in baseline and no test fault")
+    if args.monitor:
+        # ADR-007: refuse to monitor if any probe would measure a service other than
+        # the one the validated intent describes (tenant, hosts, addresses, identity).
+        from automation.service_inventory import check_file
+        ok, problems = check_file(CATALOG["baseline"])
+        if not ok:
+            parser.error("monitoring probes do not match the intent: " + "; ".join(problems))
     if args.guarded_recovery_modes is not None and (not args.monitor or not args.recovery_token_file):
         parser.error("--guarded-recovery-modes requires monitored baseline and a recovery credential")
     share = nullcontext()
