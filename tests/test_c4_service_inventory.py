@@ -67,6 +67,25 @@ class InventoryTests(unittest.TestCase):
         intent["attachments"] = [a for a in intent["attachments"] if a["id"] != "b2"]
         self.assertTrue(any("not an attachment" in p for p in self.problems(intent)))
 
+    def test_new_tenant_without_probe_is_caught(self):
+        # The curveball's real cause: a tenant nobody measured.
+        intent = copy.deepcopy(INTENT)
+        intent["tenants"].append({"id": "lab", "name": "New lab", "vlan": 40, "vni": 400,
+                                  "ipv4_subnet": "10.3.3.0/24", "ipv6_prefix": "fd00:4903:3::/64"})
+        self.assertIn("tenant 'lab' has no live service probe and no recorded exception",
+                      self.problems(intent))
+
+    def test_unprobed_tenant_needs_recorded_exception(self):
+        self.assertIn("bms", service_inventory.UNMONITORED)
+        problems = service_inventory.check(INTENT, self.probes, exceptions={})
+        self.assertIn("tenant 'bms' has no live service probe and no recorded exception", problems)
+
+    def test_stale_exceptions_are_caught(self):
+        problems = service_inventory.coverage(INTENT, self.probes,
+                                              exceptions={"bms": "x", "research": "x", "old": "x"})
+        self.assertIn("exception for 'research', which is now probed: remove the exception", problems)
+        self.assertIn("exception for 'old', which is not a tenant in the intent", problems)
+
     @unittest.skipUnless(shutil.which("yanglint"), "C1 validation needs yanglint")
     def test_check_file_validates_intent_first(self):
         ok, lines = service_inventory.check_file(ROOT / "intent/teras-hub.yaml")

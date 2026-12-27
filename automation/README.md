@@ -110,7 +110,13 @@ attachments of the probe's tenant, the probed address must be the destination's
 address in the intent, the address must be unique within that tenant, and the
 expected HTTP identity must be the destination host. Tenants share addresses
 (ADR-002), so a probe is identified by tenant, hosts and address together. Any
-mismatch refuses to start monitoring, before the lab is created. Check by hand:
+mismatch refuses to start monitoring, before the lab is created.
+
+It also enforces coverage: every tenant in the intent must have a live service
+probe or be listed in `UNMONITORED` with a reason. Today BMS is that exception
+(no defined BMS service to probe; its isolation is tested by the C3 packet matrix
+and C5 recovery controls). A new tenant without a probe, or an exception left
+behind after a probe is added, fails the check. Check by hand:
 
 ```sh
 python3 automation/service_inventory.py intent/teras-hub.yaml
@@ -124,7 +130,7 @@ dashboard measuring the wrong tenant's path.
 | File | Role |
 |---|---|
 | `validate.py` | Step 1 (C1): YANG + preflight + canonical fingerprint; a `yanglint` timeout is a clean failure |
-| `service_inventory.py` | ADR-007: every monitoring probe checked against the validated intent |
+| `service_inventory.py` | ADR-007: every monitoring probe checked against the validated intent; every tenant probed or a recorded exception |
 | `c4/model.py` | Intent → managed objects, ordering, delta |
 | `c4/driver.py` | Reads and writes through C2's scoped `lab.cmd/ovs/vty`; counts every write |
 | `c4/engine.py` | Plan, lock, fingerprints, apply, verify, rollback |
@@ -135,7 +141,7 @@ dashboard measuring the wrong tenant's path.
 | `c4/protected_recovery.py`, `c4/guarded_recovery.py` | C5's rule-10-only recovery path: admission, research-health and control checks, single guarded write |
 | `c4/recovery_store.py` | Durable request correlation for recovery operations |
 | `c4/demo.py` | Every ADR-004 check through the API, with evidence files |
-| `../tests/test_c4_*.py` | 60 tests on fake networks (CI: `c4-check`): engine 29, protected recovery 12, HTTP acceptance 8, service inventory 11 |
+| `../tests/test_c4_*.py` | 63 tests on fake networks (CI: `c4-check`): engine 29, protected recovery 12, HTTP acceptance 8, service inventory 14 |
 
 ## Limits
 
@@ -148,6 +154,8 @@ dashboard measuring the wrong tenant's path.
 - Rollback returns to the state the plan was made from, which can include earlier
   drift. This is deliberate: rollback undoes only C4's own writes. The next plan
   shows any remaining drift so it is repaired through the pipeline, not silently.
+- BMS has no live service probe (recorded exception). If CCTV or door access
+  stopped answering, the dashboard would not show it; only C3/C5 isolation checks cover BMS.
 - The service inventory checks the probe definitions against the intent; it does
   not deploy them. Probe code and the intent still change in separate files, and
   this check (run at `--monitor` start-up and in CI) is what keeps them aligned.

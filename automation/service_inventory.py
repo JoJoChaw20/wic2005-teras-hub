@@ -4,7 +4,8 @@ ADR-007 (C7) found the dashboard green because it measured the wrong tenant's pa
 The probe definitions live in the monitoring code; this check ties them back to the
 C1 intent so a probe can never silently point at the wrong tenant, host or address.
 Tenants share addresses (ADR-002), so a probe is identified by tenant + source +
-destination + address together, never by IP alone.
+destination + address together, never by IP alone. It also requires every tenant to
+be probed or listed in UNMONITORED with a reason, so no tenant is silently unmeasured.
 
 Run: python3 automation/service_inventory.py [intent.yaml]
 """
@@ -22,6 +23,13 @@ if str(ROOT) not in sys.path:
 # The research stream accepts only body "b2" as success (monitoring/research_history.py).
 RESEARCH_IDENTITY = "b2"
 
+# Coverage rule (ADR-007 lesson: an unmeasured service looks healthy). Every tenant
+# in the intent needs a live service probe, or an entry here with the reason it has none.
+UNMONITORED = {
+    "bms": "no defined BMS service to probe yet; BMS isolation is tested by the C3 packet "
+           "matrix and C5 recovery controls; live BMS monitoring is accepted future work",
+}
+
 
 def monitored_probes():
     """Every probe the C5/C7 workers run, with the HTTP identity each one expects."""
@@ -37,8 +45,25 @@ def monitored_probes():
     return probes
 
 
-def check(intent, probes):
-    """Problems found (empty list = every probe matches the intent)."""
+def coverage(intent, probes, exceptions=None):
+    """Problems if a tenant is neither probed nor a recorded exception, or an exception is stale."""
+    exceptions = UNMONITORED if exceptions is None else exceptions
+    tenants = [t["id"] for t in intent["tenants"]]
+    probed = {p["tenant"] for p in probes if p.get("port") is not None}
+    problems = []
+    for tenant in tenants:
+        if tenant not in probed and tenant not in exceptions:
+            problems.append(f"tenant {tenant!r} has no live service probe and no recorded exception")
+    for tenant in exceptions:
+        if tenant not in tenants:
+            problems.append(f"exception for {tenant!r}, which is not a tenant in the intent")
+        elif tenant in probed:
+            problems.append(f"exception for {tenant!r}, which is now probed: remove the exception")
+    return problems
+
+
+def check(intent, probes, exceptions=None):
+    """Problems found (empty list = every probe matches the intent and every tenant is covered)."""
     hosts = {a["id"]: a for a in intent["attachments"]}
     tenants = {t["id"] for t in intent["tenants"]}
     problems = []
@@ -69,7 +94,7 @@ def check(intent, probes):
                             f"({', '.join(same)} also uses it)")
         if p["identity"] is not None and p["identity"] != dst["id"]:
             problems.append(f"{name}: expects HTTP identity {p['identity']!r} from {dst['id']}")
-    return problems
+    return problems + coverage(intent, probes, exceptions)
 
 
 def check_file(path):
@@ -87,8 +112,11 @@ def main(argv):
     ok, problems = check_file(path)
     for line in problems:
         print("MISMATCH", line)
+    for tenant, reason in sorted(UNMONITORED.items()):
+        print(f"NOT MONITORED {tenant}: {reason}")
     count = len(monitored_probes())
-    print(f"{'PASS' if ok else 'FAIL'} service inventory: {count} probes checked against {path.name}")
+    print(f"{'PASS' if ok else 'FAIL'} service inventory: {count} probes checked against {path.name}; "
+          f"every tenant probed or a recorded exception")
     return 0 if ok else 1
 
 
