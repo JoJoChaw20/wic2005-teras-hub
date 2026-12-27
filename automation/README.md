@@ -99,18 +99,49 @@ to show rollback. It is printed at start-up and shown in `GET /state`. The demo 
 uses a test-only delay on one apply so that a second, real apply arrives while the
 first holds the lock.
 
+## Monitoring and ADR-007 (C7)
+
+`serve --build --monitor` starts the C5/C7 probe workers inside the lab's
+namespaces after the baseline is built: A1 → A2 (start-up) and B1 → B2
+(research, HTTP 200 + identity `b2`). C4 stays the only network writer; the
+monitors only read. Before starting them, C4 checks every probe against the
+validated intent (`service_inventory.py`): source and destination must be
+attachments of the probe's tenant, the probed address must be the destination's
+address in the intent, the address must be unique within that tenant, and the
+expected HTTP identity must be the destination host. Tenants share addresses
+(ADR-002), so a probe is identified by tenant, hosts and address together. Any
+mismatch refuses to start monitoring, before the lab is created.
+
+It also enforces coverage: every tenant in the intent must have a live service
+probe or be listed in `UNMONITORED` with a reason. Today BMS is that exception
+(no defined BMS service to probe; its isolation is tested by the C3 packet matrix
+and C5 recovery controls). A new tenant without a probe, or an exception left
+behind after a probe is added, fails the check. Check by hand:
+
+```sh
+python3 automation/service_inventory.py intent/teras-hub.yaml
+```
+
+This is C4's recurrence check for the curveball: the original fault was a
+dashboard measuring the wrong tenant's path.
+
 ## Files
 
 | File | Role |
 |---|---|
-| `validate.py` | Step 1 (C1): YANG + preflight + canonical fingerprint |
+| `validate.py` | Step 1 (C1): YANG + preflight + canonical fingerprint; a `yanglint` timeout is a clean failure |
+| `service_inventory.py` | ADR-007: every monitoring probe checked against the validated intent; every tenant probed or a recorded exception |
 | `c4/model.py` | Intent → managed objects, ordering, delta |
 | `c4/driver.py` | Reads and writes through C2's scoped `lab.cmd/ovs/vty`; counts every write |
-| `c4/engine.py` | Plan, lock, fingerprints, apply, verify, rollback, C5 limits |
-| `c4/substrate.py` | Starts nodes, cables, endpoints and empty FRR/OVS daemons (C2 `Lab` subclass) |
-| `c4/service.py` | HTTP API with C6 token checks |
+| `c4/engine.py` | Plan, lock, fingerprints, apply, verify, rollback |
+| `c4/substrate.py` | Starts nodes, cables, endpoints and empty FRR/OVS daemons (C2 `Lab` subclass); bounded namespace commands |
+| `c4/service.py` | HTTP API; role taken from the credential (C6 token checks) |
+| `c4/auth.py` | Separate operator and C5 recovery credentials |
+| `c4/deadline.py` | One deadline for protected device work |
+| `c4/protected_recovery.py`, `c4/guarded_recovery.py` | C5's rule-10-only recovery path: admission, research-health and control checks, single guarded write |
+| `c4/recovery_store.py` | Durable request correlation for recovery operations |
 | `c4/demo.py` | Every ADR-004 check through the API, with evidence files |
-| `../tests/test_c4_engine.py` | 20 contract tests on an in-memory network (CI: `c4-check`) |
+| `../tests/test_c4_*.py` | 63 tests on fake networks (CI: `c4-check`): engine 29, protected recovery 12, HTTP acceptance 8, service inventory 14 |
 
 ## Limits
 
@@ -123,5 +154,10 @@ first holds the lock.
 - Rollback returns to the state the plan was made from, which can include earlier
   drift. This is deliberate: rollback undoes only C4's own writes. The next plan
   shows any remaining drift so it is repaired through the pipeline, not silently.
+- BMS has no live service probe (recorded exception). If CCTV or door access
+  stopped answering, the dashboard would not show it; only C3/C5 isolation checks cover BMS.
+- The service inventory checks the probe definitions against the intent; it does
+  not deploy them. Probe code and the intent still change in separate files, and
+  this check (run at `--monitor` start-up and in CI) is what keeps them aligned.
 - The demo's concurrency check slows the first apply's first write by 3 s (test hook)
   so the second apply reliably arrives while the lock is held.
