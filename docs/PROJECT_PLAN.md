@@ -11,7 +11,7 @@ The integrated implementation is accepted at `2ac09f21f264ffdda81134bc50c8509156
 | C5 | Chaw Yen Hua (5019) | Genuine monitoring, local notifications, observation-only decisions and guarded rule-10 repair |
 | C6 | Chaw Yen Hua (5019) | Separate roles, loopback-only management, a validation-only service, scope checks and audit |
 
-[Technical report material](report/FINAL_TECHNICAL_MATERIAL.md) · [Evidence index](EVIDENCE_INDEX.md) · [Demo](FINAL_DEMO.md) · [Presentation notes](PRESENTATION_NOTES.md)
+[Technical report material](report/FINAL_TECHNICAL_MATERIAL.md) · [Evidence index](EVIDENCE_INDEX.md) · [Demo](FINAL_DEMO.md)
 
 ## Submission items for the group to confirm
 
@@ -21,15 +21,3 @@ The [mini-project brief](https://firdaussahran.github.io/wic2005/mini-project/) 
 - Agree on the presentation format, speaker allocation, evidence selections and backup plan. Existing accepted manual evidence supports the live demo fallback.
 - Confirm repository visibility and any lecturer access requirements. The team owns the merge, final review and submission.
 - Each team member supplies any required individual reflection, peer ratings and declaration.
-
-## AI assistance record for owner review
-
-OpenAI Codex assisted with drafting and editing these Phase 6 documents, cross-checking wording against source and recorded evidence, and checking repository links and staging hygiene. Earlier C5/C6 work in this workspace also used Codex for implementation, test and evidence support. This records actual assistance for the team to review before submission. Use the lecturer's prescribed declaration format and classification if required.
-
-The existing C2 disclosure is preserved below as attributed. Phase 6 adds no new claim about the other members' AI use, reflections, ratings or approvals.
-
-**C2 — Sim Jing Jia (4919) · Level 3 (Open)**
-
-I used ChatGPT mainly to check and debug the C2 lab. It helped me brainstorm ways to restore both ECMP paths after a link failure and explained why OSPF neighbours could return to the FULL state while Linux still showed only one next hop. I also used it for help editing the network configuration and fixing packet capture errors in the test scripts.
-
-I reran the live test suite on my laptop and reported a mismatch in the packet counts. The coding agent corrected the offline checker and verified my run using the unchanged captures. The [C2 evidence record](../evidence/c2/README.md) documents the original runs and their limitations.

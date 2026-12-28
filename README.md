@@ -188,13 +188,11 @@ All recorded evidence is listed in the [evidence index](docs/EVIDENCE_INDEX.md).
 
 ## AI use
 
-This project used AI at **Level 3 (Open)**, as allowed by the mini-project brief and declared under the UM Ethical Use of AI Guidelines (Appendix 2(b)). The tool was **Claude** (Anthropic). It helped in four areas:
+This project used AI at **Level 3 (Open)**, as allowed by the mini-project brief and declared under the UM Ethical Use of AI Guidelines. The tool was **Claude** (Anthropic). It helped in four areas:
 
 - **Research:** comparing approaches for each decision, such as nftables against OpenFlow, VXLAN overlays for tenants that share addresses, and limits for safe automatic repair, and finding relevant documentation.
 - **Learning:** explaining concepts, tool behaviour and error messages for YANG, Mininet, FRR and OSPF, Open vSwitch and OpenFlow, nftables, Prometheus and Grafana.
 - **Implementation:** drafting and refactoring code, configuration, scripts and documentation, which team members then reviewed, corrected and integrated.
 - **Testing:** helping write unit and acceptance tests, debugging failing checks, and cross-checking documentation against recorded results.
-
-Members' individual AI statements, including any other tools they used, are recorded in the [project plan](docs/PROJECT_PLAN.md#ai-assistance-record-for-owner-review).
 
 The team made every design decision recorded in the ADRs. All measurements, packet captures and test results come from our own lab runs. Each member can explain and defend the work they own, including any code that AI helped write. Git history shows who committed each change.

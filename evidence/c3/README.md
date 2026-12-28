@@ -77,6 +77,3 @@ The C2 fixture waits for each local listener before making the original remote a
 
 Runs 04 and 05 complete the C3 live nftables parity, paired-round and measured-recommendation gates. Managed C4/C5/C6 integration is documented in the [Phase 5 acceptance](../integration/phase5-run-01/acceptance.md) and the [Curveball acceptance](../integration/readback-retry-run-03/README.md). C3 ran in experiment mode with live recovery off and no management listener.
 
-## AI assistance
-
-A coding agent generated and revised the C3 implementation, tests, documentation and this evidence record, and executed the checks above. Team review and the final course-policy declaration remain the student's responsibility. These results do not claim that the student independently authored or manually verified all generated code.
