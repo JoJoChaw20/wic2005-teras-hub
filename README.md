@@ -2,14 +2,14 @@
 
 Teras Hub is a programmable network for a co-working building in Cyberjaya. It carries three tenants: a software start-up, and a university research group that deliberately reuses the start-up's IPv4 and IPv6 addresses. The third is the building's own systems (BMS: CCTV, door access and sensors), which no tenant can reach. All network state comes from one validated intent file. A change service is the only writer, and it applies every change through check, plan, apply and verify. Live monitoring covers both service tenants, and one narrowly scoped automatic repair runs under strict safety limits.
 
-**Status:** all components are complete and verified. On 28 December 2026 the final `main` revision (`91a6cc7`) passed:
+**Status:** all components are complete and verified. On 28 December 2026 the code at `91a6cc7` passed the checks below. Later commits change documentation and evidence only. [Final verification evidence](evidence/final-2026-12-28/README.md)
 
 - all 253 Python unit tests;
 - strict YANG and intent validation;
 - the one-command network rebuild;
 - the automated curveball acceptance.
 
-GitHub Actions runs the C1, C3 and C4 checks on every push, and all pass.
+GitHub Actions runs the C1, C3 and C4 checks on every pull request and every push to `main`, and all pass.
 
 ## Team
 
@@ -69,7 +69,9 @@ Alerts go to a local receiver. [recovery/](recovery/) repairs exactly one fault:
 
 Live tests showed that unauthorized and spoofed requests were rejected with no writes. All seven tenant namespaces were refused access to the management service, and no credential appeared in any log.
 
-**C7 · Curveball (Week 10).** Research users lost service while the dashboard stayed green, because monitoring only measured the start-up tenant. The fix adds research HTTP probes that require the B2 identity, with freshness checks and separate Up, Down and Unknown states. It adds alerts for Down and for missing evidence. C4 refuses any automatic repair while research health is not Up. A recurrence check in the pipeline refuses to start monitoring if any tenant is left unprobed or a probe points at the wrong tenant. See [ADR-007](docs/adr/ADR-007.md) and the [curveball evidence](evidence/curveball/README.md).
+**C7 · Curveball (Week 10).** Research users lost service while the dashboard stayed green, because monitoring only measured the start-up tenant. The fix adds research HTTP probes that require the B2 identity, with freshness checks and separate Up, Down and Unknown states. It adds alerts for Down and for missing evidence. C4 refuses any automatic repair while research health is not Up. A recurrence check in the pipeline refuses to start monitoring if any tenant is left unprobed or a probe points at the wrong tenant. See [ADR-007](docs/adr/ADR-007.md), the [curveball evidence](evidence/curveball/README.md) and the [Grafana screenshots](evidence/curveball/run-13-screenshots/README.md).
+
+![Research Down while the start-up panels stay green](evidence/curveball/run-13-screenshots/02-b2-fault-down-dashboard.png)
 
 ## Design decisions
 
@@ -88,6 +90,8 @@ Each ADR records what was decided and why it matters, at least two real options,
 ## Run the project
 
 **Requirements:** Docker Desktop in Linux-container mode (or Docker Engine on Ubuntu) and PowerShell 7 (`pwsh`). Run every command from the repository root. The lab runs in privileged containers with `--network none` and never changes the host network. On Ubuntu, add your user to the `docker` group, then run the same commands with `pwsh -NoProfile -File <script>`.
+
+**No password or token is needed.** The repository contains no credentials. Each script generates its own random credentials when it starts. It keeps them in a private temporary file readable only by your user and deletes them during cleanup.
 
 ### 1. Rebuild the whole network from the repository
 
@@ -157,7 +161,7 @@ This command removes approved rule 10 once and checks that C5 restores it throug
 
 ### 8. Live dashboard demonstration
 
-[docs/FINAL_DEMO.md](docs/FINAL_DEMO.md) walks through the live demo step by step. It starts the lab and Grafana dashboard at `http://127.0.0.1:3300` (user `teras-admin`, generated password file). It then enables guarded recovery, injects the rule-10 fault, shows the verified repair and cleans up. The monitoring and recovery runbooks are [Phase 3](recovery/PHASE_3_RUNBOOK.md) and [Phase 4](recovery/PHASE_4_RUNBOOK.md).
+[docs/FINAL_DEMO.md](docs/FINAL_DEMO.md) walks through the live demo step by step. It starts the lab and Grafana dashboard at `http://127.0.0.1:3300`. Sign in as `teras-admin` with the password the runbook generates; `Get-Content $env:C5_GRAFANA_PASSWORD_FILE` prints it in the same PowerShell session. It then enables guarded recovery, injects the rule-10 fault, shows the verified repair and cleans up. The monitoring and recovery runbooks are [Phase 3](recovery/PHASE_3_RUNBOOK.md) and [Phase 4](recovery/PHASE_4_RUNBOOK.md).
 
 ## Verified results
 
@@ -167,11 +171,11 @@ This command removes approved rule 10 once and checks that C5 restores it throug
 | C1 suite | 1 valid intent accepted, 37 invalid rejected, 4 fingerprint checks passed |
 | Unit tests | 253 passed: 90 C2/C3/C4, 72 recovery, 22 security, 69 monitoring |
 | Prometheus configuration and rule tests (`promtool`) | Pass, 8 rules |
-| One-command rebuild | 85 changes, 125 writes, second plan empty |
+| One-command rebuild | 85 changes, 125 writes, second plan empty ([evidence](evidence/final-2026-12-28/README.md)) |
 | C3 comparison | 10 trials and 2,684 packet cases passed on both backends ([run 05](evidence/c3/run-05/README.md)) |
 | Curveball acceptance | Down detected 10.3 s after the fault, alert 46.8 s; Up, Down, Unknown and both alerts confirmed ([attempt 03](evidence/curveball/run-12-automated/README.md)) |
-| Guarded recovery check | Rule 10 restored with exactly 1 write, status `verified`, 17 checks passed before and 17 after; refused after monitoring-worker failure |
-| Integrated C1–C6 acceptance | All components passed in the live lab ([Phase 5 matrix](evidence/integration/phase5-run-01/acceptance.md)) |
+| Guarded recovery check | Rule 10 restored with exactly 1 write, status `verified`, 17 checks passed before and 17 after; refused after monitoring-worker failure ([evidence](evidence/final-2026-12-28/README.md)) |
+| Integrated C1–C6 acceptance | Every live integration check run in Phase 5 passed ([Phase 5 matrix](evidence/integration/phase5-run-01/acceptance.md)). The C3 comparison and the guarded repair have their own dedicated runs: [C3 run 05](evidence/c3/run-05/README.md) and the guarded recovery check above. |
 
 All recorded evidence is listed in the [evidence index](docs/EVIDENCE_INDEX.md). Material for the report is in [docs/report/](docs/report/).
 
@@ -184,13 +188,11 @@ All recorded evidence is listed in the [evidence index](docs/EVIDENCE_INDEX.md).
 
 ## AI use
 
-This project used AI at **Level 3 (Open)**, as allowed by the mini-project brief and declared under the UM Ethical Use of AI Guidelines (Appendix 2(b)). The tool was **Claude** (Anthropic). It helped in four areas:
+This project used AI at **Level 3 (Open)**, as allowed by the mini-project brief and declared under the UM Ethical Use of AI Guidelines. The tool was **Claude** (Anthropic). It helped in four areas:
 
 - **Research:** comparing approaches for each decision, such as nftables against OpenFlow, VXLAN overlays for tenants that share addresses, and limits for safe automatic repair, and finding relevant documentation.
 - **Learning:** explaining concepts, tool behaviour and error messages for YANG, Mininet, FRR and OSPF, Open vSwitch and OpenFlow, nftables, Prometheus and Grafana.
 - **Implementation:** drafting and refactoring code, configuration, scripts and documentation, which team members then reviewed, corrected and integrated.
 - **Testing:** helping write unit and acceptance tests, debugging failing checks, and cross-checking documentation against recorded results.
-
-Members' individual AI statements, including any other tools they used, are recorded in the [project plan](docs/PROJECT_PLAN.md#ai-assistance-record-for-owner-review).
 
 The team made every design decision recorded in the ADRs. All measurements, packet captures and test results come from our own lab runs. Each member can explain and defend the work they own, including any code that AI helped write. Git history shows who committed each change.

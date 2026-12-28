@@ -146,7 +146,7 @@ Provide OpenFlow as the integrated backend chosen in ADR-003, regardless of whic
 - A real monitoring exporter must probe from A1's namespace; current Compose demo targets are simulated. Coordinate persistent A2 services instead of reusing C2's short-lived HTTP test fixture as a deployment.
 - Keep C6 management host-loopback-only; do not publish OVS control sockets on tenant-accessible TCP ports.
 
-C3 is complete when both implementations pass the same traffic matrix, failure safety and topology-regression gates; at least five balanced paired rounds have usable raw evidence; commands reproduce from a fresh image; readback/mapping are documented for C4; and ADR-003, both backend READMEs and the report reflect measured results. Full C4/C5/C6 integration remains pending until those components run against the actual lab.
+C3 is complete when both implementations pass the same traffic matrix, failure safety and topology-regression gates; at least five balanced paired rounds have usable raw evidence; commands reproduce from a fresh image; readback/mapping are documented for C4; and ADR-003, both backend READMEs and the report reflect measured results. Full C4/C5/C6 integration against the actual lab is verified in the [Phase 5 acceptance](../../evidence/integration/phase5-run-01/acceptance.md).
 
 ## Technical references checked during this review
 

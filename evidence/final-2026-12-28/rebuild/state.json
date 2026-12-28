@@ -1,0 +1,625 @@
+{
+  "intent": "baseline",
+  "intent_fingerprint": "ab9c0a022b4dc2a80cc1d29ce3da66a1ef09beb1a7c7c888c48b728c324e84a3",
+  "observed_fingerprint": "5cbb108a538fd393fde86d94ef321b6c391a1443be34c7bb74e76b34c3242420",
+  "in_sync": true,
+  "pending_changes": 0,
+  "active_intent": "baseline",
+  "test_fault": null,
+  "managed": {
+    "l1/admission/eth3": {
+      "up": true
+    },
+    "l1/admission/eth4": {
+      "up": true
+    },
+    "l1/admission/eth5": {
+      "up": true
+    },
+    "l1/flows/br-policy": {
+      "missing": [],
+      "extra": [],
+      "table": [
+        "cookie=0xc300000000000000, priority=0 actions=drop",
+        "cookie=0xc300000a0000, priority=30000,tcp,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,nw_src=10.3.1.10,nw_dst=10.3.1.20,nw_frag=no,tp_dst=8080 actions=output:\"policy-out\"",
+        "cookie=0xc300000b0000, priority=29999,tcp,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,nw_src=10.3.1.20,nw_dst=10.3.1.10,nw_frag=no,tp_src=8080 actions=output:eth3",
+        "cookie=0xc30000140000, priority=29998,tcp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_frag=no,tp_dst=8080 actions=output:\"policy-out\"",
+        "cookie=0xc30000150000, priority=29997,tcp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_frag=no,tp_src=8080 actions=output:eth3",
+        "cookie=0xc300001e0000, priority=29996,arp,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,arp_spa=10.3.1.10,arp_tpa=10.3.1.20,arp_op=1,arp_sha=02:00:00:03:00:01 actions=output:\"policy-out\"",
+        "cookie=0xc300001e0001, priority=29995,arp,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,arp_spa=10.3.1.10,arp_tpa=10.3.1.20,arp_op=2,arp_sha=02:00:00:03:00:01 actions=output:\"policy-out\"",
+        "cookie=0xc300001f0000, priority=29994,arp,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,arp_spa=10.3.1.20,arp_tpa=10.3.1.10,arp_op=1,arp_sha=02:00:00:03:00:02 actions=output:eth3",
+        "cookie=0xc300001f0001, priority=29993,arp,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,arp_spa=10.3.1.20,arp_tpa=10.3.1.10,arp_op=2,arp_sha=02:00:00:03:00:02 actions=output:eth3",
+        "cookie=0xc30000200000, priority=29992,icmp,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,nw_src=10.3.1.10,nw_dst=10.3.1.20,nw_frag=no actions=output:\"policy-out\"",
+        "cookie=0xc30000210000, priority=29991,icmp,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,nw_src=10.3.1.20,nw_dst=10.3.1.10,nw_frag=no actions=output:eth3",
+        "cookie=0xc30000220000, priority=29990,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_frag=no,icmp_type=128,icmp_code=0 actions=output:\"policy-out\"",
+        "cookie=0xc30000220001, priority=29989,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_frag=no,icmp_type=129,icmp_code=0 actions=output:\"policy-out\"",
+        "cookie=0xc30000220002, priority=29988,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:\"policy-out\"",
+        "cookie=0xc30000220003, priority=29987,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=ff02::1:ff00:20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:\"policy-out\"",
+        "cookie=0xc30000220004, priority=29986,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fe80::ff:fe03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:\"policy-out\"",
+        "cookie=0xc30000220005, priority=29985,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=ff02::1:ff03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:\"policy-out\"",
+        "cookie=0xc30000220006, priority=29984,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fd00:4903:1::20,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:\"policy-out\"",
+        "cookie=0xc30000220007, priority=29983,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=fe80::ff:fe03:2,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:\"policy-out\"",
+        "cookie=0xc30000220008, priority=29982,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fd00:4903:1::10,ipv6_dst=ff02::1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:\"policy-out\"",
+        "cookie=0xc30000220009, priority=29981,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=fd00:4903:1::20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:\"policy-out\"",
+        "cookie=0xc3000022000a, priority=29980,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=ff02::1:ff00:20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:\"policy-out\"",
+        "cookie=0xc3000022000b, priority=29979,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=fe80::ff:fe03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:\"policy-out\"",
+        "cookie=0xc3000022000c, priority=29978,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=ff02::1:ff03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:\"policy-out\"",
+        "cookie=0xc3000022000d, priority=29977,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=fd00:4903:1::20,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:\"policy-out\"",
+        "cookie=0xc3000022000e, priority=29976,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=fe80::ff:fe03:2,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:\"policy-out\"",
+        "cookie=0xc3000022000f, priority=29975,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=fe80::ff:fe03:1,ipv6_dst=ff02::1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:\"policy-out\"",
+        "cookie=0xc30000220010, priority=29974,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=::,ipv6_dst=ff02::1:ff00:10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:\"policy-out\"",
+        "cookie=0xc30000220011, priority=29973,icmp6,in_port=eth3,vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:01,ipv6_src=::,ipv6_dst=ff02::1:ff03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:\"policy-out\"",
+        "cookie=0xc30000230000, priority=29972,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_frag=no,icmp_type=128,icmp_code=0 actions=output:eth3",
+        "cookie=0xc30000230001, priority=29971,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_frag=no,icmp_type=129,icmp_code=0 actions=output:eth3",
+        "cookie=0xc30000230002, priority=29970,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:eth3",
+        "cookie=0xc30000230003, priority=29969,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=ff02::1:ff00:10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:eth3",
+        "cookie=0xc30000230004, priority=29968,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fe80::ff:fe03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:eth3",
+        "cookie=0xc30000230005, priority=29967,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=ff02::1:ff03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:eth3",
+        "cookie=0xc30000230006, priority=29966,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fd00:4903:1::10,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:eth3",
+        "cookie=0xc30000230007, priority=29965,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=fe80::ff:fe03:1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:eth3",
+        "cookie=0xc30000230008, priority=29964,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fd00:4903:1::20,ipv6_dst=ff02::1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:eth3",
+        "cookie=0xc30000230009, priority=29963,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=fd00:4903:1::10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:eth3",
+        "cookie=0xc3000023000a, priority=29962,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=ff02::1:ff00:10,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::10 actions=output:eth3",
+        "cookie=0xc3000023000b, priority=29961,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=fe80::ff:fe03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:eth3",
+        "cookie=0xc3000023000c, priority=29960,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=ff02::1:ff03:1,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:1 actions=output:eth3",
+        "cookie=0xc3000023000d, priority=29959,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=fd00:4903:1::10,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:eth3",
+        "cookie=0xc3000023000e, priority=29958,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=fe80::ff:fe03:1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:eth3",
+        "cookie=0xc3000023000f, priority=29957,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=fe80::ff:fe03:2,ipv6_dst=ff02::1,nw_ttl=255,nw_frag=no,icmp_type=136,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:eth3",
+        "cookie=0xc30000230010, priority=29956,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=::,ipv6_dst=ff02::1:ff00:20,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fd00:4903:1::20 actions=output:eth3",
+        "cookie=0xc30000230011, priority=29955,icmp6,in_port=\"policy-out\",vlan_tci=0x0000/0x1fff,dl_src=02:00:00:03:00:02,ipv6_src=::,ipv6_dst=ff02::1:ff03:2,nw_ttl=255,nw_frag=no,icmp_type=135,icmp_code=0,nd_target=fe80::ff:fe03:2 actions=output:eth3"
+      ]
+    },
+    "l1/iface/br-policy": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/br-tenant": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/eth1": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.1/30"
+      ],
+      "ipv6_off": false
+    },
+    "l1/iface/eth2": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.5/30"
+      ],
+      "ipv6_off": false
+    },
+    "l1/iface/eth3": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/eth4": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/eth5": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/fabric-in": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/lo": {
+      "mtu": 65536,
+      "up": true,
+      "ipv4": [
+        "10.3.0.101/32"
+      ],
+      "ipv6_off": false
+    },
+    "l1/iface/policy-out": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/vx100": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/vx200": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/iface/vx300": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l1/ospf/interface eth1": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "l1/ospf/interface eth2": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "l1/ospf/router ospf": [
+      "maximum-paths 2",
+      "network 10.3.0.0/30 area 0.0.0.0",
+      "network 10.3.0.101/32 area 0.0.0.0",
+      "network 10.3.0.4/30 area 0.0.0.0",
+      "ospf router-id 10.3.0.101",
+      "passive-interface default"
+    ],
+    "l1/ovs-bridge/br-policy": {
+      "datapath_type": "netdev",
+      "fail_mode": "secure",
+      "protocols": "OpenFlow13"
+    },
+    "l1/ovs-bridge/br-tenant": {
+      "datapath_type": "netdev",
+      "fail_mode": "standalone",
+      "protocols": "OpenFlow13"
+    },
+    "l1/ovs-port/eth3": {
+      "bridge": "br-policy",
+      "tag": null,
+      "vlan_mode": null,
+      "attached": true
+    },
+    "l1/ovs-port/eth4": {
+      "bridge": "br-tenant",
+      "tag": 20,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/eth5": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/fabric-in": {
+      "bridge": "br-tenant",
+      "tag": 10,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/policy-out": {
+      "bridge": "br-policy",
+      "tag": null,
+      "vlan_mode": null,
+      "attached": true
+    },
+    "l1/ovs-port/vx100": {
+      "bridge": "br-tenant",
+      "tag": 10,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/vx200": {
+      "bridge": "br-tenant",
+      "tag": 20,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/ovs-port/vx300": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l1/sysctl/net.ipv4.conf.all.rp_filter": "0",
+    "l1/sysctl/net.ipv4.conf.default.rp_filter": "0",
+    "l1/sysctl/net.ipv4.conf.eth1.rp_filter": "0",
+    "l1/sysctl/net.ipv4.conf.eth2.rp_filter": "0",
+    "l1/sysctl/net.ipv4.ip_forward": "1",
+    "l1/veth/policy-out": {
+      "peer": "fabric-in"
+    },
+    "l1/vxlan/vx100": {
+      "vni": 100,
+      "local": "10.3.0.101",
+      "remote": "10.3.0.102",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l1/vxlan/vx200": {
+      "vni": 200,
+      "local": "10.3.0.101",
+      "remote": "10.3.0.102",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l1/vxlan/vx300": {
+      "vni": 300,
+      "local": "10.3.0.101",
+      "remote": "10.3.0.103",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l2/admission/eth3": {
+      "up": true
+    },
+    "l2/admission/eth4": {
+      "up": true
+    },
+    "l2/iface/br-tenant": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l2/iface/eth1": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.9/30"
+      ],
+      "ipv6_off": false
+    },
+    "l2/iface/eth2": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.13/30"
+      ],
+      "ipv6_off": false
+    },
+    "l2/iface/eth3": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l2/iface/eth4": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l2/iface/lo": {
+      "mtu": 65536,
+      "up": true,
+      "ipv4": [
+        "10.3.0.102/32"
+      ],
+      "ipv6_off": false
+    },
+    "l2/iface/vx100": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l2/iface/vx200": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l2/ospf/interface eth1": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "l2/ospf/interface eth2": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "l2/ospf/router ospf": [
+      "maximum-paths 2",
+      "network 10.3.0.102/32 area 0.0.0.0",
+      "network 10.3.0.12/30 area 0.0.0.0",
+      "network 10.3.0.8/30 area 0.0.0.0",
+      "ospf router-id 10.3.0.102",
+      "passive-interface default"
+    ],
+    "l2/ovs-bridge/br-tenant": {
+      "datapath_type": "netdev",
+      "fail_mode": "standalone",
+      "protocols": "OpenFlow13"
+    },
+    "l2/ovs-port/eth3": {
+      "bridge": "br-tenant",
+      "tag": 10,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l2/ovs-port/eth4": {
+      "bridge": "br-tenant",
+      "tag": 20,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l2/ovs-port/vx100": {
+      "bridge": "br-tenant",
+      "tag": 10,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l2/ovs-port/vx200": {
+      "bridge": "br-tenant",
+      "tag": 20,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l2/sysctl/net.ipv4.conf.all.rp_filter": "0",
+    "l2/sysctl/net.ipv4.conf.default.rp_filter": "0",
+    "l2/sysctl/net.ipv4.conf.eth1.rp_filter": "0",
+    "l2/sysctl/net.ipv4.conf.eth2.rp_filter": "0",
+    "l2/sysctl/net.ipv4.ip_forward": "1",
+    "l2/vxlan/vx100": {
+      "vni": 100,
+      "local": "10.3.0.102",
+      "remote": "10.3.0.101",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l2/vxlan/vx200": {
+      "vni": 200,
+      "local": "10.3.0.102",
+      "remote": "10.3.0.101",
+      "dstport": 4789,
+      "learning": false
+    },
+    "l3/admission/eth3": {
+      "up": true
+    },
+    "l3/admission/eth4": {
+      "up": true
+    },
+    "l3/iface/br-tenant": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l3/iface/eth1": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.17/30"
+      ],
+      "ipv6_off": false
+    },
+    "l3/iface/eth2": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.21/30"
+      ],
+      "ipv6_off": false
+    },
+    "l3/iface/eth3": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l3/iface/eth4": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l3/iface/lo": {
+      "mtu": 65536,
+      "up": true,
+      "ipv4": [
+        "10.3.0.103/32"
+      ],
+      "ipv6_off": false
+    },
+    "l3/iface/vx300": {
+      "mtu": 1450,
+      "up": true,
+      "ipv4": [],
+      "ipv6_off": true
+    },
+    "l3/ospf/interface eth1": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "l3/ospf/interface eth2": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "l3/ospf/router ospf": [
+      "maximum-paths 2",
+      "network 10.3.0.103/32 area 0.0.0.0",
+      "network 10.3.0.16/30 area 0.0.0.0",
+      "network 10.3.0.20/30 area 0.0.0.0",
+      "ospf router-id 10.3.0.103",
+      "passive-interface default"
+    ],
+    "l3/ovs-bridge/br-tenant": {
+      "datapath_type": "netdev",
+      "fail_mode": "standalone",
+      "protocols": "OpenFlow13"
+    },
+    "l3/ovs-port/eth3": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l3/ovs-port/eth4": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l3/ovs-port/vx300": {
+      "bridge": "br-tenant",
+      "tag": 30,
+      "vlan_mode": "access",
+      "attached": true
+    },
+    "l3/sysctl/net.ipv4.conf.all.rp_filter": "0",
+    "l3/sysctl/net.ipv4.conf.default.rp_filter": "0",
+    "l3/sysctl/net.ipv4.conf.eth1.rp_filter": "0",
+    "l3/sysctl/net.ipv4.conf.eth2.rp_filter": "0",
+    "l3/sysctl/net.ipv4.ip_forward": "1",
+    "l3/vxlan/vx300": {
+      "vni": 300,
+      "local": "10.3.0.103",
+      "remote": "10.3.0.101",
+      "dstport": 4789,
+      "learning": false
+    },
+    "s1/iface/eth1": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.2/30"
+      ],
+      "ipv6_off": false
+    },
+    "s1/iface/eth2": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.10/30"
+      ],
+      "ipv6_off": false
+    },
+    "s1/iface/eth3": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.18/30"
+      ],
+      "ipv6_off": false
+    },
+    "s1/ospf/interface eth1": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "s1/ospf/interface eth2": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "s1/ospf/interface eth3": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "s1/ospf/router ospf": [
+      "maximum-paths 2",
+      "network 10.3.0.0/30 area 0.0.0.0",
+      "network 10.3.0.16/30 area 0.0.0.0",
+      "network 10.3.0.8/30 area 0.0.0.0",
+      "ospf router-id 10.3.0.2",
+      "passive-interface default"
+    ],
+    "s1/sysctl/net.ipv4.conf.all.rp_filter": "0",
+    "s1/sysctl/net.ipv4.conf.default.rp_filter": "0",
+    "s1/sysctl/net.ipv4.conf.eth1.rp_filter": "0",
+    "s1/sysctl/net.ipv4.conf.eth2.rp_filter": "0",
+    "s1/sysctl/net.ipv4.conf.eth3.rp_filter": "0",
+    "s1/sysctl/net.ipv4.ip_forward": "1",
+    "s2/iface/eth1": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.6/30"
+      ],
+      "ipv6_off": false
+    },
+    "s2/iface/eth2": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.14/30"
+      ],
+      "ipv6_off": false
+    },
+    "s2/iface/eth3": {
+      "mtu": 1500,
+      "up": true,
+      "ipv4": [
+        "10.3.0.22/30"
+      ],
+      "ipv6_off": false
+    },
+    "s2/ospf/interface eth1": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "s2/ospf/interface eth2": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "s2/ospf/interface eth3": [
+      "ip ospf cost 10",
+      "ip ospf dead-interval 3",
+      "ip ospf hello-interval 1",
+      "ip ospf network point-to-point",
+      "no ip ospf passive"
+    ],
+    "s2/ospf/router ospf": [
+      "maximum-paths 2",
+      "network 10.3.0.12/30 area 0.0.0.0",
+      "network 10.3.0.20/30 area 0.0.0.0",
+      "network 10.3.0.4/30 area 0.0.0.0",
+      "ospf router-id 10.3.0.6",
+      "passive-interface default"
+    ],
+    "s2/sysctl/net.ipv4.conf.all.rp_filter": "0",
+    "s2/sysctl/net.ipv4.conf.default.rp_filter": "0",
+    "s2/sysctl/net.ipv4.conf.eth1.rp_filter": "0",
+    "s2/sysctl/net.ipv4.conf.eth2.rp_filter": "0",
+    "s2/sysctl/net.ipv4.conf.eth3.rp_filter": "0",
+    "s2/sysctl/net.ipv4.ip_forward": "1"
+  }
+}

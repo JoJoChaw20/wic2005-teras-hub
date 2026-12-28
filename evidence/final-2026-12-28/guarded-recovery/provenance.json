@@ -1,0 +1,19 @@
+{
+  "revision": "91a6cc7760e4b467807833381a05d696a2b318ad",
+  "started_utc": "2026-12-27T17:19:04.9916489Z",
+  "image_id": "sha256:c168a1e74ee3a7530b3c71d89b8e52ca1ecb40f1fe5bb1d8e64b96b633adb359",
+  "runner_sha256": "F533169013335A8F42C75671C8B3C9C5CB7159CDF298EB81CCAD16BDA1E6A97E",
+  "working_tree": [
+    " M README.md",
+    " M docs/adr/ADR-003.md",
+    " M docs/adr/ADR-007.md",
+    " M evidence/c1/README.md",
+    "A  evidence/c3/run-05/run/evidence-check.log",
+    "A  evidence/c3/run-05/run/runner.log",
+    " M evidence/c6/README.md",
+    " M evidence/integration/readback-retry-run-02/README.md",
+    " M recovery/README.md",
+    "?? evidence/curveball/run-12-automated/attempt-03/"
+  ],
+  "image": "teras-c3:dev"
+}

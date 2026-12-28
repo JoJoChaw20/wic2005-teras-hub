@@ -1,6 +1,6 @@
 # C3 review against ADR-003 and the implemented network
 
-**Validation update:** [run 04](../../evidence/c3/run-04/README.md) completes isolated C3 validation on Ubuntu: both backends, five alternating paired rounds, 2,684 independently checked packet cases, and 812 C2 regression checks passed. OpenFlow remains the integration baseline after measured comparison. The kernel blockers and pending nftables statements below describe the earlier review state; they are superseded by run 04. C4/C5/C6 managed deployment remains pending team integration work.
+**Validation update:** [run 04](../../evidence/c3/run-04/README.md) completes isolated C3 validation on Ubuntu: both backends, five alternating paired rounds, 2,684 independently checked packet cases, and 812 C2 regression checks passed. OpenFlow remains the integration baseline after measured comparison. The kernel blockers and pending nftables statements below describe the earlier review state; they are superseded by run 04. C4/C5/C6 managed deployment is verified in the [Phase 5 acceptance](../../evidence/integration/phase5-run-01/acceptance.md).
 
 Reviewed 16 December 2026 for Cheong Li Hua (23004903). `git fetch origin` confirmed remote `main` is still `80a09e9`; the C3 branch has that commit as its base. The review preserves all six existing ADR documents and the shared intent/YANG files.
 
