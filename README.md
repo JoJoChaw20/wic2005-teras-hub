@@ -22,6 +22,12 @@ GitHub Actions runs the C1, C3 and C4 checks on every pull request and every pus
 
 Detailed responsibilities and interfaces between components are in [Team responsibilities](docs/TEAM_RESPONSIBILITIES.md).
 
+## Team Agreement
+
+Our team mainly communicates through WhatsApp to share progress, discuss technical issues and coordinate tasks. We also meet in person to review our work, conduct integration testing and resolve issues together.
+
+When disagreements arise, we discuss the available options and consider their technical feasibility, experimental results and alignment with the project requirements. We aim to reach a consensus through discussion. If an agreement cannot be reached, we make the decision through a majority vote.
+
 ## Addressing
 
 The group uses the address block of Cheong Li Hua (4903), the member with the lowest student ID: `10.3.0.0/16` and `fd00:4903::/32`.
