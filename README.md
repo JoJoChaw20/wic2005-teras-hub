@@ -194,11 +194,57 @@ All recorded evidence is listed in the [evidence index](docs/EVIDENCE_INDEX.md).
 
 ## AI use
 
-This project used AI at **Level 3 (Open)**, as allowed by the mini-project brief and declared under the UM Ethical Use of AI Guidelines. The tool was **Claude** (Anthropic). It helped in four areas:
+This project used AI at **Level 3 (Open)**, as allowed by the mini-project brief and declared under the UM Ethical Use of AI Guidelines. The tools were **Claude** (Anthropic) and **Codex** (OpenAI). They helped in the following four areas for each decision:
 
-- **Research:** comparing approaches for each decision, such as nftables against OpenFlow, VXLAN overlays for tenants that share addresses, and limits for safe automatic repair, and finding relevant documentation.
-- **Learning:** explaining concepts, tool behaviour and error messages for YANG, Mininet, FRR and OSPF, Open vSwitch and OpenFlow, nftables, Prometheus and Grafana.
-- **Implementation:** drafting and refactoring code, configuration, scripts and documentation, which team members then reviewed, corrected and integrated.
-- **Testing:** helping write unit and acceptance tests, debugging failing checks, and cross-checking documentation against recorded results.
+### ADR-001: Intent and schema
+
+- **Research:** YANG and preflight validation approaches.
+- **Learning:** YANG, intent validation and deterministic fingerprinting.
+- **Implementation:** Validation, semantic preflight and fingerprinting.
+- **Testing:** Invalid-intent rejection, valid intent and fingerprint checks.
+
+### ADR-002: Underlay and tenants
+
+- **Research:** OSPF/ECMP fabrics, VLANs and VXLAN overlays.
+- **Learning:** Mininet, FRR, OSPF, ECMP and VXLAN.
+- **Implementation:** Topology, routing and tenant-overlay configuration.
+- **Testing:** Outage, restoration, IPv4/IPv6 and tenant-isolation checks.
+
+### ADR-003: Access-control comparison
+
+- **Research:** nftables and OpenFlow policy implementations.
+- **Learning:** Open vSwitch, OpenFlow and nftables behaviour.
+- **Implementation:** Comparison backends and equivalent access policies.
+- **Testing:** Paired policy, packet-case and performance trials.
+
+### ADR-004: Safe change pipeline
+
+- **Research:** Plan/apply workflows and device read-back.
+- **Learning:** REST workflows, fingerprints, drift and stale plans.
+- **Implementation:** Check, plan, apply and verify service.
+- **Testing:** No-op, drift, stale-plan, zero-write and rebuild checks.
+
+### ADR-005: Monitoring and recovery
+
+- **Research:** Prometheus/Grafana monitoring and bounded automatic recovery.
+- **Learning:** Metrics, alerts, freshness and guarded repair controls.
+- **Implementation:** Monitoring, alerts and narrow rule-10 recovery.
+- **Testing:** Monitoring, refusal, recovery and safety-limit checks.
+
+### ADR-006: Security
+
+- **Research:** Least-privilege management and tenant-isolation controls.
+- **Learning:** Authentication, authorization, audit handling and network isolation.
+- **Implementation:** Security validation, role separation and audit controls.
+- **Testing:** Authorization, origin, isolation and zero-write refusal checks.
+
+### Curveball (ADR-007): Research service monitoring
+
+- **Research:** Tenant-specific HTTP identity, freshness and fail-closed repair evidence.
+- **Learning:** Monitoring coverage, stale evidence, service identity and scoped health.
+- **Implementation:** Research probes, dashboards, alerts and recurrence checks.
+- **Testing:** Pre-fix reproduction, Down/Up/Unknown states, alerts and combined-fault refusal.
+
+Team members reviewed, corrected and integrated AI-assisted code and documentation.
 
 The team made every design decision recorded in the ADRs. All measurements, packet captures and test results come from our own lab runs. Each member can explain and defend the work they own, including any code that AI helped write. Git history shows who committed each change.
